@@ -723,25 +723,35 @@ with pick_left:
     if buy_picks.empty:
         st.caption("No companies currently meet the BUY threshold.")
     else:
-        st.dataframe(
+        buy_event = st.dataframe(
             buy_picks[["Company", "Ticker", "Overall Score", "Overall Rating"]].rename(
                 columns={"Overall Score": "Score", "Overall Rating": "Rating"}
             ),
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            on_select="rerun",
+            selection_mode="single-row",
+            key="buy_recommendations"
         )
+        if buy_event.selection.rows:
+            show_company_details(buy_picks.iloc[buy_event.selection.rows[0]])
 with pick_right:
     st.markdown("**🔎 Lowest-scoring SELL signals**")
     if sell_picks.empty:
         st.caption("No companies currently meet the SELL threshold.")
     else:
-        st.dataframe(
+        sell_event = st.dataframe(
             sell_picks[["Company", "Ticker", "Overall Score", "Overall Rating"]].rename(
                 columns={"Overall Score": "Score", "Overall Rating": "Rating"}
             ),
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            on_select="rerun",
+            selection_mode="single-row",
+            key="sell_recommendations"
         )
+        if sell_event.selection.rows:
+            show_company_details(sell_picks.iloc[sell_event.selection.rows[0]])
 
 if insufficient_count:
     st.caption(
