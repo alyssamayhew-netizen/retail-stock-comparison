@@ -36,3 +36,14 @@ The script writes CSV files beside itself (or to the path supplied with `--outpu
 - Do not connect this diagnostic to the live Store or Fitting Room until its output has been reviewed and the data definitions have been validated.
 
 Official API documentation: https://www.sec.gov/search-filings/edgar-application-programming-interfaces-apis
+
+
+## Offline tests
+
+The filtering rules can be tested without contacting the SEC:
+
+```bash
+python -m unittest discover -s research/tests
+```
+
+These tests check that facts filed after the as-of date are excluded, quarterly filings are excluded from this annual-only diagnostic, and fiscal period-end dates remain distinct from filing dates.
