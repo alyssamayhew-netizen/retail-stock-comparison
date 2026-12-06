@@ -6,7 +6,7 @@ class SecPilotCoverageTests(unittest.TestCase):
     def test_parse_current_sec_ticker_map(self):
         payload = {
             "fields": ["cik", "name", "ticker", "exchange"],
-            "data": [[104169, "Walmart Inc.", "WMT", "Nasdaq"]]
+            "data": [[104169, "Walmart Inc.", "WMT", "Nasdaq"]],
         }
         parsed = parse_sec_ticker_map(payload)
         self.assertEqual(parsed["WMT"]["cik"], "0000104169")
@@ -18,11 +18,25 @@ class SecPilotCoverageTests(unittest.TestCase):
 
     def test_audit_reports_snapshot_rows_and_asof_fact(self):
         mapping = {"cik": "0000000001", "sec_name": "Example Co", "exchange": "NYSE"}
-        facts = {"facts": {"us-gaap": {
-            "Assets": {"units": {"USD": [
-                {"end": "2021-01-31", "filed": "2021-03-15", "form": "10-K", "val": 100, "accn": "a"}
-            ]}}
-        }}
+        facts = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {
+                        "units": {
+                            "USD": [
+                                {
+                                    "end": "2021-01-31",
+                                    "filed": "2021-03-15",
+                                    "form": "10-K",
+                                    "val": 100,
+                                    "accn": "a",
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
         rows = audit_company("EXM", mapping, facts)
         assets = [r for r in rows if r["input_group"] == "total_assets"]
         self.assertEqual(len(assets), 8)
