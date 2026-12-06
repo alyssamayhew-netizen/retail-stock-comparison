@@ -67,6 +67,15 @@ The SEC master filing index provides a complementary path: filing indexes from 1
 
 A practical first backtest window, if the archive is obtained, may be 2009-2018: that overlaps the SEC's XBRL reporting era and the historical price archive. This is a proposed test window, not a claim that all required financial facts or historical retail names are already available.
 
+
+### Historical SIC classification dataset
+
+The University of Notre Dame Software Repository for Accounting and Finance publishes 10-X Header Data for 1993-2025. Its documentation says the CSV contains more than 1.4 million filing-header records, including filing date, form type, issuer CIK, company name, and the company's reported SIC classification, plus former company names. It also cautions that multi-filer submissions can produce duplicate observations and that missing values are blank. Source: https://sraf.nd.edu/sec-edgar-data/10-x-header-data/.
+
+A new research utility ingests that CSV in chunks and retains annual 10-K variants with retail SIC codes. The initial SIC ranges are 5200-5799 and 5900-5999, excluding 5800-5899 eating/drinking places. This is a broad candidate screen, not a final business taxonomy. A company can change SIC over time, and conglomerates or service-heavy firms require review.
+
+This dataset materially improves the historical issuer-universe plan because it supplies filing-date SIC and CIK records; it does **not** supply historical stock tickers or exchange listing intervals. We still need a reliable dated bridge from each Wiki Prices symbol to issuer CIK. The SEC master index parser remains a useful independent filing-inventory tool, but the Notre Dame file is the more direct first choice for historical SIC.
+
 ## 6. Go / no-go decision
 
 Do not build or publish performance results until all of these pass:
