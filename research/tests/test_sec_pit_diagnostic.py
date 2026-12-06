@@ -34,16 +34,16 @@ class PointInTimeFilterTests(unittest.TestCase):
 
     def test_excludes_facts_filed_after_cutoff(self):
         rows = MODULE.collect_candidate_facts(self.facts, MODULE.date.fromisoformat("2023-12-31"))
-        self.assertEqual([r["accn"] for r in rows], ["A1", "A2"])
+        self.assertEqual([r["accession"] for r in rows], ["A1", "A2"])
 
     def test_annual_form_filter_excludes_quarterly_report(self):
         rows = MODULE.collect_candidate_facts(self.facts, MODULE.date.fromisoformat("2024-12-31"))
-        self.assertNotIn("A3", [r["accn"] for r in rows])
-        self.assertIn("A4", [r["accn"] for r in rows])
+        self.assertNotIn("A3", [r["accession"] for r in rows])
+        self.assertIn("A4", [r["accession"] for r in rows])
 
     def test_keeps_filing_and_period_dates_separate(self):
         rows = MODULE.collect_candidate_facts(self.facts, MODULE.date.fromisoformat("2023-12-31"))
-        row = next(r for r in rows if r["accn"] == "A2")
+        row = next(r for r in rows if r["accession"] == "A2")
         self.assertEqual(row["end"], "2023-01-31")
         self.assertEqual(row["filed"], "2023-03-15")
 
