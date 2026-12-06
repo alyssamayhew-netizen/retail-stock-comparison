@@ -1,0 +1,5 @@
+fiscal_year,period_end,filing_date,net_sales_usd_millions,cost_of_sales_usd_millions,gross_profit_usd_millions,net_income_usd_millions,operating_cash_flow_usd_millions,capex_usd_millions,free_cash_flow_usd_millions,total_assets_usd_millions,source_10k_url
+2025,2025-01-31,2025-03-14,674538,511753,162785,20157,36443,23783,12660,260823,https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
+2024,2024-01-31,2025-03-14,642637,490142,152495,16270,35726,20606,15120,252399,https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
+2023,2023-01-31,2025-03-14,605881,463721,142160,11292,28841,16857,11984,243197,https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
+2022,2022-01-31,2024-03-15,567762,429000,138762,13940,24181,13106,11075,244860,https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm
