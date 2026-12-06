@@ -34,7 +34,7 @@ class SecBulkDatasetAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = self.make_archive(directory)
             mappings, facts = read_archive(path)
-        self.assertEqual(mappings["WMT"], {"00000104169"})
+        self.assertEqual(mappings["WMT"], {"0000104169"})
         self.assertEqual(len(facts), 2)
         self.assertEqual({row["value"] for row in facts}, {"250000", "600000"})
 
