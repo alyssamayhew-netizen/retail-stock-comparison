@@ -61,3 +61,22 @@ python research/wiki_prices_audit.py /path/to/wiki_prices.parquet
 The audit reports the actual columns, row count, symbol count, date range, duplicate symbol/date rows, missing close values, and whether recognizable dividend and split fields are present. It does not download the archive or certify its completeness. A missing corporate-action field is a stop sign for total-return claims, not something to fill in by assumption.
 
 Offline audit tests are included in `research/tests/test_wiki_prices_audit.py`. They require pandas.
+
+
+## Historical SEC filing inventory
+
+The SEC master index parser can turn a downloaded SEC `master.idx` file into a dated list of annual filings:
+
+```bash
+python research/sec_filing_index.py --input /path/to/master.idx
+```
+
+Or download a specific index directly (with an identifying contact email):
+
+```bash
+python research/sec_filing_index.py \
+  --url https://www.sec.gov/Archives/edgar/full-index/2020/QTR1/master.idx \
+  --user-agent "Your Name your.email@example.com"
+```
+
+The output preserves CIK, company name, form, filing date, and SEC filing path. SEC filing indexes are available from 1994Q3 onward. This creates a historical annual-filer inventory, **not** a historical ticker table or retail-company classification. The next validation step is to obtain SIC/industry evidence from the filings and carefully connect historical price symbols to issuer CIKs.
