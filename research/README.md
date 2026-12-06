@@ -253,3 +253,13 @@ Run the offline tests:
 ```bash
 python -m unittest research.tests.test_sec_fact_selection -v
 ```
+## Automated SEC historical pilot coverage audit
+
+`research/sec_pilot_coverage.py` resolves the fixed pilot's current tickers to current SEC CIKs, retrieves Company Facts, and produces candidate input coverage by annual July 1 snapshot. It uses the current SEC ticker file for present-day issuer resolution only—not as historical ticker evidence.
+
+```bash
+export SEC_USER_AGENT="Research Project contact@example.com"
+python research/sec_pilot_coverage.py
+```
+
+Outputs are written to `research/sec_pilot_audit/`. Review the issuer-name mapping and candidate tags before using any facts. The script does not compute scores or performance. See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md).
