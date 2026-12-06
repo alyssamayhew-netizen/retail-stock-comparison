@@ -229,37 +229,6 @@ except Exception as error:
     st.stop()
     
 # ==========================================
-# SUMMARY METRICS
-# ==========================================
-
-col1, col2, col3, col4 = st.columns(4)
-
-with col1:
-    st.metric("🏬 Companies", len(df))
-
-with col2:
-    st.metric(
-        "🌎 Countries",
-        df["Country"].nunique()
-    )
-
-with col3:
-    st.metric(
-        "🛒 Retail Categories",
-        df["Category_Universe"].nunique()
-    )
-
-with col4:
-    st.metric(
-        "⭐ Average Score",
-        f"{df['Overall Score'].mean():.1f}"
-    )
-
-
-st.divider()
-
-
-# ==========================================
 # SIDEBAR FILTERS
 # ==========================================
 
@@ -451,6 +420,29 @@ customized_df["Overall Rating"] = customized_df["Overall Score"].apply(assign_ra
 customized_df["Overall Rank"] = (
     customized_df["Overall Score"].rank(method="min", ascending=False).astype("Int64")
 )
+
+# ==========================================
+# SUMMARY METRICS
+# ==========================================
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric("🏬 Companies", len(df))
+
+with col2:
+    st.metric("🌎 Countries", df["Country"].nunique())
+
+with col3:
+    st.metric("🛒 Retail Categories", df["Category_Universe"].nunique())
+
+with col4:
+    st.metric(
+        "⭐ Average Score",
+        f"{customized_df['Overall Score'].mean():.1f}"
+    )
+
+st.divider()
 
 # ==========================================
 # FILTER COMPANY DATA
