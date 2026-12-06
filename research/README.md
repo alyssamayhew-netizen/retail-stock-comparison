@@ -1,30 +1,27 @@
-# SEC point-in-time research diagnostic
+# Historical retail-stock research diagnostics
 
-This folder is intentionally separate from the live Streamlit app. It is the first validation step for a possible historical backtest.
+This folder is intentionally separate from the live Streamlit app. The current research branch is validating whether a small, fixed-universe retrospective test can be built from defensible point-in-time data. No research code here is connected to the live Store or Fitting Room.
 
-## What it does
+## Current pilot
 
-- Queries the SEC Company Facts API for Walmart (WMT), Target (TGT), and Costco (COST).
-- Checks candidate standard XBRL tags related to the formulas in the Google Colab notebook.
-- Keeps only annual-report observations (10-K, 20-F, 40-F) whose **filing date** is on or before the chosen as-of date.
-- Exports raw observations with period end, filing date, form, and accession number, plus a coverage summary.
+- 19 US companies already present in the live app's current universe.
+- Annual July 1 snapshots from 2018 through 2025, with approximately 12-month forward measurement periods.
+- The first SEC data-plumbing sample is WMT, TGT, COST, HD, LOW, and AZO.
+- The current SEC coverage utility checks candidate standard US-GAAP facts, only in USD, and preserves the filing date, period, accession, taxonomy, unit, and raw value for review.
+- The pilot is not a survivorship-free historical market universe. Do not describe its results as a formal market-wide backtest.
 
-## Run it
+## SEC Company Facts pilot audit
 
-Python 3.9+; no extra packages are required.
-
-```bash
-export SEC_USER_AGENT="Your Name your.email@example.com"
-python research/sec_pit_diagnostic.py
-```
-
-To inspect what was public by a historical date:
+Python 3.9+; no extra packages are required. The SEC endpoint is public and does not require an API key, but requests must include an identifying User-Agent with a contact email.
 
 ```bash
-python research/sec_pit_diagnostic.py --as-of 2020-12-31
+export SEC_USER_AGENT="Research Project contact@example.com"
+python research/sec_pilot_coverage.py
 ```
 
-The script writes CSV files beside itself (or to the path supplied with `--output`).
+The placeholder above must be replaced with a real contact email. The script writes issuer mapping and candidate fact-coverage CSVs to `research/sec_pilot_audit/`. Review issuer names and selected facts before using any value in a formula. The tool does not calculate scores or performance.
+
+See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for the formula-by-formula data requirements and limitations.
 
 ## Important limits
 
