@@ -395,167 +395,111 @@ leaderboard = leaderboard.rename(columns={
     "Category_Universe": "Retail Category"
 })
 
-st.dataframe(
+@st.dialog("Company details", width="large")
+def show_company_details(company):
+    st.markdown(f"### {company['Company']} · {company['Ticker']}")
+    st.caption(f"{company['Country']}  |  {company['Category_Universe']}")
+
+    top1, top2, top3, top4 = st.columns(4)
+    with top1:
+        st.metric("Overall rank", f"#{int(company['Overall Rank'])}" if pd.notna(company["Overall Rank"]) else "—")
+    with top2:
+        st.metric("Overall score", f"{company['Overall Score']:.2f}" if pd.notna(company["Overall Score"]) else "—")
+    with top3:
+        st.metric("Rating", str(company["Overall Rating"]))
+    with top4:
+        st.metric("Eligible categories", f"{int(company['Eligible Categories'])}/3")
+
+    score1, score2, score3 = st.columns(3)
+    with score1:
+        st.metric("🌿 Risk", f"{company['Risk Score']:.1f}" if pd.notna(company["Risk Score"]) else "—")
+        st.caption(f"{int(company['Risk Formula Count'])} of 5 formulas available")
+    with score2:
+        st.metric("🏷️ Valuation", f"{company['Valuation Score']:.1f}" if pd.notna(company["Valuation Score"]) else "—")
+        st.caption(f"{int(company['Valuation Formula Count'])} of 2 formulas available")
+    with score3:
+        st.metric("✨ Quality", f"{company['Quality Score']:.1f}" if pd.notna(company["Quality Score"]) else "—")
+        st.caption(f"{int(company['Quality Formula Count'])} of 3 formulas available")
+
+    def formula_detail_table(row, formulas):
+        detail_rows = []
+        for formula_name, value_column, score_column in formulas:
+            raw_value = row.get(value_column)
+            formula_score = row.get(score_column)
+            if pd.isna(raw_value):
+                raw_display = "Not available"
+            elif isinstance(raw_value, (int, float)):
+                raw_display = f"{raw_value:,.4f}"
+            else:
+                raw_display = str(raw_value)
+            score_display = "Not available" if pd.isna(formula_score) else f"{formula_score:.1f}"
+            detail_rows.append({
+                "Formula": formula_name,
+                "Financial result": raw_display,
+                "Relative score": score_display
+            })
+        return pd.DataFrame(detail_rows)
+
+    risk_formulas = [
+        ("NWC / Total Assets", "NWC / Total Assets", "NWC / Total Assets Score"),
+        ("STA", "STA", "STA Score"),
+        ("SNOA", "SNOA", "SNOA Score"),
+        ("CFOA", "CFOA", "CFOA Score"),
+        ("Altman Z", "Altman Z", "Altman Z Score")
+    ]
+    valuation_formulas = [
+        ("Book-to-Market (BM)", "BM", "BM Score"),
+        ("Earnings Yield", "Earnings Yield", "Earnings Yield Score")
+    ]
+    quality_formulas = [
+        ("Return on Capital (ROC)", "ROC", "ROC Score"),
+        ("Margin Stability (MS)", "MS", "MS Score"),
+        ("Margin Growth (MG)", "MG", "MG Score")
+    ]
+
+    with st.expander("📊 Risk formulas", expanded=True):
+        st.dataframe(formula_detail_table(company, risk_formulas), use_container_width=True, hide_index=True)
+        st.caption(
+            f"CFOA history available: {company['CFOA Years']:.0f} years"
+            if pd.notna(company["CFOA Years"]) else "CFOA history: Not available"
+        )
+    with st.expander("🏷️ Valuation formulas", expanded=True):
+        st.dataframe(formula_detail_table(company, valuation_formulas), use_container_width=True, hide_index=True)
+    with st.expander("✨ Quality formulas", expanded=True):
+        st.dataframe(formula_detail_table(company, quality_formulas), use_container_width=True, hide_index=True)
+        st.caption(
+            f"Margin history available: {company['Margin Years']:.0f} years"
+            if pd.notna(company["Margin Years"]) else "Margin history: Not available"
+        )
+
+    st.caption(
+        "Financial results are shown as recorded in the dataset. Relative scores "
+        "are percentile-based comparison scores, not investment returns."
+    )
+
+
+selection_event = st.dataframe(
     leaderboard,
     use_container_width=True,
     hide_index=True,
+    on_select="rerun",
+    selection_mode="single-row",
+    key="company_leaderboard",
     column_config={
-        "Overall Rank": st.column_config.NumberColumn(
-            "Rank",
-            format="%d"
-        ),
-        "Risk Score": st.column_config.NumberColumn(
-            "Risk",
-            format="%.1f"
-        ),
-        "Valuation Score": st.column_config.NumberColumn(
-            "Valuation",
-            format="%.1f"
-        ),
-        "Quality Score": st.column_config.NumberColumn(
-            "Quality",
-            format="%.1f"
-        ),
-        "Overall Score": st.column_config.NumberColumn(
-            "Overall Score",
-            format="%.2f"
-        )
+        "Overall Rank": st.column_config.NumberColumn("Rank", format="%d"),
+        "Risk Score": st.column_config.NumberColumn("Risk", format="%.1f"),
+        "Valuation Score": st.column_config.NumberColumn("Valuation", format="%.1f"),
+        "Quality Score": st.column_config.NumberColumn("Quality", format="%.1f"),
+        "Overall Score": st.column_config.NumberColumn("Overall Score", format="%.2f")
     }
 )
 
+if selection_event.selection.rows:
+    selected_row_number = selection_event.selection.rows[0]
+    selected_ticker = str(leaderboard.iloc[selected_row_number]["Ticker"])
+    selected_company = df.loc[df["Ticker"].astype(str) == selected_ticker].iloc[0]
+    show_company_details(selected_company)
 
-# ==========================================
-# COMPANY SPOTLIGHT
-# ==========================================
-
-st.divider()
-st.subheader("🔎 Company Spotlight")
-st.caption(
-    "Choose a company to explore its financial results and the formula scores "
-    "that contribute to its rankings."
-)
-
-company_options = sorted(df["Ticker"].dropna().astype(str).unique())
-
-selected_ticker = st.selectbox(
-    "Choose a company",
-    company_options,
-    format_func=lambda ticker: (
-        f"{df.loc[df['Ticker'].astype(str) == ticker, 'Company'].iloc[0]} ({ticker})"
-    ),
-    key="spotlight_company"
-)
-
-company = df.loc[df["Ticker"].astype(str) == selected_ticker].iloc[0]
-
-st.markdown(
-    f"### {company['Company']}  ·  {company['Ticker']}"
-)
-st.caption(
-    f"{company['Country']}  |  {company['Category_Universe']}"
-)
-
-spot1, spot2, spot3, spot4 = st.columns(4)
-
-with spot1:
-    st.metric("Overall rank", f"#{int(company['Overall Rank'])}" if pd.notna(company["Overall Rank"]) else "—")
-with spot2:
-    st.metric("Overall score", f"{company['Overall Score']:.2f}" if pd.notna(company["Overall Score"]) else "—")
-with spot3:
-    st.metric("Overall rating", str(company["Overall Rating"]))
-with spot4:
-    st.metric("Formula coverage", f"{int(company['Eligible Categories'])}/3 categories")
-
-score1, score2, score3 = st.columns(3)
-
-with score1:
-    st.metric("🌿 Risk", f"{company['Risk Score']:.1f}" if pd.notna(company["Risk Score"]) else "—")
-    st.caption(f"{int(company['Risk Formula Count'])} of 5 formulas available")
-with score2:
-    st.metric("🏷️ Valuation", f"{company['Valuation Score']:.1f}" if pd.notna(company["Valuation Score"]) else "—")
-    st.caption(f"{int(company['Valuation Formula Count'])} of 2 formulas available")
-with score3:
-    st.metric("✨ Quality", f"{company['Quality Score']:.1f}" if pd.notna(company["Quality Score"]) else "—")
-    st.caption(f"{int(company['Quality Formula Count'])} of 3 formulas available")
-
-def formula_detail_table(row, formulas):
-    detail_rows = []
-    for formula_name, value_column, score_column in formulas:
-        raw_value = row.get(value_column)
-        formula_score = row.get(score_column)
-
-        if pd.isna(raw_value):
-            raw_display = "Not available"
-        elif isinstance(raw_value, (int, float)):
-            raw_display = f"{raw_value:,.4f}"
-        else:
-            raw_display = str(raw_value)
-
-        if pd.isna(formula_score):
-            score_display = "Not available"
-        else:
-            score_display = f"{formula_score:.1f}"
-
-        detail_rows.append({
-            "Formula": formula_name,
-            "Financial result": raw_display,
-            "Relative score": score_display
-        })
-
-    return pd.DataFrame(detail_rows)
-
-risk_formulas = [
-    ("NWC / Total Assets", "NWC / Total Assets", "NWC / Total Assets Score"),
-    ("STA", "STA", "STA Score"),
-    ("SNOA", "SNOA", "SNOA Score"),
-    ("CFOA", "CFOA", "CFOA Score"),
-    ("Altman Z", "Altman Z", "Altman Z Score")
-]
-
-valuation_formulas = [
-    ("Book-to-Market (BM)", "BM", "BM Score"),
-    ("Earnings Yield", "Earnings Yield", "Earnings Yield Score")
-]
-
-quality_formulas = [
-    ("Return on Capital (ROC)", "ROC", "ROC Score"),
-    ("Margin Stability (MS)", "MS", "MS Score"),
-    ("Margin Growth (MG)", "MG", "MG Score")
-]
-
-with st.expander("📊 Risk formulas", expanded=True):
-    st.dataframe(
-        formula_detail_table(company, risk_formulas),
-        use_container_width=True,
-        hide_index=True
-    )
-    st.caption(
-        f"CFOA history available: {company['CFOA Years']:.0f} years"
-        if pd.notna(company["CFOA Years"]) else "CFOA history: Not available"
-    )
-
-with st.expander("🏷️ Valuation formulas", expanded=True):
-    st.dataframe(
-        formula_detail_table(company, valuation_formulas),
-        use_container_width=True,
-        hide_index=True
-    )
-
-with st.expander("✨ Quality formulas", expanded=True):
-    st.dataframe(
-        formula_detail_table(company, quality_formulas),
-        use_container_width=True,
-        hide_index=True
-    )
-    st.caption(
-        f"Margin history available: {company['Margin Years']:.0f} years"
-        if pd.notna(company["Margin Years"]) else "Margin history: Not available"
-    )
-
-st.caption(
-    "Financial results are shown as recorded in the dataset. Relative scores "
-    "are percentile-based comparison scores, not investment returns."
-)
 
 
 # ==========================================
