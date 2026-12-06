@@ -69,19 +69,37 @@ def _period_return(price_lookup: pd.DataFrame, ticker: str, start: pd.Timestamp,
     return last / first - 1.0
 
 
-def _metrics(annual_returns: Iterable[float]) -> dict:
-    values = pd.Series(list(annual_returns), dtype="float64").dropna()
-    if values.empty:
-        return {"periods": 0, "cumulative_return": None, "cagr": None,
-                "annualized_volatility": None, "max_drawdown_annual_checkpoints": None}
-    wealth = (1.0 + values).cumprod()
-    years = len(values)
-    cagr = float(wealth.iloc[-1] ** (1.0 / years) - 1.0) if years else None
-    volatility = float(values.std(ddof=1)) if years > 1 else None
-    peak = wealth.cummax()
-    drawdown = wealth / peak - 1.0
+def _metrics(annual_returns: Iterable[float | None]) -> dict:
+    raw = pd.Series(list(annual_returns), dtype="float64")
+    valid = raw.dropna()
+    period_count = len(raw)
+    missing_count = period_count - len(valid)
+    if period_count == 0:
+        return {
+            "periods": 0, "valid_periods": 0, "missing_periods": 0,
+            "cumulative_return": None, "cagr": None,
+            "annualized_volatility": None, "max_drawdown_annual_checkpoints": None,
+        }
+    # Never compress missing calendar years into adjacent annual returns.
+    # If any period is unavailable, summary performance metrics are withheld.
+    if missing_count:
+        return {
+            "periods": period_count, "valid_periods": len(valid),
+            "missing_periods": missing_count, "cumulative_return": None,
+            "cagr": None, "annualized_volatility": None,
+            "max_drawdown_annual_checkpoints": None,
+        }
+
+    wealth = (1.0 + raw).cumprod()
+    cagr = float(wealth.iloc[-1] ** (1.0 / period_count) - 1.0)
+    volatility = float(raw.std(ddof=1)) if period_count > 1 else None
+    # Include initial capital (1.0), so a loss in the first year is counted.
+    wealth_with_initial = pd.concat([pd.Series([1.0]), wealth], ignore_index=True)
+    drawdown = wealth_with_initial / wealth_with_initial.cummax() - 1.0
     return {
-        "periods": years,
+        "periods": period_count,
+        "valid_periods": period_count,
+        "missing_periods": 0,
         "cumulative_return": float(wealth.iloc[-1] - 1.0),
         "cagr": cagr,
         "annualized_volatility": volatility,
@@ -140,15 +158,19 @@ def run_annual_backtest(
         eligible = (eligible.sort_values("available_date")
                     .drop_duplicates("ticker", keep="last"))
         benchmark_window = b[(b["date"] > start) & (b["date"] <= end)]
-        if len(benchmark_window) < 2:
-            continue
-        benchmark_return = (float(benchmark_window.iloc[-1]["adjusted_close"]) /
-                            float(benchmark_window.iloc[0]["adjusted_close"]) - 1.0)
+        benchmark_return = None
+        if len(benchmark_window) >= 2:
+            benchmark_return = (
+                float(benchmark_window.iloc[-1]["adjusted_close"]) /
+                float(benchmark_window.iloc[0]["adjusted_close"]) - 1.0
+            )
         benchmark_returns.append(benchmark_return)
 
-        period_result = {"period_start": start.date().isoformat(),
-                         "period_end": end.date().isoformat(),
-                         "benchmark_return": benchmark_return}
+        period_result = {
+            "period_start": start.date().isoformat(),
+            "period_end": end.date().isoformat(),
+            "benchmark_return": benchmark_return,
+        }
         for strategy, column in STRATEGIES.items():
             ranked = eligible.dropna(subset=[column]).sort_values(
                 [column, "ticker"], ascending=[False, True]
@@ -158,21 +180,30 @@ def run_annual_backtest(
                 value = _period_return(price_lookup, ticker, start, end)
                 if value is not None:
                     constituent_returns.append(value)
-            portfolio_return = (sum(constituent_returns) / len(constituent_returns)
-                                if constituent_returns else None)
+            # Do not disguise a partially observed portfolio as a fully
+            # invested top-N portfolio. Missing constituents make the period
+            # unavailable; holdings_used remains visible for diagnosis.
+            portfolio_return = None
+            if len(constituent_returns) == len(ranked) and len(ranked) > 0:
+                portfolio_return = sum(constituent_returns) / len(constituent_returns)
             results[strategy].append(portfolio_return)
             period_result[strategy] = portfolio_return
+            period_result[f"{strategy.lower()}_holdings_selected"] = len(ranked)
             period_result[f"{strategy.lower()}_holdings_used"] = len(constituent_returns)
         annual_rows.append(period_result)
 
     summary = {name: _metrics(values) for name, values in results.items()}
     summary["Benchmark"] = _metrics(benchmark_returns)
-    return {"annual_results": pd.DataFrame(annual_rows), "summary": summary,
-            "notes": [
-                "Equal-weight top-N portfolios; missing individual returns are omitted and holdings used are reported.",
-                "Score snapshots must be historically point-in-time; this engine only enforces available_date <= rebalance date.",
-                "Adjusted-price definitions must consistently account for splits and dividends for stocks and benchmark.",
-                "Maximum drawdown uses annual checkpoints and understates intra-year drawdowns.",
-                "No transaction costs, taxes, slippage, or delisting proceeds are added by this engine.",
-                "Historical universe completeness and survivorship bias must be assessed upstream."
-            ]}
+    return {
+        "annual_results": pd.DataFrame(annual_rows),
+        "summary": summary,
+        "notes": [
+            "Equal-weight top-N portfolios; a period is unavailable if any selected holding lacks a complete return observation.",
+            "Score snapshots must be historically point-in-time; this engine only enforces available_date <= rebalance date.",
+            "Adjusted-price definitions must consistently account for splits and dividends for stocks and benchmark.",
+            "Summary metrics are withheld when any annual period is missing; missing years are never silently compressed.",
+            "Maximum drawdown uses annual checkpoints, includes initial capital, and understates intra-year drawdowns.",
+            "No transaction costs, taxes, slippage, or delisting proceeds are added by this engine.",
+            "Historical universe completeness and survivorship bias must be assessed upstream.",
+        ],
+    }
