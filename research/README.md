@@ -96,3 +96,28 @@ python research/sec_retail_universe.py /path/to/10-X-HeaderData.csv
 The first-pass SIC filter includes building materials, general merchandise, food stores, automotive, apparel, home furnishings, and miscellaneous retail (SIC 5200-5799 and 5900-5999); it deliberately excludes restaurants (5800-5899). This is a broad starting classification and will need manual review for conglomerates, service businesses, and firms whose SIC changed.
 
 The tool preserves filing-level rows and CIKs rather than collapsing everything into a current-company list. The Notre Dame documentation warns that multi-filer filings can create duplicate observations; the script deduplicates by issuer CIK, accession, and filing date. Historical ticker symbols and listing intervals are still not supplied by this file, so a separate price-symbol-to-CIK identity bridge remains required.
+
+
+## Backtest Version 1 engine (early scaffold)
+
+```bash
+python -m unittest research.tests.test_backtest_v1_engine -v
+```
+
+The first small engine accepts three prepared tables: dated point-in-time score
+snapshots, adjusted stock prices, and adjusted benchmark prices. It ranks the
+four existing strategy scores, selects an equal-weight top-N portfolio at each
+January rebalance, and calculates annual holding-period returns.
+
+Expected columns:
+
+- Scores: `ticker`, `available_date`, `overall_score`, `risk_score`, `valuation_score`, `quality_score`.
+- Stock prices: `date`, `ticker`, `adjusted_close`.
+- Benchmark: `date`, `adjusted_close`.
+
+This is an engine scaffold, not a data source and not yet connected to Streamlit.
+It does not establish that the scores are point-in-time or that the price universe
+includes delisted securities. Those must be validated upstream. Its maximum
+drawdown is measured only at annual checkpoints, so it is not a daily maximum
+drawdown statistic. Do not present output as validated investment performance
+until the input data and return conventions have been audited.
