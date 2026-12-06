@@ -303,18 +303,39 @@ formula_options = {
     ],
 }
 
+formula_filter_options = {
+    "Risk": [
+        ("NWC / Total Assets", "NWC / Total Assets"),
+        ("STA", "STA"),
+        ("SNOA", "SNOA"),
+        ("CFOA", "CFOA"),
+        ("Altman Z", "Altman Z"),
+    ],
+    "Valuation": [
+        ("Book-to-Market (BM)", "BM"),
+        ("Earnings Yield", "Earnings Yield"),
+    ],
+    "Quality": [
+        ("Return on Capital (ROC)", "ROC"),
+        ("Margin Stability (MS)", "MS"),
+        ("Margin Growth (MG)", "MG"),
+    ],
+}
+
 def reset_customization():
     for group_formulas in formula_options.values():
         for formula_name, _, _, _ in group_formulas:
             st.session_state[f"formula_{formula_name}"] = True
-    st.session_state["range_excellent"] = 80
-    st.session_state["range_strong"] = 70
-    st.session_state["range_above"] = 60
-    st.session_state["range_average"] = 50
+    for group_formulas in formula_filter_options.values():
+        for formula_name, value_column in group_formulas:
+            values = pd.to_numeric(df[value_column], errors="coerce").dropna()
+            if not values.empty:
+                st.session_state[f"filter_min_{value_column}"] = float(values.min())
+                st.session_state[f"filter_max_{value_column}"] = float(values.max())
 
 selected_formulas = {}
-with st.sidebar.expander("🧮 Choose formulas", expanded=True):
-    st.caption("Unselected formulas won't contribute to the scores.")
+with st.sidebar.expander("🧮 Choose formulas for scoring", expanded=True):
+    st.caption("Unselected formulas won't contribute to the category or overall scores.")
     for group, formulas in formula_options.items():
         st.markdown(f"**{group}**")
         for formula_name, _, _, _ in formulas:
@@ -324,21 +345,41 @@ with st.sidebar.expander("🧮 Choose formulas", expanded=True):
                 key=f"formula_{formula_name}"
             )
 
-with st.sidebar.expander("🎚️ Customize score ranges", expanded=False):
-    st.caption("Set the minimum score needed for each rating.")
-    excellent_min = st.slider("Excellent minimum", 50, 100, 80, key="range_excellent")
-    strong_min = st.slider(
-        "Strong minimum", 30, excellent_min - 1,
-        min(70, excellent_min - 1), key="range_strong"
+formula_ranges = {}
+with st.sidebar.expander("🎚️ Filter by formula values", expanded=False):
+    st.caption(
+        "Set a minimum and maximum actual financial result. "
+        "Companies outside any selected range will be hidden. "
+        "Values are shown in the dataset's original units (ratios are decimals)."
     )
-    above_min = st.slider(
-        "Above Average minimum", 20, strong_min - 1,
-        min(60, strong_min - 1), key="range_above"
-    )
-    average_min = st.slider(
-        "Average minimum", 0, above_min - 1,
-        min(50, above_min - 1), key="range_average"
-    )
+    for group, formulas in formula_filter_options.items():
+        st.markdown(f"**{group}**")
+        for formula_name, value_column in formulas:
+            values = pd.to_numeric(df[value_column], errors="coerce").dropna()
+            if values.empty:
+                continue
+            default_min = float(values.min())
+            default_max = float(values.max())
+            span = default_max - default_min
+            step = max(span / 100, 0.0001)
+            col_min, col_max = st.columns(2)
+            with col_min:
+                min_value = st.number_input(
+                    f"{formula_name} min",
+                    value=default_min,
+                    step=step,
+                    format="%.4f",
+                    key=f"filter_min_{value_column}"
+                )
+            with col_max:
+                max_value = st.number_input(
+                    f"{formula_name} max",
+                    value=default_max,
+                    step=step,
+                    format="%.4f",
+                    key=f"filter_max_{value_column}"
+                )
+            formula_ranges[value_column] = (min_value, max_value, default_min, default_max)
 
 st.sidebar.button(
     "↩️ Reset customization to defaults",
@@ -406,13 +447,13 @@ customized_df["Overall Score"] = customized_df[
 def assign_rating(score):
     if pd.isna(score):
         return "Not Rated"
-    if score >= excellent_min:
+    if score >= 80:
         return "Excellent"
-    if score >= strong_min:
+    if score >= 70:
         return "Strong"
-    if score >= above_min:
+    if score >= 60:
         return "Above Average"
-    if score >= average_min:
+    if score >= 50:
         return "Average"
     return "Below Average"
 
@@ -449,6 +490,20 @@ st.divider()
 # ==========================================
 
 filtered = customized_df.copy()
+
+for value_column, (min_value, max_value, default_min, default_max) in formula_ranges.items():
+    # Leave the full-universe default untouched, so companies with missing
+    # values are not excluded unless the user actively narrows this range.
+    if min_value > max_value:
+        st.sidebar.error(f"{value_column}: minimum cannot exceed maximum.")
+        filtered = filtered.iloc[0:0]
+        break
+    if min_value > default_min or max_value < default_max:
+        numeric_values = pd.to_numeric(filtered[value_column], errors="coerce")
+        filtered = filtered[
+            numeric_values.notna()
+            & numeric_values.between(min_value, max_value, inclusive="both")
+        ]
 
 filtered = filtered[
     filtered["Country"].isin(selected_countries)
