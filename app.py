@@ -584,58 +584,6 @@ if search:
     ]
 
 
-# ==========================================
-# LEADERBOARD
-# ==========================================
-
-st.subheader("🏆 The Main Storefront")
-st.caption(
-    "Explore the retail companies ranked by their combined "
-    "Risk, Valuation and Quality scores."
-)
-
-sort_options = {
-    "Overall Score": "Overall Score",
-    "Risk Score": "Risk Score",
-    "Valuation Score": "Valuation Score",
-    "Quality Score": "Quality Score"
-}
-
-sort_choice = st.selectbox(
-    "Sort companies by",
-    list(sort_options.keys())
-)
-
-sort_column = sort_options[sort_choice]
-
-ascending = False
-
-filtered = filtered.sort_values(
-    sort_column,
-    ascending=ascending
-)
-
-st.write(f"Showing **{len(filtered)} companies**")
-
-leaderboard_columns = [
-    "Overall Rank",
-    "Company",
-    "Ticker",
-    "Country",
-    "Category_Universe",
-    "Risk Score",
-    "Valuation Score",
-    "Quality Score",
-    "Overall Score",
-    "Overall Rating"
-]
-
-leaderboard = filtered[leaderboard_columns].copy()
-
-leaderboard = leaderboard.rename(columns={
-    "Category_Universe": "Retail Category"
-})
-
 @st.dialog("Company details", width="large")
 def show_company_details(company):
     st.markdown(f"### {company['Company']} · {company['Ticker']}")
@@ -717,6 +665,154 @@ def show_company_details(company):
         "Financial results are shown as recorded in the dataset. Relative scores "
         "are percentile-based comparison scores, not investment returns."
     )
+
+
+# ==========================================
+# STOCK SHOP PICKS
+# ==========================================
+
+# Recommendations are generated from the live customized scores and current filters.
+# Require at least two of the three category scores to be available.
+recommendation_df = filtered.copy()
+recommendation_df["Recommendation"] = "Insufficient data"
+enough_data = recommendation_df["Eligible Categories"] >= 2
+recommendation_df.loc[
+    enough_data & (recommendation_df["Overall Score"] >= 70),
+    "Recommendation"
+] = "BUY"
+recommendation_df.loc[
+    enough_data
+    & (recommendation_df["Overall Score"] >= 45)
+    & (recommendation_df["Overall Score"] < 70),
+    "Recommendation"
+] = "HOLD"
+recommendation_df.loc[
+    enough_data & (recommendation_df["Overall Score"] < 45),
+    "Recommendation"
+] = "SELL"
+
+st.subheader("🛍️ Stock Shop Picks")
+st.caption(
+    "Model-generated signals based on the current Risk, Valuation and Quality scores. "
+    "These update when you change your analysis settings or filters."
+)
+
+buy_count = int((recommendation_df["Recommendation"] == "BUY").sum())
+hold_count = int((recommendation_df["Recommendation"] == "HOLD").sum())
+sell_count = int((recommendation_df["Recommendation"] == "SELL").sum())
+insufficient_count = int((recommendation_df["Recommendation"] == "Insufficient data").sum())
+
+pick1, pick2, pick3 = st.columns(3)
+with pick1:
+    st.metric("🟢 BUY", buy_count)
+with pick2:
+    st.metric("🟡 HOLD", hold_count)
+with pick3:
+    st.metric("🔴 SELL", sell_count)
+
+buy_picks = recommendation_df[
+    recommendation_df["Recommendation"] == "BUY"
+].sort_values("Overall Score", ascending=False).head(5)
+sell_picks = recommendation_df[
+    recommendation_df["Recommendation"] == "SELL"
+].sort_values("Overall Score", ascending=True).head(5)
+
+pick_left, pick_right = st.columns(2)
+with pick_left:
+    st.markdown("**🌱 Top BUY signals**")
+    if buy_picks.empty:
+        st.caption("No companies currently meet the BUY threshold.")
+    else:
+        st.dataframe(
+            buy_picks[["Company", "Ticker", "Overall Score", "Overall Rating"]].rename(
+                columns={"Overall Score": "Score", "Overall Rating": "Rating"}
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+with pick_right:
+    st.markdown("**🔎 Lowest-scoring SELL signals**")
+    if sell_picks.empty:
+        st.caption("No companies currently meet the SELL threshold.")
+    else:
+        st.dataframe(
+            sell_picks[["Company", "Ticker", "Overall Score", "Overall Rating"]].rename(
+                columns={"Overall Score": "Score", "Overall Rating": "Rating"}
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+if insufficient_count:
+    st.caption(
+        f"{insufficient_count} compan{'y' if insufficient_count == 1 else 'ies'} "
+        "didn't have enough available category scores for a recommendation."
+    )
+
+with st.expander("How are BUY, HOLD and SELL determined?"):
+    st.markdown(
+        "- **BUY:** Overall Score of 70 or higher\n"
+        "- **HOLD:** Overall Score from 45 to below 70\n"
+        "- **SELL:** Overall Score below 45\n\n"
+        "A company must have at least two of its three category scores available. "
+        "These are screening signals from this scoring model, not predictions or "
+        "personalized investment advice."
+    )
+
+st.divider()
+
+# ==========================================
+# LEADERBOARD
+# ==========================================
+
+st.subheader("🏆 The Main Storefront")
+st.caption(
+    "Explore the retail companies ranked by their combined "
+    "Risk, Valuation and Quality scores."
+)
+
+sort_options = {
+    "Overall Score": "Overall Score",
+    "Risk Score": "Risk Score",
+    "Valuation Score": "Valuation Score",
+    "Quality Score": "Quality Score"
+}
+
+sort_choice = st.selectbox(
+    "Sort companies by",
+    list(sort_options.keys())
+)
+
+sort_column = sort_options[sort_choice]
+
+ascending = False
+
+filtered = filtered.sort_values(
+    sort_column,
+    ascending=ascending
+)
+
+st.write(f"Showing **{len(filtered)} companies**")
+
+leaderboard_columns = [
+    "Overall Rank",
+    "Company",
+    "Ticker",
+    "Country",
+    "Category_Universe",
+    "Risk Score",
+    "Valuation Score",
+    "Quality Score",
+    "Overall Score",
+    "Overall Rating"
+]
+
+leaderboard = filtered[leaderboard_columns].copy()
+
+leaderboard = leaderboard.rename(columns={
+    "Category_Universe": "Retail Category"
+})
+
 
 
 selection_event = st.dataframe(
