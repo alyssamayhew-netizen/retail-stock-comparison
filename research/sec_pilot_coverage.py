@@ -58,6 +58,8 @@ def parse_sec_ticker_map(payload: dict) -> dict[str, dict]:
         ticker = str(row[positions["ticker"]]).strip().upper()
         if not ticker:
             continue
+        if ticker in result:
+            raise ValueError(f"SEC ticker map contains duplicate ticker {ticker!r}; refusing ambiguous issuer mapping.")
         result[ticker] = {
             "cik": str(row[positions["cik"]]).zfill(10),
             "sec_name": str(row[positions["name"]]).strip(),
@@ -95,7 +97,9 @@ def audit_company(ticker: str, mapping: dict, companyfacts: dict) -> list[dict]:
                 picked = select_asof_facts(rows, snapshot, duration=(period_kind == "duration"))
                 if picked:
                     selected.append((tag, picked[-1]))
-            best = selected[-1] if selected else (None, None)
+            # Candidate order is an explicit preference order. Use the first
+            # eligible candidate; never let a later fallback silently override it.
+            best = selected[0] if selected else (None, None)
             output.append({
                 "ticker": ticker,
                 "cik": mapping["cik"],
