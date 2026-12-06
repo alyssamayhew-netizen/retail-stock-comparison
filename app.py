@@ -205,7 +205,42 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# ==========================================
+# LOAD COMPANY DATA
+# ==========================================
 
+@st.cache_data
+def load_data():
+    data = pd.read_csv("retail_company_scores.csv")
+
+    data["Overall Rank"] = pd.to_numeric(
+        data["Overall Rank"], errors="coerce"
+    )
+
+    for column in [
+        "Risk Score",
+        "Valuation Score",
+        "Quality Score",
+        "Overall Score"
+    ]:
+        data[column] = pd.to_numeric(
+            data[column], errors="coerce"
+        )
+
+    data["Country"] = data["Country"].replace({
+        "Bermuda": "United States"
+    })
+
+    return data
+
+
+try:
+    df = load_data()
+except Exception as error:
+    st.error("We couldn't load the company data.")
+    st.write("Check that retail_company_scores.csv is in the GitHub repository.")
+    st.stop()
+    
 # ==========================================
 # SUMMARY METRICS
 # ==========================================
