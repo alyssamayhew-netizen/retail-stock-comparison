@@ -80,3 +80,19 @@ python research/sec_filing_index.py \
 ```
 
 The output preserves CIK, company name, form, filing date, and SEC filing path. SEC filing indexes are available from 1994Q3 onward. This creates a historical annual-filer inventory, **not** a historical ticker table or retail-company classification. The next validation step is to obtain SIC/industry evidence from the filings and carefully connect historical price symbols to issuer CIKs.
+
+
+## Historical retail-company universe from SEC filing headers
+
+A stronger route for historical retail classification is the University of Notre Dame's **10-X Header Data (1993-2025)**. Its CSV contains more than 1.4 million filing-header records, including filing date, form, issuer CIK, company name, SIC classification, and former company names. Dataset page: https://sraf.nd.edu/sec-edgar-data/10-x-header-data/
+
+After obtaining the CSV, build a candidate retail annual-filer inventory:
+
+```bash
+pip install pandas
+python research/sec_retail_universe.py /path/to/10-X-HeaderData.csv
+```
+
+The first-pass SIC filter includes building materials, general merchandise, food stores, automotive, apparel, home furnishings, and miscellaneous retail (SIC 5200-5799 and 5900-5999); it deliberately excludes restaurants (5800-5899). This is a broad starting classification and will need manual review for conglomerates, service businesses, and firms whose SIC changed.
+
+The tool preserves filing-level rows and CIKs rather than collapsing everything into a current-company list. The Notre Dame documentation warns that multi-filer filings can create duplicate observations; the script deduplicates by issuer CIK, accession, and filing date. Historical ticker symbols and listing intervals are still not supplied by this file, so a separate price-symbol-to-CIK identity bridge remains required.
