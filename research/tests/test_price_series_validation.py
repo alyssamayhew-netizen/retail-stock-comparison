@@ -27,6 +27,9 @@ class PriceSeriesValidationTests(unittest.TestCase):
         self.assertNotAlmostEqual(result.return_fraction, 120.0 / 100.0 - 1.0)
         self.assertEqual(result.start.observed_date, date(2025, 7, 1))
         self.assertEqual(result.end.observed_date, date(2026, 7, 1))
+        self.assertEqual(result.start.close, 100.0)
+        self.assertEqual(result.end.close, 120.0)
+        self.assertEqual(result.start.adjusted_close, 98.0)
 
     def test_next_trading_session_is_selected_for_holiday(self):
         history = self.history.drop(pd.Timestamp("2025-07-01"))

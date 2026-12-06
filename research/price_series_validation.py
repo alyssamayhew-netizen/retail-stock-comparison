@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Iterable
 
 import pandas as pd
 
@@ -16,6 +15,7 @@ import pandas as pd
 class PricePoint:
     requested_date: date
     observed_date: date
+    close: float
     adjusted_close: float
 
 
@@ -71,6 +71,7 @@ def _point_on_or_after(frame: pd.DataFrame, requested: date) -> PricePoint:
     return PricePoint(
         requested_date=requested,
         observed_date=observed.date(),
+        close=float(eligible.iloc[0]["Close"]),
         adjusted_close=float(eligible.iloc[0]["Adj Close"]),
     )
 
