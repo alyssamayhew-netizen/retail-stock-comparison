@@ -397,46 +397,70 @@ if results:
         "to the selected holding period."
     )
 
-    outcome_columns = st.columns(len(results))
-    for column, result in zip(outcome_columns, results):
-        with column:
-            st.markdown(f"**{result['company']} ({result['ticker']})**")
-            st.caption(
-                f"Starting amount: {money(result['amount'], result['currency'])}"
-            )
-            pessimistic_delta = result["pessimistic_value"] - result["amount"]
-            optimistic_delta = result["optimistic_value"] - result["amount"]
+    # Give each company the full page width. When two companies are selected,
+    # stacking their outcome rows avoids squeezing six metrics into narrow columns.
+    for result_index, result in enumerate(results):
+        if result_index:
+            st.divider()
 
-            outcome_left, outcome_middle, outcome_right = st.columns(3)
-            with outcome_left:
-                st.markdown("🔻 **Pessimistic**")
-                st.metric(
-                    " ",
-                    money(result["pessimistic_value"], result["currency"]),
-                    delta=money(pessimistic_delta, result["currency"]),
-                    delta_color="inverse"
-                )
-            with outcome_middle:
-                st.markdown("➖ **Moderate**")
-                st.metric(
-                    " ",
-                    money(result["moderate_value"], result["currency"]),
-                    delta=money(0, result["currency"]),
-                    delta_color="off"
-                )
-            with outcome_right:
-                st.markdown("🔺 **Optimistic**")
-                st.metric(
-                    " ",
-                    money(result["optimistic_value"], result["currency"]),
-                    delta=money(optimistic_delta, result["currency"]),
-                    delta_color="normal"
+        st.markdown(f"**{result['company']} ({result['ticker']})**")
+        st.caption(
+            f"Starting amount: {money(result['amount'], result['currency'])}"
+        )
+
+        pessimistic_delta = result["pessimistic_value"] - result["amount"]
+        optimistic_delta = result["optimistic_value"] - result["amount"]
+
+        outcome_left, outcome_middle, outcome_right = st.columns(3)
+        outcomes = [
+            (
+                outcome_left, "🔻", "Pessimistic",
+                result["pessimistic_value"], pessimistic_delta,
+                "↓", "#B42332", "#FFF0F1"
+            ),
+            (
+                outcome_middle, "➖", "Moderate",
+                result["moderate_value"], 0,
+                "→", "#687064", "#F1F1ED"
+            ),
+            (
+                outcome_right, "🔺", "Optimistic",
+                result["optimistic_value"], optimistic_delta,
+                "↑", "#08745A", "#EAF7F1"
+            ),
+        ]
+
+        for column, icon, label, value, change, arrow, color, background in outcomes:
+            with column:
+                st.markdown(
+                    f"""
+                    <div style="
+                        background:{background};
+                        border:1px solid #E4E1D8;
+                        border-radius:12px;
+                        padding:16px 14px;
+                        min-height:142px;
+                    ">
+                        <div style="font-size:16px;font-weight:700;color:#465247;
+                                    margin-bottom:14px;">{icon} {label}</div>
+                        <div style="font-size:clamp(20px, 2.2vw, 30px);
+                                    line-height:1.2;font-weight:700;color:#344D3B;
+                                    overflow-wrap:anywhere;">
+                            {money(value, result['currency'])}
+                        </div>
+                        <div style="font-size:16px;font-weight:600;color:{color};
+                                    margin-top:12px;">
+                            {arrow} {money(change, result['currency'])}
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
 
-            st.caption(
-                f"Historical annualized volatility used: "
-                f"{result['annualized_volatility'] * 100:.1f}%."
-            )
+        st.caption(
+            f"Historical annualized volatility used: "
+            f"{result['annualized_volatility'] * 100:.1f}%."
+        )
 
     with st.expander("How are Potential Outcomes calculated?"):
         st.markdown(
