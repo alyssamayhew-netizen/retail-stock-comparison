@@ -87,6 +87,17 @@ A further source check did not establish a dependable, free, broad-universe dail
 
 **Decision:** Keep the backtest engine data-agnostic. If useful, use a clearly labelled small sample to test ingestion and return calculations, but do not publish portfolio-performance results or claim a representative historical retail universe until price history, corporate actions, delisting outcomes, and issuer identity links are independently validated. No paid source is being adopted.
 
+
+### Additional free price-data leads checked (2026-12-06)
+
+Two further leads are worth recording, but neither removes the main historical-data blocker:
+
+- **MarketParquet free tier:** Its own documentation advertises a free account with roughly one year of daily data for every US stock, including tickers that delisted during that year. The daily bars are split-adjusted, but dividends are not embedded. Its documentation explicitly says the free files are a sample without a redistribution license; the full archive is paid. This could be a convenient end-to-end ingestion/schema smoke test if we decide to create an account, but one year is too short for the planned multi-year annual-rebalance backtest and close-only price returns would omit dividends. Source: https://marketparquet.com/guides/free-historical-stock-data.
+- **Community S&P 500 history project:** A public GitHub project publishes a point-in-time S&P 500 membership and price dataset, with a claimed long history and detailed verification notes. It is not a retail-wide universe: it covers only S&P 500 constituents. Its README says portions of the historical data derive from CRSP and other sources, while its build pipeline also uses Yahoo and optional Tiingo recovery. Although the release is publicly downloadable, the source/licensing chain and redistribution permissions need review before we rely on it. It may be useful as a research lead for a benchmark cross-check, not as an assumed clean, unrestricted source. Source: https://github.com/Johnbrick123/sp500-data.
+- **Stooq:** Recent third-party monitoring reports that automated CSV access is gated and unreliable, and the available terms/licensing are not sufficiently clear for us to treat it as a dependable backtest source. It does not close the delisted-security and corporate-action validation gaps. Source: https://financialliterature.com/data/stooq/.
+
+**Updated conclusion:** There is now a plausible no-cost route to test a full-universe *recent-year* price ingestion pipeline, but we still have no verified no-cost source for the multi-year, dividend-aware, delisted-inclusive retail price history required by Version 1. Do not shrink the planned test window silently or substitute a survivor-only/current-company test and label it representative. A recent-year smoke test can be pursued separately from the eventual historical performance study.
+
 ## 6. Go / no-go decision
 
 Do not build or publish performance results until all of these pass:
