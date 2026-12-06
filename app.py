@@ -91,9 +91,8 @@ section[data-testid="stSidebar"] {
     background-color: #E5EDE1;
 }
 
-section[data-testid="stSidebar"] * {
-    color: #344D3B;
-}
+/* Sidebar text colours are applied to labels and captions only.
+   Avoid a blanket rule that can override selected-filter chip text. */
 
 section[data-testid="stSidebar"] label {
     color: #344D3B !important;
@@ -113,38 +112,8 @@ section[data-testid="stSidebar"] [data-baseweb="select"] > div {
     border-color: #C8D2C3;
 }
 
-/* SELECTED FILTER CHIPS */
-section[data-testid="stSidebar"] [data-baseweb="tag"] {
-    background-color: #344D3B !important;
-    border: 1px solid #344D3B !important;
-}
-
-section[data-testid="stSidebar"] [data-baseweb="tag"] span {
-    color: #FFFFFF !important;
-}
-
-section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
-    fill: #FFFFFF !important;
-    color: #FFFFFF !important;
-}
-
-/* SELECTED FILTER CHIP TEXT: FORCE HIGH CONTRAST */
-section[data-testid="stSidebar"] [data-baseweb="tag"],
-section[data-testid="stSidebar"] [data-baseweb="tag"] *,
-section[data-testid="stSidebar"] div[data-baseweb="tag"],
-section[data-testid="stSidebar"] div[data-baseweb="tag"] * {
-    color: #FFFFFF !important;
-}
-
-section[data-testid="stSidebar"] [data-baseweb="tag"] {
-    background-color: #344D3B !important;
-    border-color: #344D3B !important;
-}
-
-section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
-    fill: #FFFFFF !important;
-    color: #FFFFFF !important;
-}
+/* Selected filter chips use Streamlit's primaryColor from config.toml.
+   No custom chip CSS here, so Streamlit can render its own readable label. */
 
 /* DROPDOWN MENUS */
 [data-baseweb="popover"] {
@@ -207,35 +176,6 @@ div[data-testid="stExpander"] {
     color: #657064 !important;
 }
 
-/* FINAL MULTISELECT CHIP STYLING
-   Style the chip container, but keep its text and icons transparent
-   so the white foreground remains visible. */
-[data-baseweb="tag"] {
-    background-color: #344D3B !important;
-    border: 1px solid #344D3B !important;
-}
-
-[data-baseweb="tag"] * {
-    background-color: transparent !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border-color: transparent !important;
-    opacity: 1 !important;
-}
-
-[data-baseweb="tag"] svg,
-[data-baseweb="tag"] svg * {
-    background: transparent !important;
-    fill: #FFFFFF !important;
-    color: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-}
-
-/* Keep the multiselect control itself light. */
-[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    border-color: #C8D2C3 !important;
-}
 </style>
 """, unsafe_allow_html=True)
 
