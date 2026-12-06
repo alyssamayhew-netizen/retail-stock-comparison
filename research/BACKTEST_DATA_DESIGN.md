@@ -90,6 +90,20 @@ A further source check did not establish a dependable, free, broad-universe dail
 
 ### MarketParquet source review and audit utility (2026-12-06)
 
+The provider's current public documentation distinguishes two access routes: the latest seven daily files are advertised as downloadable without an account, while the rolling one-year daily sample is listed as a free tier delivered through a free account. The free sample covers stocks, ETFs, and futures, with the complete historical archive sold separately. Sources: https://marketparquet.com/ and https://marketparquet.com/pricing.
+
+Daily files contain `date`, `symbol`, `asset_type`, OHLC, and volume. Files dated before 2026-03-27 use a legacy `timestamp` column instead of `date`. The source says OHLC is split-adjusted and dividends are not embedded, so a close-to-close backtest using this feed alone would be a price-return test, not a total-return test. Sources: https://marketparquet.com/documentation and https://marketparquet.com/data-quality.
+
+The provider says recently delisted tickers are merged in weekly and marked with a `-DELISTED` suffix. It also describes a large cumulative history of inactive symbols. These are provider claims and the published pages contain differing headline counts of cumulative symbols; we should rely on observed file-level counts and independently test issuer identity and delisting coverage, not quote one aggregate count as verified. Source: https://marketparquet.com/data-quality.
+
+A closer review of the provider's data license indicates that research and internal use are permitted, raw-file redistribution is not, and derived aggregate results may be published subject to the license. We must not ship raw files or expose extractable OHLCV histories in the Streamlit app. Source: https://marketparquet.com/pricing and https://marketparquet.com/fr/license (English version controls where translations differ).
+
+A new local-file audit utility, `research/marketparquet_audit.py`, checks the observed date/timestamp schema, symbol count, delisted-suffix rows, duplicate symbol/date rows, missing closes, and whether dividend/split fields actually exist. Tests cover both the newer `date` and legacy `timestamp` schema. It does not validate the correctness of adjustments or terminal delisting proceeds.
+
+**Decision unchanged:** this is a useful no-cost recent-year smoke-test source, not a substitute for multi-year historical data. We have not downloaded and audited the one-year sample in this environment. The app remains disconnected from it, and no backtest performance claims are justified.
+
+
+
 A closer review of the provider's current documentation confirms the free tier is approximately the most recent 365 days of daily US stock/ETF/futures files, with unlimited downloads after creating a free account. The provider says the daily files are split-adjusted, and its data-quality page describes delisted listings as retained with a `-DELISTED` suffix. The free sample does **not** include dividends in the price series, so it is unsuitable for dividend-inclusive portfolio returns without a separately validated dividend source. Sources: https://marketparquet.com/pricing, https://marketparquet.com/documentation, https://marketparquet.com/data-quality.
 
 The provider states that prices are licensed from an institutional market-data vendor and that delisted histories are merged weekly. These are provider claims, not independent verification. A new local-file audit utility, `research/marketparquet_audit.py`, checks the observed date/timestamp schema, symbol count, delisted-suffix rows, duplicate symbol/date rows, missing closes, and whether dividend/split fields actually exist. Tests cover both the newer `date` and legacy `timestamp` schema. It does not validate the correctness of adjustments or terminal delisting proceeds.
