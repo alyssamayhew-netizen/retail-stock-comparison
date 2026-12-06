@@ -1,8 +1,13 @@
+import importlib.util
+import pathlib
 import unittest
 
 import pandas as pd
 
-from wiki_prices_audit import audit_frame
+MODULE_PATH = pathlib.Path(__file__).resolve().parents[1] / "wiki_prices_audit.py"
+SPEC = importlib.util.spec_from_file_location("wiki_prices_audit", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
 
 
 class WikiPricesAuditTests(unittest.TestCase):
@@ -14,7 +19,7 @@ class WikiPricesAuditTests(unittest.TestCase):
             "ex-dividend": [0.0, 0.1, 0.0],
             "split_ratio": [1.0, 1.0, 1.0],
         })
-        report = audit_frame(frame)
+        report = MODULE.audit_frame(frame)
         self.assertEqual(report["rows"], 3)
         self.assertEqual(report["unique_symbols"], 2)
         self.assertEqual(report["date_min"], "2017-01-03")
@@ -28,7 +33,7 @@ class WikiPricesAuditTests(unittest.TestCase):
             "timestamp": ["2017-01-03"],
             "close": [10.0],
         })
-        report = audit_frame(frame)
+        report = MODULE.audit_frame(frame)
         self.assertFalse(report["corporate_action_fields_present"])
         self.assertTrue(any("dividend" in warning for warning in report["warnings"]))
         self.assertTrue(any("split" in warning for warning in report["warnings"]))
