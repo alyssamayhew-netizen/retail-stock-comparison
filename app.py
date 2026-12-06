@@ -13,96 +13,184 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
 # ==========================================
 # CUSTOM DESIGN
 # ==========================================
 
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #FAF8F2;
-    }
 
-    h1, h2, h3 {
-        color: #344D3B;
-    }
+/* MAIN PAGE */
+.stApp {
+    background-color: #FAF8F2;
+    color: #343B35;
+}
 
-    .store-header {
-        background: linear-gradient(120deg, #E8EFE4, #F5EBDD);
-        padding: 30px;
-        border-radius: 18px;
-        margin-bottom: 20px;
-    }
+/* GENERAL TEXT */
+html, body, [class*="css"] {
+    color: #343B35;
+}
 
-    .store-header h1 {
-        color: #344D3B;
-        font-size: 38px;
-        margin-bottom: 5px;
-    }
+p, label, .stMarkdown, .stCaption {
+    color: #465247;
+}
 
-    .store-header p {
-        color: #647466;
-        font-size: 16px;
-    }
+/* HEADINGS */
+h1, h2, h3, h4 {
+    color: #344D3B !important;
+}
 
-    div[data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        padding: 18px;
-        border-radius: 14px;
-        border: 1px solid #E8E5DA;
-    }
+/* STORE HEADER */
+.store-header {
+    background: linear-gradient(120deg, #E5EDE1, #F5EBDD);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
 
-    div[data-testid="stSidebar"] {
-        background-color: #F0F1E9;
-    }
+.store-header h1 {
+    color: #344D3B !important;
+    font-size: 38px;
+    margin-bottom: 5px;
+}
 
-    .section-label {
-        color: #75816F;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
+.store-header p {
+    color: #526052 !important;
+    font-size: 16px;
+}
 
-    hr {
-        border-color: #E5E1D5;
-    }
+.section-label {
+    color: #526052 !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* SUMMARY METRIC CARDS */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid #DEDCCF;
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetricLabel"] {
+    color: #526052 !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #344D3B !important;
+    font-weight: 700;
+}
+
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background-color: #E5EDE1;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #344D3B;
+}
+
+section[data-testid="stSidebar"] label {
+    color: #344D3B !important;
+    font-weight: 600;
+}
+
+/* SIDEBAR INPUT BOXES */
+section[data-testid="stSidebar"] input {
+    background-color: #FFFFFF !important;
+    color: #343B35 !important;
+    border-color: #C8D2C3 !important;
+}
+
+/* MULTISELECT BOXES */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border-color: #C8D2C3;
+}
+
+/* SELECTED FILTER CHIPS */
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #344D3B !important;
+    border: 1px solid #344D3B !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+
+/* DROPDOWN MENUS */
+[data-baseweb="popover"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-baseweb="menu"] * {
+    color: #343B35 !important;
+}
+
+/* MAIN PAGE DROPDOWNS */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    color: #343B35;
+    border-color: #D8D3C5;
+}
+
+/* DATAFRAME AND TABLE AREA */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #DEDCCF;
+    border-radius: 10px;
+}
+
+/* DIVIDERS */
+hr {
+    border-color: #D8D3C5;
+}
+
+/* EXPANDERS */
+.streamlit-expanderHeader {
+    color: #344D3B !important;
+    font-weight: 600;
+}
+
+div[data-testid="stExpander"] {
+    border-color: #D8D3C5;
+    background-color: #FFFFFF;
+}
+
+/* BUTTONS */
+.stButton button {
+    background-color: #344D3B;
+    color: #FFFFFF;
+    border: 1px solid #344D3B;
+    border-radius: 8px;
+}
+
+.stButton button:hover {
+    background-color: #526B55;
+    color: #FFFFFF;
+    border-color: #526B55;
+}
+
+/* CAPTIONS */
+.stCaption, [data-testid="stCaptionContainer"] {
+    color: #657064 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
-
-# ==========================================
-# LOAD COMPANY DATA
-# ==========================================
-
-@st.cache_data
-def load_data():
-    data = pd.read_csv("retail_company_scores.csv")
-    data["Country"] = data["Country"].replace({"Bermuda": "United States"})
-
-    data["Overall Rank"] = pd.to_numeric(
-        data["Overall Rank"], errors="coerce"
-    )
-
-    for column in [
-        "Risk Score",
-        "Valuation Score",
-        "Quality Score",
-        "Overall Score"
-    ]:
-        data[column] = pd.to_numeric(
-            data[column], errors="coerce"
-        )
-
-    return data
-
-
-try:
-    df = load_data()
-except Exception as error:
-    st.error("We couldn't load the company data.")
-    st.write("Check that retail_company_scores.csv is in the GitHub repository.")
-    st.stop()
-
 
 # ==========================================
 # STORE HEADER
