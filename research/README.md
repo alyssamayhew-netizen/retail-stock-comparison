@@ -10,18 +10,25 @@ This folder is intentionally separate from the live Streamlit app. The current r
 - The current SEC coverage utility checks candidate standard US-GAAP facts, only in USD, and preserves the filing date, period, accession, taxonomy, unit, and raw value for review.
 - The pilot is not a survivorship-free historical market universe. Do not describe its results as a formal market-wide backtest.
 
-## SEC Company Facts pilot audit
+## Historical financial data source: SEC bulk Financial Statement Data Sets
 
-Python 3.9+; no extra packages are required. The SEC endpoint is public and does not require an API key, but requests must include an identifying User-Agent with a contact email.
+The research pipeline now uses the SEC's downloadable quarterly Financial Statement Data Sets rather than automated Company Facts API requests. The archives are public ZIP downloads; download them manually in a browser from the [official SEC dataset page](https://www.sec.gov/dera/data/financial-statement-data-sets.html). No API key, account, or personal email is needed for a normal browser download. Do not run the legacy Company Facts API script for this project.
+
+The SEC describes these files as numeric information from primary financial statements, presented as filed. Each quarterly archive contains the submissions for its data cutoff period; combine the relevant quarterly archives to build a historical snapshot. The ZIP contains tab-delimited SUB, NUM, TAG, and PRE tables. See the [SEC data dictionary](https://www.sec.gov/files/financial-statement-data-sets.pdf).
+
+`research/sec_bulk_dataset_audit.py` reads downloaded ZIPs locally, matches the six-company pilot by reviewed legal-name aliases, and emits issuer-mapping and candidate-fact-coverage CSVs. It does not contact the SEC, calculate formulas, or claim the candidate tags are equivalent to Yahoo-derived app inputs.
+
+Example after downloading the relevant quarterly ZIPs:
 
 ```bash
-export SEC_USER_AGENT="Research Project contact@example.com"
-python research/sec_pilot_coverage.py
+python research/sec_bulk_dataset_audit.py /path/to/2024q3.zip /path/to/2024q4.zip /path/to/2025q1.zip /path/to/2025q2.zip
 ```
 
-The placeholder above must be replaced with a real contact email. The script writes issuer mapping and candidate fact-coverage CSVs to `research/sec_pilot_audit/`. Review issuer names and selected facts before using any value in a formula. The tool does not calculate scores or performance.
+Outputs are written to `research/sec_bulk_audit/`. Start with the July 1, 2025 snapshot and the six-company data-plumbing sample before attempting the full 2018–2025 window. The ZIPs are broad market-wide archives, so even a six-company audit requires downloading whole quarterly files. Check the archive's filing-date coverage before interpreting a missing fact as a company-level omission.
 
-See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for the formula-by-formula data requirements and limitations.
+The older `research/sec_pilot_coverage.py` and `research/sec_fact_selection.py` files are retained for reproducibility of earlier experiments only; they require an identifying SEC User-Agent email and are not part of the current no-email workflow.
+
+See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for formula requirements and limitations.
 
 ## Important limits
 
@@ -243,20 +250,10 @@ The first proposed audit window is annual July 1 snapshots from 2018 through 202
 
 See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for the mapping from current app formulas to historical SEC inputs and the key limitations around historical market capitalization, enterprise value, invested capital, and Yahoo-derived values.
 
-`research/sec_fact_selection.py` selects annual SEC Company Facts observations that were filed and had period ends on/before a selected July 1 snapshot. It rejects quarterly/YTD duration facts, distinguishes instant balance-sheet facts from duration flows, and chooses the latest amendment available by the cutoff. It does not claim that a tag is economically equivalent to the app's input; those definitions still require review.
+The current offline parser is `research/sec_bulk_dataset_audit.py`. It reads local SEC quarterly ZIP archives, uses the submission filing date to enforce the snapshot cutoff, restricts the initial audit to annual forms and standard USD US-GAAP observations, and preserves accession, filing, acceptance, period, and source archive metadata. It does not calculate scores or performance.
 
-Run the offline tests:
-
-```bash
-python -m unittest research.tests.test_sec_fact_selection -v
-```
-## Automated SEC historical pilot coverage audit
-
-`research/sec_pilot_coverage.py` resolves the fixed pilot's current tickers to current SEC CIKs, retrieves Company Facts, and produces candidate input coverage by annual July 1 snapshot. It uses the current SEC ticker file for present-day issuer resolution only—not as historical ticker evidence.
+Run its offline tests:
 
 ```bash
-export SEC_USER_AGENT="Research Project contact@example.com"
-python research/sec_pilot_coverage.py
+python -m unittest research.tests.test_sec_bulk_dataset_audit -v
 ```
-
-Outputs are written to `research/sec_pilot_audit/`. Review the issuer-name mapping and candidate tags before using any facts. The script does not compute scores or performance. See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md).
