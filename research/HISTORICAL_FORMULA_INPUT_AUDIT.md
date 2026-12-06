@@ -47,3 +47,24 @@ This is a conservative annual-fact selector, not a full XBRL context parser. For
 Start with WMT, TGT, COST, HD, LOW, and AZO as a six-company data plumbing sample. If the SEC facts can be retrieved and mapped correctly, expand to the remaining 13 pilot names. The broader 19-company pilot is still only a fixed subset of the live app's current US universe and has survivorship/current-universe selection bias.
 
 A practical outcome of this audit may be that some formula families can be reconstructed while others cannot. In that case, show a clearly labelled reduced-formula research comparison or company-level retrospective comparison; do not claim it is the exact full app score.
+
+## Automated SEC pilot coverage check
+
+`research/sec_pilot_coverage.py` is the next audit utility. With an identifying SEC User-Agent (contact email), it:
+
+1. downloads the SEC's current ticker/exchange association file;
+2. resolves each existing pilot ticker to a current CIK (unmatched tickers remain unmatched);
+3. fetches Company Facts once per matched CIK;
+4. checks each candidate input group at each July 1 snapshot using the conservative annual fact selector;
+5. writes issuer mapping and fact-coverage CSVs for review.
+
+Run:
+
+```bash
+export SEC_USER_AGENT="Research Project contact@example.com"
+python research/sec_pilot_coverage.py
+```
+
+The current SEC ticker file is used only to identify the present issuer for each already-selected live-app ticker. It is **not** evidence of the ticker's historical identity or listing status. Review each SEC issuer name against the pilot before accepting the mapping. Candidate tag presence is only a coverage signal; the script does not establish formula equivalence, compute historical market capitalization, or produce a backtest result.
+
+The SEC API documentation says Company Facts is public and does not require an API key, but the aggregate includes standard-taxonomy facts applying to the filing entity and omits custom extensions/dimensional disclosures. See the [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
