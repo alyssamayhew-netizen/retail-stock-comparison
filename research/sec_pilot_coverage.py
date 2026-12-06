@@ -70,7 +70,10 @@ def parse_sec_ticker_map(payload: dict) -> dict[str, dict]:
 
 def get_candidate_fact_rows(companyfacts: dict, tag: str) -> list[dict]:
     found = []
-    for taxonomy, concepts in companyfacts.get("facts", {}).items():
+    # These candidates are standard US-GAAP concepts. Do not accidentally
+    # treat DEI or issuer-specific extension facts as interchangeable inputs.
+    concepts = companyfacts.get("facts", {}).get("us-gaap", {})
+    for taxonomy in ("us-gaap",):
         concept = concepts.get(tag)
         if not concept:
             continue
@@ -94,6 +97,9 @@ def audit_company(ticker: str, mapping: dict, companyfacts: dict) -> list[dict]:
                 rows = get_candidate_fact_rows(companyfacts, tag)
                 if rows:
                     candidates_found.append(tag)
+                # All candidate financial statement inputs are expected in USD.
+                # Ignore any alternate units rather than selecting one arbitrarily.
+                rows = [fact for fact in rows if fact.get("unit") == "USD"]
                 picked = select_asof_facts(rows, snapshot, duration=(period_kind == "duration"))
                 if picked:
                     selected.append((tag, picked[-1]))
@@ -114,6 +120,9 @@ def audit_company(ticker: str, mapping: dict, companyfacts: dict) -> list[dict]:
                 "selected_period_start": best[1].get("start", "") if best[1] else "",
                 "selected_period_end": best[1].get("end", "") if best[1] else "",
                 "selected_accession": best[1].get("accn", "") if best[1] else "",
+                "selected_unit": best[1].get("unit", "") if best[1] else "",
+                "selected_value": best[1].get("val", "") if best[1] else "",
+                "selected_taxonomy": best[1].get("taxonomy", "") if best[1] else "",
                 "has_asof_fact": bool(best[1]),
             })
     return output
