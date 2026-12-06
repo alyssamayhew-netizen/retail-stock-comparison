@@ -1,0 +1,38 @@
+# SEC point-in-time research diagnostic
+
+This folder is intentionally separate from the live Streamlit app. It is the first validation step for a possible historical backtest.
+
+## What it does
+
+- Queries the SEC Company Facts API for Walmart (WMT), Target (TGT), and Costco (COST).
+- Checks candidate standard XBRL tags related to the formulas in the Google Colab notebook.
+- Keeps only annual-report observations (10-K, 20-F, 40-F) whose **filing date** is on or before the chosen as-of date.
+- Exports raw observations with period end, filing date, form, and accession number, plus a coverage summary.
+
+## Run it
+
+Python 3.9+; no extra packages are required.
+
+```bash
+export SEC_USER_AGENT="Your Name your.email@example.com"
+python research/sec_pit_diagnostic.py
+```
+
+To inspect what was public by a historical date:
+
+```bash
+python research/sec_pit_diagnostic.py --as-of 2020-12-31
+```
+
+The script writes CSV files beside itself (or to the path supplied with `--output`).
+
+## Important limits
+
+- This is a **tag-coverage diagnostic**, not a completed or validated backtest.
+- Candidate XBRL tags are not silently treated as interchangeable. In particular, operating income is only a possible EBIT proxy; Yahoo Finance's EBIT and Invested Capital definitions have not yet been reconciled to SEC facts.
+- The SEC Company Facts API includes standard-taxonomy facts, not every company-specific extension or dimensional disclosure. Missing tags do not prove a company failed to report the item.
+- Filing date is used as the availability date in this first diagnostic. For an actual trading simulation, filings accepted after market close should only become tradable on the next session.
+- A current-issuer sample does not solve survivorship bias. A defensible full backtest still needs historical universe membership and usable delisted-security return data.
+- Do not connect this diagnostic to the live Store or Fitting Room until its output has been reviewed and the data definitions have been validated.
+
+Official API documentation: https://www.sec.gov/search-filings/edgar-application-programming-interfaces-apis
