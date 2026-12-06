@@ -257,3 +257,19 @@ Run its offline tests:
 ```bash
 python -m unittest research.tests.test_sec_bulk_dataset_audit -v
 ```
+
+
+## First live adjusted-price pilot (2025-2026)
+
+A GitHub Actions smoke test successfully retrieved Yahoo Finance daily history for WMT, TGT, HD, LOW, COST, AZO, and SPY using `yfinance`. Each symbol returned 259 daily observations and exact adjusted-close observations for July 1, 2025 and July 1, 2026. The committed endpoint observations and calculated adjusted returns are in:
+
+- `YAHOO_PRICE_PILOT_2025_2026.csv`
+- `YAHOO_PRICE_PILOT_2025_2026.md`
+
+Returns use the ratio of Yahoo `Adj Close` endpoints (dividend- and split-adjusted); dividend events are diagnostic only and are not added again. This is a successful retrieval/calculation smoke test, not independent source verification or a strategy backtest. Yahoo is unofficial and may revise historical data. The six-company sample is survivor/current-universe biased. Do not treat these returns as strategy performance or as evidence that the scoring model selected these stocks.
+
+The script used for the live retrieval is `research/run_yahoo_price_smoke_test.py`. The workflow runs it separately from the offline unit tests so temporary Yahoo outages do not make deterministic tests fail. The committed result artifact is checked by:
+
+```bash
+python -m unittest research.tests.test_yahoo_price_pilot -v
+```
