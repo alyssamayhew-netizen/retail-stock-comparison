@@ -16,6 +16,17 @@ class SecPilotCoverageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_sec_ticker_map({"fields": ["symbol"], "data": []})
 
+    def test_rejects_duplicate_tickers_in_sec_map(self):
+        payload = {
+            "fields": ["cik", "name", "ticker", "exchange"],
+            "data": [
+                [104169, "Walmart Inc.", "WMT", "Nasdaq"],
+                [999999, "Another issuer", "WMT", "NYSE"],
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "duplicate ticker"):
+            parse_sec_ticker_map(payload)
+
     def test_audit_reports_snapshot_rows_and_asof_fact(self):
         mapping = {"cik": "0000000001", "sec_name": "Example Co", "exchange": "NYSE"}
         facts = {
