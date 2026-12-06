@@ -128,6 +128,24 @@ section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
     color: #FFFFFF !important;
 }
 
+/* SELECTED FILTER CHIP TEXT: FORCE HIGH CONTRAST */
+section[data-testid="stSidebar"] [data-baseweb="tag"],
+section[data-testid="stSidebar"] [data-baseweb="tag"] *,
+section[data-testid="stSidebar"] div[data-baseweb="tag"],
+section[data-testid="stSidebar"] div[data-baseweb="tag"] * {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #344D3B !important;
+    border-color: #344D3B !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+
 /* DROPDOWN MENUS */
 [data-baseweb="popover"] {
     background-color: #FFFFFF !important;
