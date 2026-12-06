@@ -121,3 +121,23 @@ includes delisted securities. Those must be validated upstream. Its maximum
 drawdown is measured only at annual checkpoints, so it is not a daily maximum
 drawdown statistic. Do not present output as validated investment performance
 until the input data and return conventions have been audited.
+
+
+## MarketParquet recent-year price-file audit
+
+A free MarketParquet daily sample may help validate recent full-market file ingestion. It is **not** a multi-year backtest source and its split-adjusted closes do not include dividends.
+
+After downloading an authorized Parquet file, run:
+
+```bash
+pip install pandas pyarrow
+python research/marketparquet_audit.py /path/to/stock_daily.parquet
+```
+
+The audit checks the observed date/timestamp schema, symbols, `-DELISTED` rows, duplicate symbol/date observations, missing closes, and the presence of dividend/split fields. Provider documentation says daily prices are split-adjusted and dividends are not embedded; a file audit cannot independently certify those adjustments. Do not redistribute raw files or expose extractable OHLCV data in a public app; see the provider's data license.
+
+Offline tests:
+
+```bash
+python -m unittest research.tests.test_marketparquet_audit -v
+```
