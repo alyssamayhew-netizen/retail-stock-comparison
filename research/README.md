@@ -47,3 +47,17 @@ python -m unittest discover -s research/tests
 ```
 
 These tests check that facts filed after the as-of date are excluded, quarterly filings are excluded from this annual-only diagnostic, and fiscal period-end dates remain distinct from filing dates.
+
+
+## Wiki Prices archive audit
+
+If a local copy of the Wiki Prices Parquet archive becomes available, inspect it before using it:
+
+```bash
+pip install pandas pyarrow
+python research/wiki_prices_audit.py /path/to/wiki_prices.parquet
+```
+
+The audit reports the actual columns, row count, symbol count, date range, duplicate symbol/date rows, missing close values, and whether recognizable dividend and split fields are present. It does not download the archive or certify its completeness. A missing corporate-action field is a stop sign for total-return claims, not something to fill in by assumption.
+
+Offline audit tests are included in `research/tests/test_wiki_prices_audit.py`. They require pandas.
