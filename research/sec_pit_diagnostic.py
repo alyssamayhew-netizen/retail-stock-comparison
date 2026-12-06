@@ -74,8 +74,6 @@ def fetch_company_facts(cik: str, user_agent: str) -> dict:
         url,
         headers={
             "User-Agent": user_agent,
-            "Accept-Encoding": "gzip, deflate",
-            "Host": "data.sec.gov",
         },
     )
     with urlopen(request, timeout=45) as response:
