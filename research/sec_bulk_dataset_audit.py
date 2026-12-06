@@ -14,7 +14,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-ANNUAL_FORMS = {"10-K", "20-F", "40-F"}
+ANNUAL_FORMS = {"10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"}
 SNAPSHOTS = [f"{year}-07-01" for year in range(2018, 2026)]
 
 # Candidate order is explicit. These are coverage candidates, not assertions
