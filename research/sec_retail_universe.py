@@ -11,7 +11,6 @@ historical ticker symbols, exchange listing intervals, or price coverage.
 from __future__ import annotations
 
 import argparse
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -20,18 +19,31 @@ import pandas as pd
 # automotive, apparel, home furnishings, and miscellaneous retail.
 # SIC 5800-5899 (eating/drinking places) is deliberately excluded.
 RETAIL_SIC_RANGES = ((5200, 5799), (5900, 5999))
-ANNUAL_FORM_PATTERN = re.compile(r"^10-K", re.IGNORECASE)
+
+# Notre Dame documents several historical 10-K variants without a hyphen
+# (e.g. 10KSB). Include amendments and transition-year annual reports too.
+ANNUAL_FORMS = {
+    "10-K", "10-K/A", "10-K405", "10-K405/A",
+    "10KSB", "10KSB/A", "10-KSB", "10-KSB/A",
+    "10KSB40", "10KSB40/A", "10-KT", "10-KT/A",
+    "10KT405", "10KT405/A",
+}
 
 
 def parse_sic(value) -> int | None:
     if pd.isna(value):
         return None
+    import re
     match = re.search(r"\b(\d{4})\b", str(value))
     return int(match.group(1)) if match else None
 
 
 def is_retail_sic(code: int | None) -> bool:
     return code is not None and any(lo <= code <= hi for lo, hi in RETAIL_SIC_RANGES)
+
+
+def is_annual_form(value) -> bool:
+    return str(value).strip().upper() in ANNUAL_FORMS
 
 
 def filter_retail_annual_headers(frame: pd.DataFrame) -> pd.DataFrame:
@@ -51,8 +63,7 @@ def filter_retail_annual_headers(frame: pd.DataFrame) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Missing required 10-X header columns: {', '.join(missing)}")
 
-    forms = df["g_conformed_submission_type"].fillna("").astype(str)
-    df = df[forms.str.match(ANNUAL_FORM_PATTERN)].copy()
+    df = df[df["g_conformed_submission_type"].map(is_annual_form)].copy()
     df["sic_code"] = df["cd_standard_industrial_classification"].map(parse_sic)
     df = df[df["sic_code"].map(is_retail_sic)].copy()
     df["issuer_cik"] = (
