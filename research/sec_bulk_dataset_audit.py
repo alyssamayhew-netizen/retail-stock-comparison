@@ -74,9 +74,13 @@ def read_archive(path: str | Path, aliases: dict[str, list[str]] | None = None):
     ticker_ciks = defaultdict(set)
     with zipfile.ZipFile(path) as archive:
         for row in _read_member(archive, "SUB.TXT"):
+            if row.get("form", "") not in ANNUAL_FORMS:
+                continue
             ticker_hits = _submission_matches(row.get("name", ""), aliases)
             if not ticker_hits:
                 continue
+            if len(ticker_hits) > 1:
+                raise ValueError(f"Submission name {row.get('name')!r} matches multiple pilot aliases: {ticker_hits}")
             ticker = ticker_hits[0]
             cik = str(row.get("cik", "")).strip().zfill(10)
             ticker_ciks[ticker].add(cik)
