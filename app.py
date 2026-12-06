@@ -281,7 +281,7 @@ st.sidebar.divider()
 
 st.sidebar.subheader("⚙️ Customize Your Analysis")
 st.sidebar.caption(
-    "Choose which formulas contribute to scores and adjust the rating thresholds."
+    "Choose which formulas contribute to scores, adjust their importance, and filter by financial results."
 )
 
 formula_options = {
@@ -326,6 +326,9 @@ def reset_customization():
     for group_formulas in formula_options.values():
         for formula_name, _, _, _ in group_formulas:
             st.session_state[f"formula_{formula_name}"] = True
+    for group_formulas in formula_options.values():
+        for formula_name, _, _, default_weight in group_formulas:
+            st.session_state[f"weight_{formula_name}"] = int(round(default_weight * 100))
     for group_formulas in formula_filter_options.values():
         for formula_name, value_column in group_formulas:
             values = pd.to_numeric(df[value_column], errors="coerce").dropna()
@@ -344,6 +347,37 @@ with st.sidebar.expander("🧮 Choose formulas for scoring", expanded=True):
                 value=True,
                 key=f"formula_{formula_name}"
             )
+
+formula_weight_values = {}
+with st.sidebar.expander("⚖️ Adjust formula weights", expanded=False):
+    st.caption(
+        "Set each formula's relative importance from 0 to 100. "
+        "The active weights are automatically converted into percentages "
+        "that add up to 100% within each category."
+    )
+    for group, formulas in formula_options.items():
+        st.markdown(f"**{group}**")
+        active_weight_total = sum(
+            st.session_state.get(f"weight_{formula_name}", int(round(default_weight * 100)))
+            for formula_name, _, _, default_weight in formulas
+            if selected_formulas[formula_name]
+        )
+        for formula_name, _, _, default_weight in formulas:
+            raw_weight = st.slider(
+                formula_name,
+                min_value=0,
+                max_value=100,
+                value=int(round(default_weight * 100)),
+                step=1,
+                key=f"weight_{formula_name}",
+                disabled=not selected_formulas[formula_name]
+            )
+            formula_weight_values[formula_name] = raw_weight
+            if selected_formulas[formula_name] and active_weight_total > 0:
+                effective_weight = raw_weight / active_weight_total * 100
+                st.caption(f"Effective weight: {effective_weight:.1f}%")
+            elif selected_formulas[formula_name]:
+                st.caption("Effective weight: 0% (all active weights are zero)")
 
 formula_ranges = {}
 with st.sidebar.expander("🎚️ Filter by formula values", expanded=False):
@@ -407,8 +441,20 @@ for group, formulas in formula_options.items():
     formula_weights = []
     formula_counts = []
 
-    for formula_name, category_score_column, overall_score_column, weight in formulas:
+    active_weight_total = sum(
+        formula_weight_values[formula_name]
+        for formula_name, _, _, _ in formulas
+        if selected_formulas[formula_name]
+    )
+
+    for formula_name, category_score_column, overall_score_column, _ in formulas:
         if not selected_formulas[formula_name]:
+            continue
+
+        # Normalize the user's active weights so each category totals 100%.
+        raw_weight = formula_weight_values[formula_name]
+        weight = raw_weight / active_weight_total if active_weight_total > 0 else 0
+        if weight == 0:
             continue
 
         # Small peer groups use the overall-retail percentile, matching
@@ -714,6 +760,9 @@ with st.expander("ℹ️ How does the scoring system work?"):
     Formula scores use retail-industry percentiles where
     sufficient peer companies are available. Smaller categories
     use the overall retail comparison instead.
+
+    Formula weights can be adjusted in the sidebar. Active weights
+    are automatically normalized to total 100% within each category.
 
     Scores are relative comparisons, not guarantees of financial
     health or future investment performance.
