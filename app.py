@@ -353,7 +353,6 @@ st.caption(
 )
 
 sort_options = {
-    "Overall Rank": "Overall Rank",
     "Overall Score": "Overall Score",
     "Risk Score": "Risk Score",
     "Valuation Score": "Valuation Score",
@@ -367,7 +366,7 @@ sort_choice = st.selectbox(
 
 sort_column = sort_options[sort_choice]
 
-ascending = sort_column == "Overall Rank"
+ascending = False
 
 filtered = filtered.sort_values(
     sort_column,
