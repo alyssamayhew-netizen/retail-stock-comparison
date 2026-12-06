@@ -47,7 +47,7 @@ class HistoricalPilotValidationTests(unittest.TestCase):
                 "ticker": "FAKE", "company": "Fake Co",
                 "category_universe": "Retail", "country": "United States"
             }], ["ticker", "company", "category_universe", "country"])
-            self._write(universe, [], ["Ticker", "Company", "Category_Universe", "Country"])
+            self._write(universe, [{"Ticker": "WMT", "Company": "Walmart Inc.", "Category_Universe": "General Merchandise & Discount", "Country": "United States"}], ["Ticker", "Company", "Category_Universe", "Country"])
             with self.assertRaisesRegex(ValueError, "not present"):
                 validate_pilot(pilot, universe)
 
