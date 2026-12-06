@@ -1,6 +1,13 @@
 name: SEC bulk pilot data audit
 
 on:
+  push:
+    branches:
+      - research/sec-pit-diagnostics
+    paths:
+      - "research/run_sec_bulk_pilot.py"
+      - "research/sec_bulk_dataset_audit.py"
+      - ".github/workflows/sec-bulk-pilot.yml"
   workflow_dispatch:
 
 permissions:
