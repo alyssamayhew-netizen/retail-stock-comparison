@@ -107,7 +107,9 @@ python -m unittest research.tests.test_backtest_v1_engine -v
 The first small engine accepts three prepared tables: dated point-in-time score
 snapshots, adjusted stock prices, and adjusted benchmark prices. It ranks the
 four existing strategy scores, selects an equal-weight top-N portfolio at each
-January rebalance, and calculates annual holding-period returns.
+annual rebalance date (July 1 by default), and calculates the following
+approximately 12-month holding-period return. The configured first rebalance
+date determines the month/day repeated in subsequent years.
 
 Expected columns:
 
