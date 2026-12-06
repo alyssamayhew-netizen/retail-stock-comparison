@@ -266,7 +266,7 @@ A GitHub Actions smoke test successfully retrieved Yahoo Finance daily history f
 - `YAHOO_PRICE_PILOT_2025_2026.csv`
 - `YAHOO_PRICE_PILOT_2025_2026.md`
 
-Returns use the ratio of Yahoo `Adj Close` endpoints (dividend- and split-adjusted); dividend events are diagnostic only and are not added again. This is a successful retrieval/calculation smoke test, not independent source verification or a strategy backtest. Yahoo is unofficial and may revise historical data. The six-company sample is survivor/current-universe biased. Do not treat these returns as strategy performance or as evidence that the scoring model selected these stocks.
+Returns use the ratio of Yahoo `Adj Close` endpoints (dividend- and split-adjusted); dividend events are diagnostic only and are not added again. The raw `Close` endpoints are also retained for historical market-cap reconstruction; they are split-adjusted but not dividend-adjusted and must be matched to a share count on the same share basis. This is a successful retrieval/calculation smoke test, not independent source verification or a strategy backtest. Yahoo is unofficial and may revise historical data. The six-company sample is survivor/current-universe biased. Do not treat these returns as strategy performance or as evidence that the scoring model selected these stocks.
 
 The script used for the live retrieval is `research/run_yahoo_price_smoke_test.py`. The workflow runs it separately from the offline unit tests so temporary Yahoo outages do not make deterministic tests fail. The committed result artifact is checked by:
 

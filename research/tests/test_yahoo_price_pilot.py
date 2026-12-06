@@ -28,6 +28,8 @@ class YahooPricePilotArtifactTests(unittest.TestCase):
                 self.assertEqual(row["requested_end_date"], "2026-07-01")
                 self.assertEqual(row["observed_end_date"], "2026-07-01")
                 self.assertEqual(int(row["daily_rows"]), 259)
+                self.assertGreater(float(row["start_close"]), 0.0)
+                self.assertGreater(float(row["end_close"]), 0.0)
 
     def test_returns_reconcile_to_adjusted_close_endpoints(self):
         for row in self.rows:
