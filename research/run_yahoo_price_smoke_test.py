@@ -10,7 +10,7 @@ from datetime import date
 
 import yfinance as yf
 
-from research.price_series_validation import calculate_adjusted_return
+from price_series_validation import calculate_adjusted_return
 
 TICKERS = ("WMT", "TGT", "HD", "LOW", "COST", "AZO", "SPY")
 START = date(2025, 7, 1)
