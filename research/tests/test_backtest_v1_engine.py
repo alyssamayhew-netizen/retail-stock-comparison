@@ -37,6 +37,35 @@ class BacktestV1EngineTests(unittest.TestCase):
         self.assertAlmostEqual(result["annual_results"].iloc[0]["Overall"], 0.10)
         self.assertEqual(result["annual_results"].iloc[0]["overall_holdings_used"], 1)
 
+    def test_july_snapshot_uses_next_twelve_month_period(self):
+        scores = pd.DataFrame([
+            {"ticker": "AAA", "available_date": "2020-06-30",
+             "overall_score": 2, "risk_score": 2, "valuation_score": 2, "quality_score": 2},
+            {"ticker": "BBB", "available_date": "2020-07-02",
+             "overall_score": 99, "risk_score": 99, "valuation_score": 99, "quality_score": 99},
+        ])
+        prices = pd.DataFrame([
+            {"date": "2020-07-02", "ticker": "AAA", "adjusted_close": 100},
+            {"date": "2021-06-30", "ticker": "AAA", "adjusted_close": 110},
+            {"date": "2021-07-02", "ticker": "AAA", "adjusted_close": 110},
+            {"date": "2022-06-30", "ticker": "AAA", "adjusted_close": 121},
+        ])
+        benchmark = pd.DataFrame([
+            {"date": "2020-07-02", "adjusted_close": 100},
+            {"date": "2021-06-30", "adjusted_close": 105},
+            {"date": "2021-07-02", "adjusted_close": 105},
+            {"date": "2022-06-30", "adjusted_close": 110},
+        ])
+        result = run_annual_backtest(
+            scores, prices, benchmark,
+            BacktestConfig(top_n=1, first_rebalance="2020-07-01", last_rebalance="2021-07-01")
+        )
+        first = result["annual_results"].iloc[0]
+        self.assertEqual(first["period_start"], "2020-07-01")
+        self.assertEqual(first["period_end"], "2021-07-01")
+        # BBB's score arrived after the July 1 snapshot and cannot be selected.
+        self.assertAlmostEqual(first["Overall"], 0.10)
+
     def test_missing_selected_holding_withholds_period_return(self):
         scores = pd.DataFrame([
             {"ticker": "AAA", "available_date": "2009-12-31",
