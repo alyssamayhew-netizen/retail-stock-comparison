@@ -19,7 +19,7 @@ CIK|Company Name|Form Type|Date Filed|Filename
 """
         rows = MODULE.parse_master_index(sample)
         self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[0]["cik"], "00000104169")
+        self.assertEqual(rows[0]["cik"], "0000104169")
         self.assertEqual(rows[0]["form"], "10-K")
         self.assertEqual(rows[1]["company"], "COSTCO WHOLESALE CORP")
 
