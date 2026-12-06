@@ -222,3 +222,22 @@ See [HISTORICAL_TICKER_SOURCE_ASSESSMENT.md](HISTORICAL_TICKER_SOURCE_ASSESSMENT
 ## Revised historical track-record scope
 
 The project now prioritizes a retrospective historical estimate using only the US companies already in the live app's current universe. See [HISTORICAL_TRACK_RECORD_SCOPE.md](HISTORICAL_TRACK_RECORD_SCOPE.md) for the fixed-universe scope, July 1 annual snapshots, 12-month measurement periods, validation gates, and explicit survivorship-bias disclosure. This replaces the earlier plan to build a broad historical listing universe for the first deliverable; the Alpha Vantage historical listing integration is not required for this narrower experiment.
+
+
+## Fixed-universe historical track-record pilot
+
+The proposed pilot is documented in [HISTORICAL_TRACK_RECORD_PILOT.md](HISTORICAL_TRACK_RECORD_PILOT.md), with its 19-company sample in [HISTORICAL_TRACK_RECORD_PILOT.csv](HISTORICAL_TRACK_RECORD_PILOT.csv). All sample names are selected from the current app's 158 US companies and span its nine US retail categories.
+
+Before any historical data work, verify that the pilot remains an exact US-only subset of the checked-in live universe:
+
+```bash
+python research/validate_historical_pilot.py
+```
+
+The validator checks ticker membership and exact company/category/country metadata; it does not claim financial or price-history coverage. Its offline tests run with:
+
+```bash
+python -m unittest research.tests.test_validate_historical_pilot -v
+```
+
+The first proposed audit window is annual July 1 snapshots from 2018 through 2025, with each period measured through the following July 1. This is a target window, not a promise that every company/formula/year will have sufficient data. The 2025-2026 holding period is complete as of December 6, 2026; a July 2026 snapshot is not yet eligible for a completed 12-month result.
