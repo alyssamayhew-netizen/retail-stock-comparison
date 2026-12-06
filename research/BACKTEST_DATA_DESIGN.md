@@ -1,0 +1,63 @@
+# Backtest data design — research specification
+
+This is the working design for a future historical test. It is deliberately separate from the live Streamlit app.
+
+## 1. Data sources and what each can prove
+
+| Need | Candidate source | What it provides | Remaining limitation |
+|---|---|---|---|
+| Historical financial statements | SEC EDGAR Company Facts + filing archives | Standard-taxonomy XBRL facts and filing history | Custom company tags and dimensional facts may be absent; formula equivalence still needs checking |
+| Historical list of filers | SEC quarterly/daily filing indexes | Company name, form, CIK, filing date, filing path from 1994Q3 onward | Index alone does not identify historical retail SIC/category or exchange listing status |
+| Historical daily prices including inactive names | Wiki Prices / Quandl WIKI archive | A candidate free archive documented as 3,199 US stocks, 1962–2018, including delisted companies | Old dataset; local archive required; coverage, delisting returns, corporate actions, and ticker identity must be audited before use |
+| Recent prices | Yahoo Finance via yfinance | Convenient current and historical prices for many active tickers | Not a proven complete delisted-security database; cannot alone establish survivorship-free coverage |
+
+## 2. Point-in-time rules
+
+1. A financial fact is unavailable until its filing is public. The fiscal period end is not the availability date.
+2. Use the filing date as the initial availability gate. For a conservative daily backtest, only trade from the next market session after that filing date. A later implementation may use the SEC acceptance timestamp, but should not assume same-day tradability.
+3. At each rebalance date, select the latest eligible filing that was public by that date. Never use a later amendment/restatement or a later fiscal period.
+4. Keep the source accession number, form, filed date, period start/end, unit, and taxonomy tag attached to every fact.
+5. Do not mix quarterly and annual durations. Instantaneous balance-sheet facts and duration income/cash-flow facts need different period handling.
+6. Do not silently combine candidate tags. Record the selected tag and document the definition used for every formula input.
+
+## 3. Formula compatibility gates
+
+Before calculating historical scores, compare each input against the exact Google Colab notebook definition:
+
+- NWC and NWC/TA: current assets less current liabilities; denominator total assets.
+- STA: (net income less operating cash flow) divided by total assets.
+- SNOA: (total debt + total equity - cash) divided by total assets. Debt and cash components require a consistent, non-duplicated definition.
+- CFOA: four annual free-cash-flow values summed and divided by total assets from the oldest of those four periods. SEC capex tags must be validated against the notebook's Yahoo Finance FCF row.
+- Altman Z: preserve the notebook's exact four terms and coefficients. Do not substitute a different Altman variant.
+- BM: common stock equity divided by market capitalization.
+- Earnings Yield: EBIT divided by enterprise value.
+- ROC: EBIT divided by invested capital.
+- MS and MG: preserve the notebook's four-margin stability and three-period geometric growth calculations.
+- Market cap and enterprise value need a market price and point-in-time share/debt/cash inputs. A current share count or current debt figure cannot be backfilled into old dates.
+- OperatingIncomeLoss is only a candidate EBIT proxy. It must not be assumed identical to Yahoo Finance EBIT without reconciliation.
+- SEC XBRL may omit company-specific extensions; missing a standard tag is not proof the company did not report the item.
+
+## 4. Universe and survivorship
+
+A defensible universe must include securities that were eligible at each historical date, not just firms still listed today. SEC indexes are a promising way to discover historical filers, but they are not a ready-made retail-company universe. Historical industry classification, ticker/symbol changes, exchange listing intervals, mergers, bankruptcies, and terminal delisting proceeds all need explicit treatment.
+
+A current-company-only test may be useful as a code demonstration, but it must be labelled **survivor-only / survivorship-biased** and must not be presented as a valid historical performance estimate.
+
+## 5. Candidate historical-price archive
+
+The ml4t/data provider documentation describes a local Wiki Prices archive with 3,199 US stocks, 15.4 million rows, 1962–2018 coverage, and delisted names. It also states that the data stopped updating on 2018-03-27 and requires a local Parquet archive. Treat this as a research lead, not as validated coverage. Before adopting it, verify the archive's provenance, exact symbol list, split/dividend treatment, delisting outcomes, and whether all selected securities can be mapped to stable issuer identities.
+
+## 6. Go / no-go decision
+
+Do not build or publish performance results until all of these pass:
+
+- The SEC diagnostic runs successfully and its outputs are reviewed.
+- Each formula input has a validated tag mapping or is explicitly unavailable.
+- Historical prices are available for the chosen securities, including terminal outcomes where relevant.
+- The historical universe is dated and includes failed/delisted names, or the results are clearly labelled as biased and illustrative.
+- Corporate actions, missing prices, delisting proceeds, rebalancing timing, and benchmark treatment are documented.
+- Unit tests pass and a small hand-checked sample reproduces the expected calculations.
+
+## 7. Current status
+
+**Not yet a valid backtest.** The SEC tag diagnostic is a first data-coverage check. Live SEC requests have not yet been successfully executed in this environment, and the Wiki Prices archive has not been obtained or audited. No backtest returns should be calculated or shown until those validations are complete.
