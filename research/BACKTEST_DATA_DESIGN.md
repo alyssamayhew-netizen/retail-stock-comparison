@@ -47,6 +47,15 @@ A current-company-only test may be useful as a code demonstration, but it must b
 
 The ml4t/data provider documentation describes a local Wiki Prices archive with 3,199 US stocks, 15.4 million rows, 1962–2018 coverage, and delisted names. It also states that the data stopped updating on 2018-03-27 and requires a local Parquet archive. Provider reference: https://github.com/ml4t/data/blob/main/docs/providers/wiki_prices.md. Treat this as a research lead, not as validated coverage. Before adopting it, verify the archive's provenance, exact symbol list, split/dividend treatment, delisting outcomes, and whether all selected securities can be mapped to stable issuer identities.
 
+
+### Archive audit plan and identity bridge
+
+A separate local-file audit utility now checks the archive's actual Parquet columns and basic integrity before we use it. It looks for a symbol field, date field, close/adjusted-close field, dividend field, and split field; it also reports duplicate symbol/date observations and missing prices. This is only a structural audit. Even if dividend and split columns exist, their definitions, completeness, and treatment of delistings still need source-level verification.
+
+The provider documentation establishes the archive's headline coverage and delisted-name claim, but does not by itself prove that each security has a usable terminal return or a reliable historical issuer identifier. The historical price symbols must therefore be bridged to SEC CIKs using dated issuer/security identity evidence. A current ticker-to-CIK lookup is not sufficient for old symbols, ticker reuse, mergers, or changed listings.
+
+One caution from the source review: a community status report describes a 14-column version with dividend, split, and adjusted-price fields, while the primary provider page only summarizes OHLCV coverage and says the archive is local. We must inspect the exact downloaded file rather than assume that every mirror has the same schema.
+
 ## 6. Go / no-go decision
 
 Do not build or publish performance results until all of these pass:
