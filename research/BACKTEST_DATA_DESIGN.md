@@ -56,6 +56,17 @@ The provider documentation establishes the archive's headline coverage and delis
 
 One caution from the source review: a community status report describes a 14-column version with dividend, split, and adjusted-price fields, while the primary provider page only summarizes OHLCV coverage and says the archive is local. We must inspect the exact downloaded file rather than assume that every mirror has the same schema.
 
+
+### Acquisition reality check
+
+The local-file provider documentation does **not** mean the archive can be downloaded anonymously. A maintained downloader example for the same WIKI/PRICES archive explicitly requires a NASDAQ Data Link API key. A community status report also lists a Kaggle mirror, but that route requires a Kaggle account and is not an independently verified primary-source distribution. We should not assume either route is available without credentials or that a free account still grants the full historical table.
+
+For now, the price archive is a promising source but **not yet in hand**. Do not hard-code an assumed download endpoint or tell the user the 631 MB file is freely downloadable without qualification. The archive is frozen at 2018-03-27; it can support a historical pre-2018 experiment only if obtained and audited. It cannot, by itself, extend a backtest to the present.
+
+The SEC master filing index provides a complementary path: filing indexes from 1994Q3 onward contain company name, form, CIK, filing date, and filing path. A local parser now extracts annual filing records. Those records can help build a dated issuer filing inventory, but the index does not contain tickers or SIC codes. Retail classification and historical symbol-to-CIK identity remain separate validation tasks.
+
+A practical first backtest window, if the archive is obtained, may be 2009-2018: that overlaps the SEC's XBRL reporting era and the historical price archive. This is a proposed test window, not a claim that all required financial facts or historical retail names are already available.
+
 ## 6. Go / no-go decision
 
 Do not build or publish performance results until all of these pass:
