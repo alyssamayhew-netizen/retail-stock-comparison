@@ -37,6 +37,43 @@ class BacktestV1EngineTests(unittest.TestCase):
         self.assertAlmostEqual(result["annual_results"].iloc[0]["Overall"], 0.10)
         self.assertEqual(result["annual_results"].iloc[0]["overall_holdings_used"], 1)
 
+    def test_missing_selected_holding_withholds_period_return(self):
+        scores = pd.DataFrame([
+            {"ticker": "AAA", "available_date": "2009-12-31",
+             "overall_score": 2, "risk_score": 2, "valuation_score": 2, "quality_score": 2},
+            {"ticker": "BBB", "available_date": "2009-12-31",
+             "overall_score": 1, "risk_score": 1, "valuation_score": 1, "quality_score": 1},
+        ])
+        prices = pd.DataFrame([
+            {"date": "2010-01-04", "ticker": "AAA", "adjusted_close": 100},
+            {"date": "2010-12-31", "ticker": "AAA", "adjusted_close": 110},
+            {"date": "2011-01-03", "ticker": "AAA", "adjusted_close": 110},
+            {"date": "2011-12-30", "ticker": "AAA", "adjusted_close": 121},
+        ])
+        benchmark = pd.DataFrame([
+            {"date": "2010-01-04", "adjusted_close": 100},
+            {"date": "2010-12-31", "adjusted_close": 105},
+            {"date": "2011-01-03", "adjusted_close": 105},
+            {"date": "2011-12-30", "adjusted_close": 110},
+        ])
+        result = run_annual_backtest(
+            scores, prices, benchmark,
+            BacktestConfig(top_n=2, first_rebalance="2010-01-01", last_rebalance="2011-01-01")
+        )
+        first = result["annual_results"].iloc[0]
+        self.assertEqual(first["overall_holdings_selected"], 2)
+        self.assertEqual(first["overall_holdings_used"], 1)
+        self.assertTrue(pd.isna(first["Overall"]))
+        self.assertIsNone(result["summary"]["Overall"]["cagr"])
+        self.assertEqual(result["summary"]["Overall"]["missing_periods"], 1)
+
+    def test_first_year_loss_counts_against_initial_capital(self):
+        from research.backtest_v1_engine import _metrics
+
+        result = _metrics([-0.25, 0.10])
+        self.assertAlmostEqual(result["max_drawdown_annual_checkpoints"], -0.25)
+        self.assertEqual(result["periods"], 2)
+
     def test_duplicate_price_rows_are_rejected(self):
         scores = pd.DataFrame(columns=[
             "ticker", "available_date", "overall_score", "risk_score",
