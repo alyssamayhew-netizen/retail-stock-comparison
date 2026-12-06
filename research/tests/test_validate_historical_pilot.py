@@ -13,6 +13,15 @@ class HistoricalPilotValidationTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows(rows)
 
+    def test_checked_in_pilot_matches_checked_in_live_universe(self):
+        root = Path(__file__).resolve().parents[2]
+        rows = validate_pilot(
+            root / "research" / "HISTORICAL_TRACK_RECORD_PILOT.csv",
+            root / "retail_company_scores.csv",
+        )
+        self.assertEqual(len(rows), 19)
+        self.assertEqual(len({row["category_universe"] for row in rows}), 9)
+
     def test_accepts_matching_us_subset(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
