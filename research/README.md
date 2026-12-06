@@ -210,3 +210,8 @@ Run tests:
 ```bash
 python -m unittest research.tests.test_security_identity -v
 ```
+
+
+## Historical ticker source assessment
+
+See [HISTORICAL_TICKER_SOURCE_ASSESSMENT.md](HISTORICAL_TICKER_SOURCE_ASSESSMENT.md) for the free-source review and recommended V1 evidence pipeline. The key conclusion is that there is no single verified free historical ticker-to-CIK master file: Alpha Vantage offers point-in-time listing universes from 2010 but not CIK identity history; SEC EDGAR provides authoritative CIKs and dated filings from 1994 but its ticker association files are current-only. The assessment documents the limitations and a conservative hybrid approach.
