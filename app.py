@@ -294,7 +294,8 @@ ratings = [
     "Strong",
     "Above Average",
     "Average",
-    "Below Average"
+    "Below Average",
+    "Not Rated"
 ]
 
 selected_ratings = st.sidebar.multiselect(
@@ -407,7 +408,7 @@ for group, formulas in formula_options.items():
             customized_df[overall_score_column]
         )
         score_values = pd.to_numeric(score_values, errors="coerce")
-        formula_values.append(score_values * weight)
+        formula_values.append(score_values.fillna(0) * weight)
         formula_weights.append(score_values.notna().astype(float) * weight)
         formula_counts.append(score_values.notna().astype(int))
 
