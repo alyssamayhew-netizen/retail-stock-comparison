@@ -207,6 +207,33 @@ div[data-testid="stExpander"] {
     color: #657064 !important;
 }
 
+/* FINAL MULTISELECT CHIP OVERRIDES
+   Use global BaseWeb selectors because Streamlit's sidebar wrapper
+   can differ between versions. */
+[data-baseweb="tag"],
+[data-baseweb="tag"] *,
+[data-baseweb="tag"] span,
+[data-baseweb="tag"] div,
+[data-baseweb="tag"] p {
+    background-color: #344D3B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #344D3B !important;
+}
+
+[data-baseweb="tag"] svg,
+[data-baseweb="tag"] svg * {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* Keep the multiselect control itself light, not charcoal. */
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border-color: #C8D2C3 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
