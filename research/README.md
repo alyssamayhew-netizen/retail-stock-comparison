@@ -273,3 +273,12 @@ The script used for the live retrieval is `research/run_yahoo_price_smoke_test.p
 ```bash
 python -m unittest research.tests.test_yahoo_price_pilot -v
 ```
+
+
+## First company-level July 1, 2025 input reconstruction
+
+The first company-specific historical formula audit is available in [WMT_2025_SNAPSHOT_FORMULA_AUDIT.md](WMT_2025_SNAPSHOT_FORMULA_AUDIT.md), with raw four-year financial inputs in `WMT_2025_ANNUAL_INPUTS.csv` and point-in-time market/balance-sheet inputs in `WMT_2025_SNAPSHOT_INPUTS.csv`.
+
+This is an input reconstruction for Walmart only, not a six-company scorecard or a backtest result. NWC/TA and STA reconcile to the previously manually verified SEC input file. Four-year CFOA, MS, and MG have been calculated from filed annual statements but still require exact notebook/Yahoo definition reconciliation. SNOA, BM, Earnings Yield, and ROC are explicitly marked as candidates until the debt, EBIT, and invested-capital definitions are reconciled. No scores or recommendations are produced.
+
+The calculation regression tests are in `research/tests/test_wmt_2025_snapshot_inputs.py`.

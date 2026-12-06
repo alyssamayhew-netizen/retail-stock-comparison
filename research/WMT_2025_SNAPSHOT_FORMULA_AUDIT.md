@@ -30,9 +30,9 @@ The FY2025 10-K reports FY2025, FY2024, and FY2023 results. The FY2024 10-K supp
 |---|---:|---|
 | NWC / Total Assets | -6.5661% | Verified against the manually checked SEC input file |
 | STA | -6.2441% | Verified against the manually checked SEC input file |
-| CFOA | 20.7625% | Reconstructed from four annual company-reported FCF values divided by FY2022 total assets |
-| Margin Stability (MS) | 55.4727 | Calculated from four annual gross margins; sample standard deviation |
-| Margin Growth (MG) | -0.4210% | Geometric mean of the three consecutive annual gross-margin growth factors |
+| CFOA | 20.7625% | Reconstructed from four annual company-reported FCF values divided by FY2022 total assets; reconcile FCF definition to the notebook/Yahoo field |
+| Margin Stability (MS) | 55.4727 | Calculated from four annual gross margins using gross profit / net sales; denominator reconciliation pending |
+| Margin Growth (MG) | -0.4210% | Geometric mean of the three consecutive annual gross-margin growth factors using gross profit / net sales; denominator reconciliation pending |
 | SNOA | 48.8649% | Candidate only; debt definition must be reconciled to the live app's Yahoo field |
 | Book-to-Market (BM) | 11.6089% | Candidate only; uses common stock equity and reconstructed July 1 market cap |
 | Earnings Yield | 3.6053% | Candidate only; uses operating income as EBIT proxy and reconstructed EV |
@@ -42,9 +42,9 @@ The FY2025 10-K reports FY2025, FY2024, and FY2023 results. The FY2024 10-K supp
 
 - **NWC / TA:** (current assets - current liabilities) / total assets.
 - **STA:** (net income - operating cash flow) / total assets.
-- **CFOA:** sum of FY2025–FY2022 free cash flow divided by FY2022 total assets. Four-year FCF sum = $50,839 million.
-- **MS:** mean of the four gross margins divided by their sample standard deviation.
-- **MG:** geometric mean of the three annual gross-margin growth factors, minus one.
+- **CFOA:** sum of FY2025–FY2022 free cash flow divided by FY2022 total assets. Four-year FCF sum = $50,839 million. Walmart defines FCF as operating cash flow less property-and-equipment payments; reconcile that definition to the notebook/Yahoo FCF field before approval.
+- **MS:** mean of the four gross margins divided by their sample standard deviation. Gross margin here is gross profit / net sales, matching Walmart's own reported gross-profit-rate definition; we still need to confirm this denominator matches the exact notebook/Yahoo calculation.
+- **MG:** geometric mean of the three annual gross-margin growth factors, minus one, using the same gross profit / net sales definition. This remains provisional until the notebook denominator is confirmed.
 - **SNOA candidate:** total debt candidate is built from short-term borrowings ($3,068m) + current maturities of long-term debt ($2,598m) + long-term debt ($33,401m) = $39,067m. The company's separate debt note reports $35,999m total debt, excluding short-term borrowings. The live app's Yahoo `Total Debt` mapping must be reconciled before this candidate can be approved.
 - **BM candidate:** market cap = $98.239998 × 7,980,418,164 shares = approximately $783,996.264m. Common stock equity = $91,013m.
 - **Earnings Yield candidate:** operating income ($29,348m) is used as an EBIT proxy. Candidate EV = market cap + candidate debt - cash = approximately $814,026.264m.
