@@ -333,6 +333,15 @@ formula_options = {
     ],
 }
 
+def reset_customization():
+    for group_formulas in formula_options.values():
+        for formula_name, _, _, _ in group_formulas:
+            st.session_state[f"formula_{formula_name}"] = True
+    st.session_state["range_excellent"] = 80
+    st.session_state["range_strong"] = 70
+    st.session_state["range_above"] = 60
+    st.session_state["range_average"] = 50
+
 selected_formulas = {}
 with st.sidebar.expander("🧮 Choose formulas", expanded=True):
     st.caption("Unselected formulas won't contribute to the scores.")
@@ -361,14 +370,11 @@ with st.sidebar.expander("🎚️ Customize score ranges", expanded=False):
         min(50, above_min - 1), key="range_average"
     )
 
-if st.sidebar.button("↩️ Reset customization to defaults", use_container_width=True):
-    for formula_name in selected_formulas:
-        st.session_state[f"formula_{formula_name}"] = True
-    st.session_state["range_excellent"] = 80
-    st.session_state["range_strong"] = 70
-    st.session_state["range_above"] = 60
-    st.session_state["range_average"] = 50
-    st.rerun()
+st.sidebar.button(
+    "↩️ Reset customization to defaults",
+    use_container_width=True,
+    on_click=reset_customization
+)
 
 st.sidebar.divider()
 st.sidebar.caption(
@@ -412,7 +418,7 @@ for group, formulas in formula_options.items():
         weighted_total = sum(formula_values)
         available_weight = sum(formula_weights)
         customized_df[score_column] = (
-            weighted_total / available_weight.replace(0, pd.NA)
+            weighted_total / available_weight.where(available_weight != 0)
         )
         customized_df[count_column] = sum(formula_counts)
     else:
