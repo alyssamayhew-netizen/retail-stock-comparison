@@ -188,3 +188,25 @@ Run its offline tests:
 ```bash
 python -m unittest research.tests.test_marketparquet_coverage -v
 ```
+
+
+## Dated security identity bridge (conservative prototype)
+
+`research/security_identity.py` normalizes source-verified ticker-to-CIK intervals and resolves a ticker only within its documented effective dates:
+
+```python
+from research.security_identity import normalize_identity_intervals, resolve_ticker_at_date
+
+identity = normalize_identity_intervals(source_verified_records)
+cik = resolve_ticker_at_date(identity, "OLD", "2014-06-30")
+```
+
+The input must include `ticker`, `cik`, `valid_from`, `valid_to`, and `evidence_source`. It preserves ticker reuse across non-overlapping periods, pads CIKs to ten digits, and rejects overlapping assignments to different issuers. A missing match returns `None`; it is not filled from today's ticker list.
+
+This is deliberately a validation layer, not a historical ticker discovery system. The SEC warns that its current ticker/CIK association files are periodically updated and do not guarantee accuracy or scope. Current associations must not be backfilled as historical identity evidence. Each supplied interval still needs a dated filing, exchange notice, or other defensible source.
+
+Run tests:
+
+```bash
+python -m unittest research.tests.test_security_identity -v
+```
