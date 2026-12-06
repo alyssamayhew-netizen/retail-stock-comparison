@@ -26,3 +26,20 @@ jobs:
         run: python -m pip install --upgrade pandas pyarrow
       - name: Run offline research tests
         run: python -m unittest discover -s research/tests -v
+
+  yahoo-price-smoke-test:
+    # Live Yahoo availability is external and must not make deterministic unit tests flaky.
+    needs: offline-tests
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install price-data dependencies
+        run: python -m pip install --upgrade pandas yfinance
+      - name: Retrieve and validate adjusted pilot prices
+        run: python research/run_yahoo_price_smoke_test.py
