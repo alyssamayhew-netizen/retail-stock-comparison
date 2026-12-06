@@ -56,7 +56,8 @@ A practical outcome of this audit may be that some formula families can be recon
 2. resolves each existing pilot ticker to a current CIK (unmatched tickers remain unmatched);
 3. fetches Company Facts once per matched CIK;
 4. checks each candidate input group at each July 1 snapshot using the conservative annual fact selector;
-5. writes issuer mapping and fact-coverage CSVs for review.
+5. selects only standard US-GAAP facts reported in USD (no silent EUR/unit mixing or issuer-extension substitution);
+6. writes issuer mapping and fact-coverage CSVs, including selected value, unit, taxonomy, filing date, period, and accession for review.
 
 Run:
 
@@ -65,6 +66,6 @@ export SEC_USER_AGENT="Research Project contact@example.com"
 python research/sec_pilot_coverage.py
 ```
 
-The current SEC ticker file is used only to identify the present issuer for each already-selected live-app ticker. It is **not** evidence of the ticker's historical identity or listing status. Review each SEC issuer name against the pilot before accepting the mapping. Candidate tag presence is only a coverage signal; the script does not establish formula equivalence, compute historical market capitalization, or produce a backtest result.
+The current SEC ticker file is used only to identify the present issuer for each already-selected live-app ticker. It is **not** evidence of the ticker's historical identity or listing status. Review each SEC issuer name against the pilot before accepting the mapping. Candidate tag presence is only a coverage signal; selected values are raw filing observations, not yet approved formula inputs. The script does not establish formula equivalence, compute historical market capitalization, or produce a backtest result.
 
 The SEC API documentation says Company Facts is public and does not require an API key, but the aggregate includes standard-taxonomy facts applying to the filing entity and omits custom extensions/dimensional disclosures. See the [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
