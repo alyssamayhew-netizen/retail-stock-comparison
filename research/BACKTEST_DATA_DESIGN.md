@@ -45,7 +45,7 @@ A current-company-only test may be useful as a code demonstration, but it must b
 
 ## 5. Candidate historical-price archive
 
-The ml4t/data provider documentation describes a local Wiki Prices archive with 3,199 US stocks, 15.4 million rows, 1962–2018 coverage, and delisted names. It also states that the data stopped updating on 2018-03-27 and requires a local Parquet archive. Treat this as a research lead, not as validated coverage. Before adopting it, verify the archive's provenance, exact symbol list, split/dividend treatment, delisting outcomes, and whether all selected securities can be mapped to stable issuer identities.
+The ml4t/data provider documentation describes a local Wiki Prices archive with 3,199 US stocks, 15.4 million rows, 1962–2018 coverage, and delisted names. It also states that the data stopped updating on 2018-03-27 and requires a local Parquet archive. Provider reference: https://github.com/ml4t/data/blob/main/docs/providers/wiki_prices.md. Treat this as a research lead, not as validated coverage. Before adopting it, verify the archive's provenance, exact symbol list, split/dividend treatment, delisting outcomes, and whether all selected securities can be mapped to stable issuer identities.
 
 ## 6. Go / no-go decision
 
