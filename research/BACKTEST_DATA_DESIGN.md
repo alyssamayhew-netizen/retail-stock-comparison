@@ -88,6 +88,16 @@ A further source check did not establish a dependable, free, broad-universe dail
 **Decision:** Keep the backtest engine data-agnostic. If useful, use a clearly labelled small sample to test ingestion and return calculations, but do not publish portfolio-performance results or claim a representative historical retail universe until price history, corporate actions, delisting outcomes, and issuer identity links are independently validated. No paid source is being adopted.
 
 
+### MarketParquet source review and audit utility (2026-12-06)
+
+A closer review of the provider's current documentation confirms the free tier is approximately the most recent 365 days of daily US stock/ETF/futures files, with unlimited downloads after creating a free account. The provider says the daily files are split-adjusted, and its data-quality page describes delisted listings as retained with a `-DELISTED` suffix. The free sample does **not** include dividends in the price series, so it is unsuitable for dividend-inclusive portfolio returns without a separately validated dividend source. Sources: https://marketparquet.com/pricing, https://marketparquet.com/documentation, https://marketparquet.com/data-quality.
+
+The provider states that prices are licensed from an institutional market-data vendor and that delisted histories are merged weekly. These are provider claims, not independent verification. A new local-file audit utility, `research/marketparquet_audit.py`, checks the observed date/timestamp schema, symbol count, delisted-suffix rows, duplicate symbol/date rows, missing closes, and whether dividend/split fields actually exist. Tests cover both the newer `date` and legacy `timestamp` schema. It does not validate the correctness of adjustments or terminal delisting proceeds.
+
+The provider's data license permits personal research/backtesting and publication of derived aggregate results, but prohibits redistribution of raw files or embedding extractable OHLCV histories in a public product. This means the free sample may be suitable for private pipeline validation and derived research, but we must not ship the raw files or expose the underlying price series in the Streamlit app. Source: https://marketparquet.com/pricing and https://marketparquet.com/fr/license (English version controls where translations differ).
+
+**Decision unchanged:** this is a useful no-cost recent-year smoke-test source, not a substitute for multi-year historical data. We have not downloaded or audited an actual provider file yet. The app remains disconnected from it, and no backtest performance claims are justified.
+
 ### Additional free price-data leads checked (2026-12-06)
 
 Two further leads are worth recording, but neither removes the main historical-data blocker:
