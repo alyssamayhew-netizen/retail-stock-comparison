@@ -241,3 +241,15 @@ python -m unittest research.tests.test_validate_historical_pilot -v
 ```
 
 The first proposed audit window is annual July 1 snapshots from 2018 through 2025, with each period measured through the following July 1. This is a target window, not a promise that every company/formula/year will have sufficient data. The 2025-2026 holding period is complete as of December 6, 2026; a July 2026 snapshot is not yet eligible for a completed 12-month result.
+
+## Historical formula-input audit and point-in-time fact selection
+
+See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for the mapping from current app formulas to historical SEC inputs and the key limitations around historical market capitalization, enterprise value, invested capital, and Yahoo-derived values.
+
+`research/sec_fact_selection.py` selects annual SEC Company Facts observations that were filed and had period ends on/before a selected July 1 snapshot. It rejects quarterly/YTD duration facts, distinguishes instant balance-sheet facts from duration flows, and chooses the latest amendment available by the cutoff. It does not claim that a tag is economically equivalent to the app's input; those definitions still require review.
+
+Run the offline tests:
+
+```bash
+python -m unittest research.tests.test_sec_fact_selection -v
+```
