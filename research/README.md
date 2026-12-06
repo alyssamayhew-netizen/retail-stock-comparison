@@ -162,3 +162,29 @@ Run the offline adapter tests:
 ```bash
 python -m unittest research.tests.test_marketparquet_adapter -v
 ```
+
+
+## MarketParquet dated price-coverage audit
+
+After normalizing daily files, use `research/marketparquet_coverage.py` to compare observed rows with an independently supplied market-session calendar and dated listing windows:
+
+```python
+from research.marketparquet_coverage import audit_price_coverage
+
+report = audit_price_coverage(
+    prices,
+    expected_sessions=us_market_sessions,
+    ticker_windows={
+        "AAA": ("2025-01-02", "2026-12-04"),
+        "BBB-DELISTED": ("2025-01-02", "2025-08-15"),
+    },
+)
+```
+
+The audit reports missing ticker-sessions, per-ticker coverage, and unexpected symbols. Listing windows must come from an independently validated historical security master; they must not be inferred from the first and last observed price rows, because doing so would conceal missing history. The session calendar also needs independent validation. This is a completeness diagnostic, not proof that a security was actually tradable on every supplied date.
+
+Run its offline tests:
+
+```bash
+python -m unittest research.tests.test_marketparquet_coverage -v
+```
