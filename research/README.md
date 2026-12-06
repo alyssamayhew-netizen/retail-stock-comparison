@@ -141,3 +141,24 @@ Offline tests:
 ```bash
 python -m unittest research.tests.test_marketparquet_audit -v
 ```
+
+
+## MarketParquet daily price normalization (price-return smoke tests only)
+
+`research/marketparquet_adapter.py` normalizes a list of daily Parquet DataFrames that may span the provider's current `date` schema and legacy `timestamp` schema:
+
+```python
+import pandas as pd
+from research.marketparquet_adapter import normalize_daily_prices
+
+frames = [pd.read_parquet(path) for path in daily_files]
+prices = normalize_daily_prices(frames)
+```
+
+It keeps only `Stock` rows when `asset_type` is present, preserves `-DELISTED` suffixes, rejects invalid/duplicate rows, and emits `split_adjusted_close`. It deliberately does **not** rename that field to the engine's `adjusted_close`: the provider documents split-adjusted prices but excludes dividends, so these rows are not total returns and must not be used to publish a dividend-inclusive backtest.
+
+Run the offline adapter tests:
+
+```bash
+python -m unittest research.tests.test_marketparquet_adapter -v
+```
