@@ -305,16 +305,151 @@ selected_ratings = st.sidebar.multiselect(
 
 st.sidebar.divider()
 
+# ==========================================
+# CUSTOMIZE THE SCORING MODEL
+# ==========================================
+
+st.sidebar.subheader("⚙️ Customize Your Analysis")
+st.sidebar.caption(
+    "Choose which formulas contribute to scores and adjust the rating thresholds."
+)
+
+formula_options = {
+    "Risk": [
+        ("NWC / Total Assets", "NWC / Total Assets Score", "NWC / Total Assets Overall Score", 0.10),
+        ("STA", "STA Score", "STA Overall Score", 0.15),
+        ("SNOA", "SNOA Score", "SNOA Overall Score", 0.15),
+        ("CFOA", "CFOA Score", "CFOA Overall Score", 0.25),
+        ("Altman Z", "Altman Z Score", "Altman Z Overall Score", 0.35),
+    ],
+    "Valuation": [
+        ("Book-to-Market (BM)", "BM Score", "BM Overall Score", 0.50),
+        ("Earnings Yield", "Earnings Yield Score", "Earnings Yield Overall Score", 0.50),
+    ],
+    "Quality": [
+        ("Return on Capital (ROC)", "ROC Score", "ROC Overall Score", 0.40),
+        ("Margin Stability (MS)", "MS Score", "MS Overall Score", 0.30),
+        ("Margin Growth (MG)", "MG Score", "MG Overall Score", 0.30),
+    ],
+}
+
+selected_formulas = {}
+with st.sidebar.expander("🧮 Choose formulas", expanded=True):
+    st.caption("Unselected formulas won't contribute to the scores.")
+    for group, formulas in formula_options.items():
+        st.markdown(f"**{group}**")
+        for formula_name, _, _, _ in formulas:
+            selected_formulas[formula_name] = st.checkbox(
+                formula_name,
+                value=True,
+                key=f"formula_{formula_name}"
+            )
+
+with st.sidebar.expander("🎚️ Customize score ranges", expanded=False):
+    st.caption("Set the minimum score needed for each rating.")
+    excellent_min = st.slider("Excellent minimum", 50, 100, 80, key="range_excellent")
+    strong_min = st.slider(
+        "Strong minimum", 30, excellent_min - 1,
+        min(70, excellent_min - 1), key="range_strong"
+    )
+    above_min = st.slider(
+        "Above Average minimum", 20, strong_min - 1,
+        min(60, strong_min - 1), key="range_above"
+    )
+    average_min = st.slider(
+        "Average minimum", 0, above_min - 1,
+        min(50, above_min - 1), key="range_average"
+    )
+
+if st.sidebar.button("↩️ Reset customization to defaults", use_container_width=True):
+    for formula_name in selected_formulas:
+        st.session_state[f"formula_{formula_name}"] = True
+    st.session_state["range_excellent"] = 80
+    st.session_state["range_strong"] = 70
+    st.session_state["range_above"] = 60
+    st.session_state["range_average"] = 50
+    st.rerun()
+
+st.sidebar.divider()
 st.sidebar.caption(
     "A higher Risk Score means a stronger financial risk profile."
 )
 
 
 # ==========================================
+# RECALCULATE SCORES USING SELECTED FORMULAS
+# ==========================================
+
+customized_df = df.copy()
+category_sizes = customized_df["Category_Universe"].map(
+    customized_df["Category_Universe"].value_counts()
+)
+
+for group, formulas in formula_options.items():
+    formula_values = []
+    formula_weights = []
+    formula_counts = []
+
+    for formula_name, category_score_column, overall_score_column, weight in formulas:
+        if not selected_formulas[formula_name]:
+            continue
+
+        # Small peer groups use the overall-retail percentile, matching
+        # the original scoring approach.
+        score_values = customized_df[category_score_column].where(
+            category_sizes >= 5,
+            customized_df[overall_score_column]
+        )
+        score_values = pd.to_numeric(score_values, errors="coerce")
+        formula_values.append(score_values * weight)
+        formula_weights.append(score_values.notna().astype(float) * weight)
+        formula_counts.append(score_values.notna().astype(int))
+
+    score_column = f"{group} Score"
+    count_column = f"{group} Formula Count"
+
+    if formula_values:
+        weighted_total = sum(formula_values)
+        available_weight = sum(formula_weights)
+        customized_df[score_column] = (
+            weighted_total / available_weight.replace(0, pd.NA)
+        )
+        customized_df[count_column] = sum(formula_counts)
+    else:
+        customized_df[score_column] = pd.NA
+        customized_df[count_column] = 0
+
+customized_df["Eligible Categories"] = customized_df[
+    ["Risk Score", "Valuation Score", "Quality Score"]
+].notna().sum(axis=1)
+
+customized_df["Overall Score"] = customized_df[
+    ["Risk Score", "Valuation Score", "Quality Score"]
+].mean(axis=1, skipna=True)
+
+def assign_rating(score):
+    if pd.isna(score):
+        return "Not Rated"
+    if score >= excellent_min:
+        return "Excellent"
+    if score >= strong_min:
+        return "Strong"
+    if score >= above_min:
+        return "Above Average"
+    if score >= average_min:
+        return "Average"
+    return "Below Average"
+
+customized_df["Overall Rating"] = customized_df["Overall Score"].apply(assign_rating)
+customized_df["Overall Rank"] = (
+    customized_df["Overall Score"].rank(method="min", ascending=False).astype("Int64")
+)
+
+# ==========================================
 # FILTER COMPANY DATA
 # ==========================================
 
-filtered = df.copy()
+filtered = customized_df.copy()
 
 filtered = filtered[
     filtered["Country"].isin(selected_countries)
@@ -412,13 +547,13 @@ def show_company_details(company):
     score1, score2, score3 = st.columns(3)
     with score1:
         st.metric("🌿 Risk", f"{company['Risk Score']:.1f}" if pd.notna(company["Risk Score"]) else "—")
-        st.caption(f"{int(company['Risk Formula Count'])} of 5 formulas available")
+        st.caption(f"{int(company['Risk Formula Count'])} selected formulas available")
     with score2:
         st.metric("🏷️ Valuation", f"{company['Valuation Score']:.1f}" if pd.notna(company["Valuation Score"]) else "—")
-        st.caption(f"{int(company['Valuation Formula Count'])} of 2 formulas available")
+        st.caption(f"{int(company['Valuation Formula Count'])} selected formulas available")
     with score3:
         st.metric("✨ Quality", f"{company['Quality Score']:.1f}" if pd.notna(company["Quality Score"]) else "—")
-        st.caption(f"{int(company['Quality Formula Count'])} of 3 formulas available")
+        st.caption(f"{int(company['Quality Formula Count'])} selected formulas available")
 
     def formula_detail_table(row, formulas):
         detail_rows = []
@@ -496,7 +631,7 @@ selection_event = st.dataframe(
 if selection_event.selection.rows:
     selected_row_number = selection_event.selection.rows[0]
     selected_ticker = str(leaderboard.iloc[selected_row_number]["Ticker"])
-    selected_company = df.loc[df["Ticker"].astype(str) == selected_ticker].iloc[0]
+    selected_company = customized_df.loc[customized_df["Ticker"].astype(str) == selected_ticker].iloc[0]
     show_company_details(selected_company)
 
 
