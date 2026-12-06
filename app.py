@@ -159,16 +159,26 @@ div[data-testid="stExpander"] {
 
 /* BUTTONS */
 .stButton button {
-    background-color: #344D3B;
-    color: #FFFFFF;
+    background-color: #344D3B !important;
+    color: #FFFFFF !important;
     border: 1px solid #344D3B;
     border-radius: 8px;
 }
 
+.stButton button p,
+.stButton button span {
+    color: #FFFFFF !important;
+}
+
 .stButton button:hover {
-    background-color: #526B55;
-    color: #FFFFFF;
+    background-color: #526B55 !important;
+    color: #FFFFFF !important;
     border-color: #526B55;
+}
+
+.stButton button:hover p,
+.stButton button:hover span {
+    color: #FFFFFF !important;
 }
 
 /* CAPTIONS */
@@ -422,9 +432,6 @@ st.sidebar.button(
 )
 
 st.sidebar.divider()
-st.sidebar.caption(
-    "A higher Risk Score means a stronger financial risk profile."
-)
 
 
 # ==========================================
@@ -747,7 +754,8 @@ with st.expander("ℹ️ How does the scoring system work?"):
     st.markdown("""
     Each company receives three main scores:
 
-    - **Risk:** Measures financial risk and strength.
+    - **Risk:** Measures financial risk and strength. A higher Risk Score
+      means a stronger financial risk profile.
     - **Valuation:** Compares how attractively a company is valued.
     - **Quality:** Measures aspects of profitability and consistency.
 
