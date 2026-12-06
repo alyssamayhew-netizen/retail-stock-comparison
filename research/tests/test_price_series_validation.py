@@ -14,7 +14,7 @@ class PriceSeriesValidationTests(unittest.TestCase):
         self.history = pd.DataFrame(
             {
                 "Close": [100.0, 110.0, 120.0],
-                "Adj Close": [98.0, 107.8, 117.6],
+                "Adj Close": [98.0, 107.8, 114.66],
                 "Dividends": [0.0, 1.0, 0.0],
                 "Stock Splits": [0.0, 0.0, 0.0],
             },
@@ -23,7 +23,7 @@ class PriceSeriesValidationTests(unittest.TestCase):
 
     def test_uses_adjusted_close_not_raw_close(self):
         result = calculate_adjusted_return(self.history, "TEST")
-        self.assertAlmostEqual(result.return_fraction, 117.6 / 98.0 - 1.0)
+        self.assertAlmostEqual(result.return_fraction, 114.66 / 98.0 - 1.0)
         self.assertNotAlmostEqual(result.return_fraction, 120.0 / 100.0 - 1.0)
         self.assertEqual(result.start.observed_date, date(2025, 7, 1))
         self.assertEqual(result.end.observed_date, date(2026, 7, 1))
