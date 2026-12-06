@@ -76,6 +76,17 @@ A new research utility ingests that CSV in chunks and retains annual 10-K varian
 
 This dataset materially improves the historical issuer-universe plan because it supplies filing-date SIC and CIK records; it does **not** supply historical stock tickers or exchange listing intervals. We still need a reliable dated bridge from each Wiki Prices symbol to issuer CIK. The SEC master index parser remains a useful independent filing-inventory tool, but the Notre Dame file is the more direct first choice for historical SIC.
 
+
+### Free price-data alternatives checked (2026-12-06)
+
+A further source check did not establish a dependable, free, broad-universe daily-price archive that meets the Version 1 requirements:
+
+- **Wiki Prices / WIKI/PRICES:** Community-maintained documentation still describes roughly 3,199 US symbols, 1962-2018 coverage, and delisted names. However, the archive is frozen at 2018-03-27, and current free-download entitlement through Nasdaq Data Link is not verified. Some third-party downloader documentation says an API key is required, but that alone does not prove the dataset is currently available to a free account. Do not make this the assumed acquisition path.
+- **Sharadar:** Its current public site advertises a free entry-level sample for the 30 Dow Jones Industrial Average companies, including fundamentals and market data. That is useful for a small pipeline smoke test, but it is not a broad retail universe and cannot support a retail-sector survivorship-free backtest. Nasdaq's current SEP documentation labels the 21,000-company historical equity-prices dataset Premium.
+- **Yahoo Finance / yfinance:** Remains a possible no-cost source for active/current symbols and recent price-history prototyping, but it is unofficial and does not establish complete delisted-security coverage. It cannot solve survivorship bias on its own.
+
+**Decision:** Keep the backtest engine data-agnostic. If useful, use a clearly labelled small sample to test ingestion and return calculations, but do not publish portfolio-performance results or claim a representative historical retail universe until price history, corporate actions, delisting outcomes, and issuer identity links are independently validated. No paid source is being adopted.
+
 ## 6. Go / no-go decision
 
 Do not build or publish performance results until all of these pass:
