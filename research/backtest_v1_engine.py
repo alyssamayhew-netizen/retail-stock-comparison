@@ -22,8 +22,8 @@ STRATEGIES = {
 @dataclass(frozen=True)
 class BacktestConfig:
     top_n: int = 20
-    first_rebalance: str = "2010-01-01"
-    last_rebalance: str = "2017-01-01"
+    first_rebalance: str = "2010-07-01"
+    last_rebalance: str = "2017-07-01"
 
 
 def _validate_inputs(scores: pd.DataFrame, prices: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -121,8 +121,8 @@ def run_annual_backtest(
     prices: date, ticker, adjusted_close.
     benchmark_prices: date, adjusted_close for one broad-market benchmark.
 
-    Rebalance dates are January 1 of each year in the configured inclusive
-    range. Only score snapshots available by that date are eligible. The
+    Rebalance dates repeat annually using the month/day in first_rebalance
+    (July 1 by default). Only score snapshots available by that date are eligible. The
     engine does not create historical scores or fix survivorship bias; those
     properties must be established by the upstream data.
     """
@@ -148,7 +148,7 @@ def run_annual_backtest(
 
     first = pd.Timestamp(config.first_rebalance)
     last = pd.Timestamp(config.last_rebalance)
-    dates = pd.date_range(first, last, freq="YS")
+    dates = pd.date_range(first, last, freq=pd.DateOffset(years=1))
     if len(dates) < 2:
         raise ValueError("Choose at least two annual rebalance dates.")
 
