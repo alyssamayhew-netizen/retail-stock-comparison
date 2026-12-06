@@ -42,6 +42,30 @@ class SecPilotCoverageTests(unittest.TestCase):
                                     "val": 100,
                                     "accn": "a",
                                 }
+                            ],
+                            "EUR": [
+                                {
+                                    "end": "2021-01-31",
+                                    "filed": "2021-03-15",
+                                    "form": "10-K",
+                                    "val": 999,
+                                    "accn": "eur",
+                                }
+                            ],
+                        }
+                    }
+                },
+                "issuer-extension": {
+                    "Assets": {
+                        "units": {
+                            "USD": [
+                                {
+                                    "end": "2021-01-31",
+                                    "filed": "2021-03-15",
+                                    "form": "10-K",
+                                    "val": 777,
+                                    "accn": "custom",
+                                }
                             ]
                         }
                     }
@@ -53,6 +77,9 @@ class SecPilotCoverageTests(unittest.TestCase):
         self.assertEqual(len(assets), 8)
         self.assertTrue(assets[3]["has_asof_fact"])
         self.assertEqual(assets[3]["selected_tag"], "Assets")
+        self.assertEqual(assets[3]["selected_value"], 100)
+        self.assertEqual(assets[3]["selected_unit"], "USD")
+        self.assertEqual(assets[3]["selected_taxonomy"], "us-gaap")
         self.assertFalse(assets[0]["has_asof_fact"])
 
 
