@@ -207,33 +207,35 @@ div[data-testid="stExpander"] {
     color: #657064 !important;
 }
 
-/* FINAL MULTISELECT CHIP OVERRIDES
-   Use global BaseWeb selectors because Streamlit's sidebar wrapper
-   can differ between versions. */
-[data-baseweb="tag"],
-[data-baseweb="tag"] *,
-[data-baseweb="tag"] span,
-[data-baseweb="tag"] div,
-[data-baseweb="tag"] p {
+/* FINAL MULTISELECT CHIP STYLING
+   Style the chip container, but keep its text and icons transparent
+   so the white foreground remains visible. */
+[data-baseweb="tag"] {
     background-color: #344D3B !important;
+    border: 1px solid #344D3B !important;
+}
+
+[data-baseweb="tag"] * {
+    background-color: transparent !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    border-color: #344D3B !important;
+    border-color: transparent !important;
+    opacity: 1 !important;
 }
 
 [data-baseweb="tag"] svg,
 [data-baseweb="tag"] svg * {
+    background: transparent !important;
     fill: #FFFFFF !important;
     color: #FFFFFF !important;
     stroke: #FFFFFF !important;
 }
 
-/* Keep the multiselect control itself light, not charcoal. */
+/* Keep the multiselect control itself light. */
 [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     border-color: #C8D2C3 !important;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
