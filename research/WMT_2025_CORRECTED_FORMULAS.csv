@@ -1,0 +1,2 @@
+ticker,snapshot_date,nwc_to_total_assets,sta,cfoa,snoa,book_to_market,earnings_yield,roc,market_cap_usd_millions,enterprise_value_usd_millions,net_ppe_plus_nwc_usd_millions,status
+WMT,2025-07-01,-0.065661387,-0.062440812,0.20762476517193498,0.4886493905828857,0.11608856333195178,0.035039866675806046,0.2853004364859479,783996.2644705237,837560.2644705237,102867,corrected formulas; one-company inputs; not peer-ranked
