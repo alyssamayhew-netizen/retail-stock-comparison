@@ -44,6 +44,18 @@ class FullFactorPilotTests(unittest.TestCase):
         self.assertTrue(math.isclose(self.summary["benchmark_return_pct"], 22.0794, abs_tol=1e-8))
         self.assertTrue(math.isclose(self.summary["difference_percentage_points"], -28.0692, abs_tol=1e-8))
 
+    def test_category_strategy_portfolios(self):
+        expected = {
+            "Risk": (["LOW", "COST", "WMT"], 1.6591),
+            "Valuation": (["TGT", "WMT", "HD"], 13.0549333333),
+            "Quality": (["AZO", "HD", "LOW"], -5.9898),
+            "Overall": (["LOW", "HD", "AZO"], -5.9898),
+        }
+        for strategy, (tickers, result) in expected.items():
+            details = self.summary["category_strategies"][strategy]
+            self.assertEqual(details["selected_tickers"], tickers)
+            self.assertTrue(math.isclose(details["portfolio_return_pct"], result, abs_tol=1e-8))
+
     def test_all_source_prices_use_exact_pilot_dates(self):
         for row in self.ranked:
             self.assertEqual(row["snapshot_date"], "2025-07-01")
