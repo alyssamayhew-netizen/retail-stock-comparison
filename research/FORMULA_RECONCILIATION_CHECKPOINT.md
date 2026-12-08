@@ -17,31 +17,30 @@ The live retail_company_scores.csv is a current dataset, not a July 1, 2025 poin
 | NWC / Total Assets | (Current Assets - Current Liabilities) / Total Assets | Reconstructed from eligible 10-K; verified for all six pilot companies |
 | STA | (Net Income - Operating Cash Flow) / Total Assets | Reconstructed from eligible 10-K; verified for all six pilot companies |
 | SNOA | ((Total Assets - Cash) - (Total Assets - short-term debt - long-term debt - minority interest - preferred stock - common equity)) / Total Assets | Map each component to point-in-time filing facts; preferred stock defaults to zero only if absent; minority interest cannot be silently assumed zero |
-| CFOA | Sum of four most recent annual Yahoo Free Cash Flow values / latest reported Total Assets | Historical reconstruction must use the same four-year FCF definition and latest assets available at snapshot |
+| CFOA | Sum of four most recent annual Yahoo Free Cash Flow values / latest reported Total Assets | Four annual FCF values divided by the latest available balance-sheet Total Assets at snapshot; for WMT FY2025 this is $260,823m |
 | BM | Common Stock Equity / market capitalization | Requires point-in-time common equity, shares outstanding and market price |
 | Earnings Yield | EBIT / EV, where EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | Requires point-in-time market cap and all balance-sheet components |
 | ROC | EBIT / (Net PPE + Net Working Capital) | Use this exact denominator |
 | Altman Z | 0.012 × WC/TA + 0.014 × retained earnings/TA + 0.033 × EBIT/TA + 0.006 × market cap/total liabilities + 0.999 × sales/TA | Requires all five components and point-in-time market cap |
 | Gross Profitability (original short-term app) | (Total Revenue - Cost Of Revenue) / Total Assets | Not the same as gross margin; not currently a category score in the live retail app |
-| MS | Mean of four annual (Yahoo Gross Profit / Yahoo Total Revenue) observations / sample standard deviation; pandas default ddof=1 | Exact notebook implementation recovered; four most recent common annual observations |
-| MG | Geometric annual growth in Yahoo Gross Profit / Yahoo Total Revenue across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Exact notebook implementation recovered; three year-to-year intervals |
+| MS | Mean of four annual (Yahoo Gross Profit / Yahoo Total Revenue) observations / sample standard deviation; pandas default ddof=1 | Four most recent common annual observations |
+| MG | Geometric annual growth in Yahoo Gross Profit / Yahoo Total Revenue across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Four annual margins, three adjacent-year growth intervals |
 
-### Important implementation detail for MS and MG
+## Important implementation detail for MS and MG
 
 The original notebook's calculate_ms(income, years=4) and calculate_mg(income, years=4) functions explicitly set years=4, intersect the Gross Profit and Total Revenue annual date indexes, and use the four most recent common observations in newest-to-oldest order.
 
 - MS is arithmetic mean gross margin divided by sample standard deviation (Pandas default ddof=1).
-- MG divides each newer-year gross margin by the next older-year gross margin, takes the geometric mean across the three adjacent-year ratios, and subtracts one.
-- Do not substitute an eight-year academic-paper version.
-- The code reads Yahoo's Gross Profit and Total Revenue rows. For the pilot reconstruction, Yahoo Gross Profit is mapped as Total Revenue minus Cost of Revenue, consistent with Yahoo's published annual financial statements. This can differ from an issuer's own separately reported gross-profit subtotal. Walmart is the clear example: SEC-reported Gross Profit is $162,785m, while Yahoo's Gross Profit field is $169,232m (= $680,985m Total Revenue - $511,753m Cost of Revenue).
+- MG divides each newer-year gross margin by the next older-year margin, takes the geometric mean across the three adjacent-year ratios, and subtracts one.
+- The code reads Yahoo's Gross Profit and Total Revenue rows. For the pilot reconstruction, Yahoo Gross Profit is mapped as Total Revenue minus Cost of Revenue. This can differ from an issuer's own separately reported gross-profit subtotal.
 
 ## Walmart reconstruction
 
-The Walmart audit now applies the exact original field mapping and records corrected results:
+The Walmart audit applies the original field mappings and records these results:
 
 - NWC / Total Assets: -6.5661%.
 - STA: -6.2441%.
-- CFOA: 20.7625%.
+- CFOA: **19.4918%**.
 - SNOA: 48.8649%.
 - BM: 11.6089%.
 - Earnings Yield: 3.5040%.
@@ -49,13 +48,21 @@ The Walmart audit now applies the exact original field mapping and records corre
 - MS: 56.3597.
 - MG: -0.3300%.
 
-The four annual gross margins used for MS/MG (FY2025 to FY2022) are 24.8511%, 24.3754%, 24.1405%, and 25.0987%. These use Yahoo Gross Profit / Yahoo Total Revenue, where Yahoo Gross Profit is Total Revenue less Cost of Revenue. The earlier provisional calculation using the SEC-reported Gross Profit subtotal has been superseded.
+### CFOA correction
+
+The original `calculate_cfoa` implementation in the user's earlier `financial_analysis.py` selects the four most recent annual Free Cash Flow observations, sums them, and divides by the latest reported Total Assets (the first non-null balance-sheet value). The previous research audit mistakenly divided by the oldest of the four annual asset observations.
+
+For WMT:
+- Four-year FCF sum (FY2025–FY2022): $50,839m.
+- Latest reported Total Assets at the snapshot (FY2025): $260,823m.
+- Correct CFOA = $50,839m / $260,823m = 19.4918%.
+- The previous 20.7625% used FY2022 assets ($244,860m) and is superseded.
 
 ## Six-company MS/MG reconstruction
 
-A point-in-time annual gross-margin input file and summary table now cover WMT, TGT, HD, LOW, COST and AZO. Each company has four annual observations; every source filing date is on or before July 1, 2025. Costco and AutoZone use FY2024 as their latest available fiscal year because their next fiscal-year filings were not available at the snapshot. The file documents the SEC filing source for every annual observation.
+A point-in-time annual gross-margin input file and summary table cover WMT, TGT, COST, HD, LOW and AZO. Each company has four annual observations; every source filing date is on or before July 1, 2025. Costco and AutoZone use FY2024 as their latest available fiscal year because their next fiscal-year filings were not available at the snapshot.
 
-These are reconstructed Yahoo-field-equivalent values, not archived yfinance downloads from July 2025. Yahoo's current annual financial statements were checked to confirm the Gross Profit / Total Revenue field mapping. Filing-based historical values remain subject to provider restatements and mapping differences.
+These are reconstructed Yahoo-field-equivalent values, not archived yfinance downloads from July 2025. Filing-based historical values remain subject to provider restatements and mapping differences.
 
 ## Scoring rules recovered from the live Store
 
