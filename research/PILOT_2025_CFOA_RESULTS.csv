@@ -1,0 +1,7 @@
+ticker,snapshot_date,four_year_fcf_sum_usd_millions,latest_annual_total_assets_usd_millions,assets_fiscal_year,latest_annual_filing_date,cfoa,status
+WMT,2025-07-01,50839,260823,2025,2025-03-14,0.194917626130,reconstructed_from_filed_annual_inputs
+TGT,2025-07-01,9616,57769,2025,2025-03-12,0.166456057747,reconstructed_from_filed_annual_inputs
+HD,2025-07-01,59772,96119,2024,2025-03-21,0.621854159948,reconstructed_from_filed_annual_inputs
+LOW,2025-07-01,28894,43102,2024,2025-03-24,0.670363324208,reconstructed_from_filed_annual_inputs
+COST,2025-07-01,22245,69831,2024,2024-10-09,0.318554796580,reconstructed_from_filed_annual_inputs
+AZO,2025-07-01,9511.071000000002,17176.538,2024,2024-10-28,0.553724563122,reconstructed_from_filed_annual_inputs
