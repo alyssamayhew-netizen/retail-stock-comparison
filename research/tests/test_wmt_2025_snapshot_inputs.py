@@ -34,6 +34,10 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
                 float(row["net_sales_usd_millions"]) - float(row["cost_of_sales_usd_millions"]),
                 places=6,
             )
+            self.assertGreaterEqual(
+                float(row["total_revenue_usd_millions"]),
+                float(row["net_sales_usd_millions"]),
+            )
             self.assertAlmostEqual(
                 float(row["free_cash_flow_usd_millions"]),
                 float(row["operating_cash_flow_usd_millions"]) - float(row["capex_usd_millions"]),
@@ -90,10 +94,10 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         self.assertTrue(math.isclose(result, 0.11608856333195178, abs_tol=1e-12))
 
     def test_margin_stability_and_growth_match_original_notebook(self):
-        # Original notebook uses years=4, gross profit / total revenue,
+        # Original notebook uses Gross Profit / Total Revenue, years=4,
         # and newest-to-oldest annual order.
         margins = [
-            float(row["gross_profit_usd_millions"]) / float(row["net_sales_usd_millions"])
+            float(row["gross_profit_usd_millions"]) / float(row["total_revenue_usd_millions"])
             for row in self.annual
         ]
         ms = statistics.mean(margins) / statistics.stdev(margins)
@@ -102,8 +106,8 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         ]
         mg = math.prod(adjacent_growth_ratios) ** (1 / len(adjacent_growth_ratios)) - 1
 
-        self.assertTrue(math.isclose(ms, 55.47265172177351, abs_tol=1e-12))
-        self.assertTrue(math.isclose(mg, -0.0042096540958166395, abs_tol=1e-12))
+        self.assertTrue(math.isclose(ms, 55.77557660014355, abs_tol=1e-12))
+        self.assertTrue(math.isclose(mg, -0.004461317942667353, abs_tol=1e-12))
 
 
 if __name__ == "__main__":
