@@ -17,7 +17,7 @@ The live retail_company_scores.csv is a current dataset, not a July 1, 2025 poin
 | NWC / Total Assets | (Current Assets - Current Liabilities) / Total Assets | Reconstructed from eligible 10-K; verified for all six pilot companies |
 | STA | (Net Income - Operating Cash Flow) / Total Assets | Reconstructed from eligible 10-K; verified for all six pilot companies |
 | SNOA | ((Total Assets - Cash) - (Total Assets - short-term debt - long-term debt - minority interest - preferred stock - common equity)) / Total Assets | Map each component to point-in-time filing facts; preferred stock defaults to zero only if absent; minority interest cannot be silently assumed zero |
-| CFOA | Sum of four most recent annual Yahoo Free Cash Flow values / latest reported Total Assets | Four annual FCF values divided by the latest available balance-sheet Total Assets at snapshot; for WMT FY2025 this is $260,823m |
+| CFOA | Sum of four most recent annual Yahoo Free Cash Flow values / latest Total Assets in the annual Yahoo balance-sheet series | Four annual FCF values divided by the latest annual-balance-sheet Total Assets at snapshot; for WMT FY2025 this is $260,823m. Quarterly 10-Q balance sheets are excluded under the annual-only V1 convention to match the original app's annual Yahoo balance-sheet input. |
 | BM | Common Stock Equity / market capitalization | Requires point-in-time common equity, shares outstanding and market price |
 | Earnings Yield | EBIT / EV, where EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | Requires point-in-time market cap and all balance-sheet components |
 | ROC | EBIT / (Net PPE + Net Working Capital) | Use this exact denominator |
@@ -50,11 +50,11 @@ The Walmart audit applies the original field mappings and records these results:
 
 ### CFOA correction
 
-The original `calculate_cfoa` implementation in the user's earlier `financial_analysis.py` selects the four most recent annual Free Cash Flow observations, sums them, and divides by the latest reported Total Assets (the first non-null balance-sheet value). The previous research audit mistakenly divided by the oldest of the four annual asset observations.
+The original `calculate_cfoa` implementation in the user's earlier `financial_analysis.py` selects the four most recent annual Free Cash Flow observations, sums them, and divides by the first non-null Total Assets value in Yahoo's annual `balance_sheet` series. The previous research audit mistakenly divided by the oldest of the four annual asset observations.
 
 For WMT:
 - Four-year FCF sum (FY2025–FY2022): $50,839m.
-- Latest reported Total Assets at the snapshot (FY2025): $260,823m.
+- Latest annual-balance-sheet Total Assets at the snapshot (FY2025): $260,823m. A Q1 FY2026 10-Q filed June 6, 2025 reported quarterly assets of $262,372m, but the pilot excludes quarterly balance sheets to preserve annual-only input parity.
 - Correct CFOA = $50,839m / $260,823m = 19.4918%.
 - The previous 20.7625% used FY2022 assets ($244,860m) and is superseded.
 
