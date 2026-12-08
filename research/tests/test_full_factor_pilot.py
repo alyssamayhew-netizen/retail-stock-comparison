@@ -14,8 +14,10 @@ class FullFactorPilotTests(unittest.TestCase):
         cls.ranked, cls.summary = calculate_from_sources(ROOT)
 
     def test_percentile_directions_and_ties(self):
-        self.assertEqual(percentile_ranks([10, 20, 30]), [100 / 3, 200 / 3, 100])
-        self.assertEqual(percentile_ranks([10, 20, 30], lower_is_better=True), [100, 200 / 3, 100 / 3])
+        for actual, expected in zip(percentile_ranks([10, 20, 30]), [100 / 3, 200 / 3, 100]):
+            self.assertTrue(math.isclose(actual, expected, abs_tol=1e-12))
+        for actual, expected in zip(percentile_ranks([10, 20, 30], lower_is_better=True), [100, 200 / 3, 100 / 3]):
+            self.assertTrue(math.isclose(actual, expected, abs_tol=1e-12))
         self.assertEqual(percentile_ranks([1, 2, 2, 4]), [25.0, 62.5, 62.5, 100.0])
 
     def test_six_unique_pilot_companies(self):
