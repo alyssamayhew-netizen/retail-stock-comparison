@@ -103,12 +103,26 @@ def calculate_from_sources(data_dir=ROOT):
     benchmark = float(prices["SPY"]["adjusted_return_pct"])
     selected = ranked[:3]
     portfolio_return = sum(row["forward_return_pct"] for row in selected) / len(selected)
+    category_strategies = {}
+    for strategy, score_key in (
+        ("Risk", "risk_score"),
+        ("Valuation", "valuation_score"),
+        ("Quality", "quality_score"),
+        ("Overall", "overall_score"),
+    ):
+        picks = sorted(combined, key=lambda row: (-row[score_key], row["ticker"]))[:3]
+        strategy_return = sum(row["forward_return_pct"] for row in picks) / len(picks)
+        category_strategies[strategy] = {
+            "selected_tickers": [row["ticker"] for row in picks],
+            "portfolio_return_pct": strategy_return,
+        }
     summary = {
         "selected_tickers": [row["ticker"] for row in selected],
         "portfolio_return_pct": portfolio_return,
         "benchmark_ticker": "SPY",
         "benchmark_return_pct": benchmark,
         "difference_percentage_points": portfolio_return - benchmark,
+        "category_strategies": category_strategies,
         "holding_period_start": SNAPSHOT,
         "holding_period_end": END_DATE,
         "portfolio_weighting": "equal_weight_top_three",
@@ -163,6 +177,14 @@ def write_artifacts(data_dir=ROOT):
         f'- Equal-weight portfolio return: **{summary["portfolio_return_pct"]:.4f}%**.',
         f'- SPY adjusted return: **{summary["benchmark_return_pct"]:.4f}%**.',
         f'- Difference versus SPY: **{summary["difference_percentage_points"]:.4f} percentage points**.',
+        "",
+        "## Category-only comparison",
+        "",
+        "| Strategy | Top three | Equal-weight return | Difference vs SPY |",
+        "|---|---|---:|---:|",
+        *[f'| {name} | {", ".join(details["selected_tickers"])} | {details["portfolio_return_pct"]:+.4f}% | {details["portfolio_return_pct"] - summary["benchmark_return_pct"]:+.4f} pp |' for name, details in summary["category_strategies"].items()],
+        "",
+        "The separate category comparison CSV records each selected stock and its equal portfolio weight.",
         "",
         "Returns use Yahoo Finance adjusted-close endpoint ratios, which incorporate splits and dividends; dividends are not added again. The pilot excludes transaction costs, slippage and taxes.",
         "",
