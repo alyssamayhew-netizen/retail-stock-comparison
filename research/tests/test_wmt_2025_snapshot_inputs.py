@@ -89,6 +89,22 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         result = float(row["common_stock_equity_usd_millions"]) / market_cap
         self.assertTrue(math.isclose(result, 0.11608856333195178, abs_tol=1e-12))
 
+    def test_margin_stability_and_growth_match_original_notebook(self):
+        # Original notebook uses years=4, gross profit / total revenue,
+        # and newest-to-oldest annual order.
+        margins = [
+            float(row["gross_profit_usd_millions"]) / float(row["net_sales_usd_millions"])
+            for row in self.annual
+        ]
+        ms = statistics.mean(margins) / statistics.stdev(margins)
+        adjacent_growth_ratios = [
+            newer / older for newer, older in zip(margins[:-1], margins[1:])
+        ]
+        mg = math.prod(adjacent_growth_ratios) ** (1 / len(adjacent_growth_ratios)) - 1
+
+        self.assertTrue(math.isclose(ms, 55.47265172177351, abs_tol=1e-12))
+        self.assertTrue(math.isclose(mg, -0.0042096540958166395, abs_tol=1e-12))
+
 
 if __name__ == "__main__":
     unittest.main()
