@@ -23,8 +23,8 @@ The live retail_company_scores.csv is a current dataset, not a July 1, 2025 poin
 | ROC | EBIT / (Net PPE + Net Working Capital) | Use this exact denominator |
 | Altman Z | 0.012 × WC/TA + 0.014 × retained earnings/TA + 0.033 × EBIT/TA + 0.006 × market cap/total liabilities + 0.999 × sales/TA | Requires all five components and point-in-time market cap |
 | Gross Profitability (original short-term app) | (Total Revenue - Cost Of Revenue) / Total Assets | Not the same as gross margin; not currently a category score in the live retail app |
-| MS | Mean of four annual gross margins / sample standard deviation of the four margins; gross margin = Gross Profit / Total Revenue | Exact notebook implementation recovered; four most recent common annual observations; pandas sample standard deviation (ddof=1) |
-| MG | Geometric annual growth of gross margin across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Exact notebook implementation recovered; three year-to-year intervals; positive gross margins required |
+| MS | Mean of four annual (Gross Profit / Total Revenue) observations / sample standard deviation of those margins; pandas default ddof=1 | Exact notebook implementation recovered; four most recent common annual observations |
+| MG | Geometric annual growth in Gross Profit / Total Revenue across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Exact notebook implementation recovered; three year-to-year intervals |
 
 ### Important implementation detail for MS and MG
 
@@ -32,7 +32,8 @@ The original notebook's calculate_ms(income, years=4) and calculate_mg(income, y
 
 - MS is arithmetic mean gross margin divided by sample standard deviation (Pandas default ddof=1).
 - MG divides each newer-year gross margin by the next older-year gross margin, takes the geometric mean across the three adjacent-year ratios, and subtracts one.
-- Do not substitute an eight-year academic-paper version. Do not confuse gross margin (gross profit / revenue) with gross profitability (gross profit / assets).
+- Do not substitute an eight-year academic-paper version. Do not confuse gross margin (Gross Profit / Total Revenue) with gross profitability (Gross Profit / Total Assets).
+- Keep Total Revenue distinct from Net Sales when a retailer reports membership fees or other revenue separately. Walmart is a confirmed example: FY2025 Total Revenue was $680,985m while Net Sales were $674,538m. Gross Profit is defined as Net Sales less Cost of Sales, but the notebook's denominator is Total Revenue.
 
 ## Walmart reconstruction
 
@@ -45,10 +46,10 @@ The Walmart audit now applies the original definitions and records corrected res
 - BM: 11.6089%.
 - Earnings Yield: 3.5040%.
 - ROC: 28.5300%.
-- MS: 55.4727.
-- MG: -0.4210%.
+- MS: 55.7756.
+- MG: -0.4461%.
 
-The four annual gross margins used for MS/MG (FY2025 to FY2022) are 24.1328%, 23.7296%, 23.4634%, and 24.4402%. The exact calculations and source inputs are in WMT_2025_SNAPSHOT_FORMULA_AUDIT.md.
+The four annual gross margins used for MS/MG (FY2025 to FY2022) are 23.9043%, 23.5286%, 23.2558%, and 24.2272%. These use gross profit divided by Total Revenue, not Net Sales. The exact calculations and source inputs are in WMT_2025_SNAPSHOT_FORMULA_AUDIT.md.
 
 Remaining Walmart caveats: EBIT is mapped to filed operating income and should be compared against the exact live Yahoo field if provider parity is required; redeemable noncontrolling interest is separately reported from the nonredeemable $6,408m minority-interest input used here. No category or peer percentile is calculated for one company.
 
@@ -67,7 +68,7 @@ The July 2025 pilot's agreed research Risk variant excludes Altman Z. It must be
 ## Next validation gate
 
 1. Reconstruct the remaining Walmart inputs for the full live Risk/Valuation/Quality model only after the EBIT and minority-interest mappings are reconciled.
-2. Extract four years of gross profit and revenue for the other five US pilot companies, using filings available by July 1, 2025.
+2. Extract four years of Gross Profit and Total Revenue for the other five US pilot companies, using filings available by July 1, 2025; do not substitute Net Sales when Total Revenue differs.
 3. Reconstruct all required factors for the six-company set; keep any unavailable inputs explicit.
 4. Only then calculate peer percentiles/category scores and compare category strategies with SPY.
 
