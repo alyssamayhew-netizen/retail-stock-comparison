@@ -1,0 +1,7 @@
+ticker,snapshot_date,shares_as_of_date,shares_outstanding,close_usd,market_cap_usd_millions,common_stock_equity_usd_millions,book_to_market,status
+WMT,2025-07-01,2025-06-04,7980418164,98.239998,783996.264471,91013,0.116088563332,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
+TGT,2025-07-01,2025-05-23,454365901,103.849998,47185.897910,14666,0.310813201604,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
+HD,2025-07-01,2025-05-20,994927985,373.160004,371267.330862,6640,0.017884686984,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
+LOW,2025-07-01,2025-05-27,560437659,228.639999,128138.465793,-14231,-0.111059547279,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
+COST,2025-07-01,2025-05-28,443477086,985.960022,437250.677469,23622,0.054023930018,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
+AZO,2025-07-01,2025-06-06,16728714,3718.590088,62207.230065,-4749.614,-0.076351478679,reconstructed_from_pre_snapshot_share_count_and_snapshot_close
