@@ -1,0 +1,7 @@
+ticker,snapshot_date,market_cap_usd_millions,total_debt_usd_millions,net_working_capital_usd_millions,enterprise_value_usd_millions,ebit_usd_millions,earnings_yield,net_ppe_usd_millions,roc,status
+WMT,2025-07-01,783996.264471,39067.000000,-17126.000000,837560.264471,29348,0.035039866676,119993,0.285300436486,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+TGT,2025-07-01,47185.897910,15940.000000,-1345.000000,59708.897910,5672,0.094994216918,33022,0.179057360230,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+HD,2025-07-01,371267.330862,53383.000000,3022.000000,419969.330862,21727,0.051734730142,26702,0.730958148298,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+LOW,2025-07-01,128138.465793,35487.000000,1601.000000,160263.465793,10466,0.065304964848,17649,0.543688311688,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+COST,2025-07-01,437250.677469,5897.000000,-1218.000000,434459.677469,9909,0.022807640188,29032,0.356259437693,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+AZO,2025-07-01,62207.230065,9024.381000,-1407.484000,72340.923065,3788.708,0.052372956267,6183.539,0.793271434269,filing_reconstructed_ebit_mapping_pending_yahoo_parity
