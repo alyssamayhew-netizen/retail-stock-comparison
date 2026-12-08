@@ -37,10 +37,10 @@ Start with the six-company data-plumbing sample (WMT, TGT, COST, HD, LOW, AZO) a
 | NWC / TA | Current assets, current liabilities, total assets | Balance-sheet instant facts; classified/unclassified balance sheets and tag choices need review |
 | STA | Net income, operating cash flow, total assets | Annual duration for income/cash flow; total assets instant at fiscal year-end |
 | SNOA | Total debt, total equity, cash, total assets | Debt must include current and long-term debt consistently; equity definition must match app |
-| CFOA | Four annual FCF values (operating cash flow less capex) and starting total assets | Needs four comparable annual cash-flow periods; capex may be tagged differently |
+| CFOA | Sum of the four most recent annual FCF values (operating cash flow less capex) divided by the latest reported Total Assets available at the snapshot | The original code uses the latest balance-sheet observation, not the oldest asset value in the four-year FCF window; capex mapping still needs review |
 | BM | Common equity and historical market capitalization | Requires historical share price × matching shares outstanding; today's market cap is invalid |
 | Earnings Yield | EBIT and historical enterprise value | Requires historical market cap plus debt/cash; operating income is only a candidate EBIT proxy |
-| ROC | EBIT and invested capital | Yahoo's Invested Capital definition must be reconciled before substitution |
+| ROC | EBIT / (Net PPE + Net Working Capital) | The original app's denominator is explicitly Net PPE plus NWC; historical EBIT mapping still needs review |
 | MS | Four annual gross margins | Gross profit and revenue must use matching annual periods/units |
 | MG | Three consecutive annual gross-margin growth ratios | Requires four annual gross-margin observations and careful zero/negative denominator handling |
 
