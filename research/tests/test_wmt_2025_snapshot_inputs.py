@@ -30,8 +30,13 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         self.assertEqual(len(self.annual), 4)
         for row in self.annual:
             self.assertAlmostEqual(
-                float(row["gross_profit_usd_millions"]),
+                float(row["sec_reported_gross_profit_usd_millions"]),
                 float(row["net_sales_usd_millions"]) - float(row["cost_of_sales_usd_millions"]),
+                places=6,
+            )
+            self.assertAlmostEqual(
+                float(row["yahoo_gross_profit_usd_millions"]),
+                float(row["total_revenue_usd_millions"]) - float(row["cost_of_sales_usd_millions"]),
                 places=6,
             )
             self.assertGreaterEqual(
@@ -93,11 +98,10 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         result = float(row["common_stock_equity_usd_millions"]) / market_cap
         self.assertTrue(math.isclose(result, 0.11608856333195178, abs_tol=1e-12))
 
-    def test_margin_stability_and_growth_match_original_notebook(self):
-        # Original notebook uses Gross Profit / Total Revenue, years=4,
-        # and newest-to-oldest annual order.
+    def test_margin_stability_and_growth_match_original_yahoo_fields(self):
+        # Original notebook uses Yahoo Gross Profit / Yahoo Total Revenue.
         margins = [
-            float(row["gross_profit_usd_millions"]) / float(row["total_revenue_usd_millions"])
+            float(row["yahoo_gross_profit_usd_millions"]) / float(row["total_revenue_usd_millions"])
             for row in self.annual
         ]
         ms = statistics.mean(margins) / statistics.stdev(margins)
@@ -106,8 +110,8 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         ]
         mg = math.prod(adjacent_growth_ratios) ** (1 / len(adjacent_growth_ratios)) - 1
 
-        self.assertTrue(math.isclose(ms, 55.77557660014355, abs_tol=1e-12))
-        self.assertTrue(math.isclose(mg, -0.004461317942667353, abs_tol=1e-12))
+        self.assertTrue(math.isclose(ms, 56.359721512447194, abs_tol=1e-12))
+        self.assertTrue(math.isclose(mg, -0.0033001840843416286, abs_tol=1e-12))
 
 
 if __name__ == "__main__":
