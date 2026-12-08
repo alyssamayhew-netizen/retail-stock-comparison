@@ -1,0 +1,7 @@
+ticker,snapshot_date,operating_assets_usd_millions,operating_liabilities_usd_millions,total_debt_usd_millions,snoa_numerator_usd_millions,total_assets_usd_millions,snoa,status
+AZO,2025-07-01,16878.366,12901.771,9024.381,3976.595,17176.538,0.231513183856,reconstructed_from_filed_annual_balance_sheet
+COST,2025-07-01,59925,40312,5897,19613,69831,0.280863799745,reconstructed_from_filed_annual_balance_sheet
+HD,2025-07-01,94460,36096,53383,58364,96119,0.607205651328,reconstructed_from_filed_annual_balance_sheet
+LOW,2025-07-01,41341,21846,35487,19495,43102,0.452299197253,reconstructed_from_filed_annual_balance_sheet
+TGT,2025-07-01,53007,27163,15940,25844,57769,0.447367965518,reconstructed_from_filed_annual_balance_sheet
+WMT,2025-07-01,251786,124335,39067,127451,260823,0.488649390583,reconstructed_from_filed_annual_balance_sheet
