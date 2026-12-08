@@ -22,7 +22,7 @@ class TwoFactorRiskPilotTests(unittest.TestCase):
         financials, prices = pilot.load_inputs()
         ranked, portfolio, benchmark = pilot.build_results(financials, prices)
         self.assertEqual([r["ticker"] for r in ranked], ["LOW", "COST", "WMT", "HD", "TGT", "AZO"])
-        self.assertEqual([r["ticker"] for r in ranked[:3]], ["LOW", "WMT", "COST"])
+        self.assertEqual([r["ticker"] for r in ranked[:3]], ["LOW", "COST", "WMT"])
         self.assertAlmostEqual(portfolio, 1.6591, places=4)
         self.assertAlmostEqual(benchmark, 22.0794, places=4)
 
