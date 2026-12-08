@@ -1,7 +1,7 @@
 ticker,snapshot_date,working_capital_to_assets,retained_earnings_to_assets,ebit_to_assets,market_cap_to_total_liabilities,sales_to_assets,altman_z,status
-WMT,2025-07-01,-5.740569893729,-1.713651757562,-45.778130561719,0.239551531972,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
-TGT,2025-07-01,-6.014869888476,-4.217100371747,-35.082452044610,0.404472345776,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
-HD,2025-07-01,29.627068166777,7.189609530113,122.854841495698,0.560947628421,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
-LOW,2025-07-01,-9.243597751405,6.537164272330,80.036518425984,0.685194923154,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
-COST,2025-07-01,-14.465517241379,-8.135467980296,-358.990703612479,0.181601317336,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
-AZO,2025-07-01,3.143895063816,-2.691830244607,-44.197468674600,1.185821211461,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+WMT,2025-07-01,-0.065661387224,0.37693378268,0.112520751621,4.805930595656,2.610908547176,2.645335543317,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+TGT,2025-07-01,-0.023282383285,0.140040506154,0.098184147207,1.094724218732,1.844691789714,1.854336698581,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+HD,2025-07-01,0.031440193926,0.931480768631,0.226042717881,4.149211893293,1.65954701984,1.703660166958,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+LOW,2025-07-01,0.037144448053,-0.343348336504,0.24281935873,2.234986238292,1.941302027748,1.956422538654,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+COST,2025-07-01,-0.017442110238,0.252309146368,0.141899729347,9.46245703218,3.64384012831,3.704976744169,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+AZO,2025-07-01,-0.081942240049,-0.257617804007,0.220574600074,2.837124817889,1.076483980648,1.095119251241,filing_reconstructed_ebit_mapping_pending_yahoo_parity
