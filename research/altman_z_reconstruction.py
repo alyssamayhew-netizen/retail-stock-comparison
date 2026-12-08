@@ -30,18 +30,24 @@ def calculate(rows):
         if n["market_cap_usd_millions"] <= 0 or n["sales_usd_millions"] <= 0:
             raise ValueError(f"{ticker}: market cap and sales must be positive")
         ta = n["total_assets_usd_millions"]
-        components = {
-            "working_capital_to_assets": 0.012 * n["working_capital_usd_millions"] / ta,
-            "retained_earnings_to_assets": 0.014 * n["retained_earnings_usd_millions"] / ta,
-            "ebit_to_assets": 0.033 * n["ebit_usd_millions"] / ta,
-            "market_cap_to_total_liabilities": 0.006 * n["market_cap_usd_millions"] / n["total_liabilities_usd_millions"],
-            "sales_to_assets": 0.999 * n["sales_usd_millions"] / ta,
+        ratios = {
+            "working_capital_to_assets": n["working_capital_usd_millions"] / ta,
+            "retained_earnings_to_assets": n["retained_earnings_usd_millions"] / ta,
+            "ebit_to_assets": n["ebit_usd_millions"] / ta,
+            "market_cap_to_total_liabilities": n["market_cap_usd_millions"] / n["total_liabilities_usd_millions"],
+            "sales_to_assets": n["sales_usd_millions"] / ta,
         }
-        z = sum(components.values())
+        z = (
+            0.012 * ratios["working_capital_to_assets"]
+            + 0.014 * ratios["retained_earnings_to_assets"]
+            + 0.033 * ratios["ebit_to_assets"]
+            + 0.006 * ratios["market_cap_to_total_liabilities"]
+            + 0.999 * ratios["sales_to_assets"]
+        )
         results.append({
             "ticker": ticker,
             "snapshot_date": row["snapshot_date"],
-            **{key: round(value, 12) for key, value in components.items()},
+            **{key: round(value, 12) for key, value in ratios.items()},
             "altman_z": z,
             "status": "filing_reconstructed_ebit_mapping_pending_yahoo_parity",
         })
