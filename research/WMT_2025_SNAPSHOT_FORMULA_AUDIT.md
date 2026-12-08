@@ -16,7 +16,7 @@ This is a one-company reconstruction of point-in-time inputs and original app fo
 |---|---|---:|---|
 | NWC / Total Assets | (Current Assets - Current Liabilities) / Total Assets | -6.5661% | Verified |
 | STA | (Net Income - Operating Cash Flow) / Total Assets | -6.2441% | Verified |
-| CFOA | Sum of four most recent annual Free Cash Flow values / latest annual Total Assets available at snapshot | 20.7625% | Reconstructed; annual FCF source definition matches OCF less capex |
+| CFOA | Sum of four most recent annual Free Cash Flow values / latest reported Total Assets | 19.4918% | Reconstructed; denominator corrected to latest assets |
 | SNOA | ((Total Assets - Cash) - (Total Assets - short-term debt - long-term debt - minority interest - preferred stock - common equity)) / Total Assets | 48.8649% | Recalculated from explicit filing components |
 | BM | Common Stock Equity / Market Capitalization | 11.6089% | Recalculated; point-in-time shares and price |
 | Earnings Yield | EBIT / EV; EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | 3.5040% | Recalculated using the exact original EV adjustment |
@@ -35,7 +35,7 @@ Gross Margin = Yahoo Finance Gross Profit / Yahoo Finance Total Revenue
 - **MS (Margin Stability):** arithmetic mean of the four gross margins divided by their sample standard deviation (pandas.Series.std(), default ddof=1). A zero or missing standard deviation returns unavailable.
 - **MG (Margin Growth):** calculate each newer-year gross margin divided by the next older-year gross margin; multiply the three ratios, take the one-third power, then subtract one. This is the geometric annual growth rate across the three intervals. Non-positive ratios return unavailable.
 
-### Yahoo field mapping matters
+## Yahoo field mapping matters
 
 The notebook reads the Yahoo Finance rows named Gross Profit and Total Revenue. The current Yahoo Finance income-statement presentation shows Gross Profit = Total Revenue - Cost of Revenue for Walmart and the other pilot issuers. This is not always the same as an issuer's separately presented SEC "Gross profit" or "Gross margin" subtotal.
 
@@ -44,8 +44,6 @@ For Walmart FY2025:
 - Yahoo Cost of Revenue = $511,753m.
 - Yahoo Gross Profit = $680,985m - $511,753m = $169,232m.
 - The issuer's 10-K separately reports Gross Profit of $162,785m, defined as Net Sales less Cost of Sales. That SEC subtotal is not the Yahoo Gross Profit field consumed by the original notebook.
-
-The earlier provisional MS/MG calculation used the SEC-reported gross-profit subtotal. It has now been replaced with the Yahoo field mapping used by the app. This is a key reconciliation: we must not substitute a similarly named issuer subtotal for the exact source field the code reads.
 
 ### Walmart's four annual observations
 
@@ -64,7 +62,8 @@ The earlier provisional MS/MG calculation used the SEC-reported gross-profit sub
 ## Other point-in-time inputs
 
 - Four annual FCF values (FY2025 to FY2022): $12,660m, $15,120m, $11,984m, and $11,075m; total $50,839m.
-- FY2022 total assets: $244,860m. CFOA = 50,839 / 244,860 = 20.7625%.
+- The original `calculate_cfoa` function explicitly selects the latest reported Total Assets (first non-null Yahoo balance-sheet observation) as the denominator. At the July 1, 2025 snapshot this is FY2025 Total Assets of $260,823m, not FY2022 assets.
+- CFOA = $50,839m / $260,823m = 19.4918%.
 - Market capitalization = $98.239998 × 7,980,418,164 shares = $783,996.264m.
 - Net working capital = $79,458m - $96,584m = -$17,126m.
 - Net PPE = $119,993m.
@@ -96,13 +95,13 @@ The formula's cash adjustment is not simply cash. It is cash + current assets - 
 
 - EBIT is represented by the filed operating income line; confirm exact live Yahoo field parity before broad expansion.
 - The 10-K reports redeemable noncontrolling interest separately from total shareholders' equity. The $6,408m nonredeemable component is used for the current Yahoo-style minority-interest mapping; provider treatment of redeemable interest needs sensitivity review.
-- MS/MG for all six pilot issuers are now reconstructed from four point-in-time annual observations using Yahoo's Gross Profit / Total Revenue field mapping. The combined dataset documents the filing and source for every row. These are source-reconstructed values, not archived yfinance downloads from July 2025.
+- MS/MG for all six pilot issuers are reconstructed from four point-in-time annual observations using Yahoo's Gross Profit / Total Revenue field mapping. These are source-reconstructed values, not archived yfinance downloads from July 2025.
 - These are one-company formula values, not cross-sectional scores. No strategy or performance claim is made.
 
 ## Primary sources
 
-- Original project notebook: Retail_Stock_Comparison_App.ipynb (user's Library copy; exact function definitions in the MS and MG calculation cells).
-- Yahoo Finance WMT income statement: https://finance.yahoo.com/quote/WMT/financials/
+- Original project code: `Pasted text(2).txt`, `calculate_cfoa` function; the code selects `asset_values.iloc[0]` after dropping nulls, i.e. the latest balance-sheet value.
+- Original project notebook: Retail_Stock_Comparison_App.ipynb (user's Library copy; exact MS and MG definitions).
 - FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
 - FY2024 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm
 - FY2026 Q1 Form 10-Q (filed June 6, 2025): https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/wmt-20250430.htm
