@@ -21,8 +21,8 @@ This is a one-company reconstruction of point-in-time inputs and original app fo
 | BM | Common Stock Equity / Market Capitalization | 11.6089% | Recalculated; point-in-time shares and price |
 | Earnings Yield | EBIT / EV; EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | 3.5040% | Recalculated using the exact original EV adjustment |
 | ROC | EBIT / (Net PPE + Net Working Capital) | 28.5300% | Recalculated using the exact original denominator |
-| MS | Mean of four annual gross margins / sample standard deviation of those margins | 55.4727 | Exact original notebook implementation recovered and reproduced |
-| MG | Geometric annual growth of gross margin across four annual observations (three year-to-year intervals) | -0.4210% | Exact original notebook implementation recovered and reproduced |
+| MS | Mean of four annual (Gross Profit / Total Revenue) observations / sample standard deviation of those margins | 55.7756 | Exact original notebook implementation; denominator corrected to Total Revenue |
+| MG | Geometric annual growth in Gross Profit / Total Revenue across four annual observations (three year-to-year intervals) | -0.4461% | Exact original notebook implementation; denominator corrected to Total Revenue |
 
 ## Exact MS and MG definitions recovered
 
@@ -35,21 +35,23 @@ Gross Margin = Gross Profit / Total Revenue
 - **MS (Margin Stability):** arithmetic mean of the four gross margins divided by their sample standard deviation (pandas.Series.std(), default ddof=1). A zero or missing standard deviation returns unavailable.
 - **MG (Margin Growth):** calculate each newer-year gross margin divided by the next older-year gross margin; multiply the three ratios, take the one-third power, then subtract one. This is the geometric annual growth rate across the three intervals. Non-positive ratios return unavailable.
 
-These are not the eight-year versions sometimes described in external investment literature. The notebook's actual implementation is four annual observations. The app uses gross margin (gross profit / revenue), not gross profitability (gross profit / assets).
+**Important correction:** the original function uses the Yahoo Finance row Total Revenue, not Net Sales. Walmart reports total revenues that include membership and other income, while gross profit is defined as net sales less cost of sales. The first provisional calculation used Net Sales as the denominator and therefore did not exactly reproduce the notebook. It has been corrected below. This is precisely why we are reconciling field names before scaling the backtest.
+
+These are not the eight-year versions sometimes described in external investment literature. The notebook's actual implementation is four annual observations. The app's input is Gross Profit / Total Revenue, not Gross Profit / Total Assets.
 
 ### Walmart's four annual observations
 
-| Fiscal year | Gross profit ($m) | Revenue ($m) | Gross margin |
+| Fiscal year | Gross profit ($m) | Total revenue ($m) | Gross margin |
 |---|---:|---:|---:|
-| 2025 | 162,785 | 674,538 | 24.1328% |
-| 2024 | 152,495 | 642,637 | 23.7296% |
-| 2023 | 142,160 | 605,881 | 23.4634% |
-| 2022 | 138,762 | 567,762 | 24.4402% |
+| 2025 | 162,785 | 680,985 | 23.9043% |
+| 2024 | 152,495 | 648,125 | 23.5286% |
+| 2023 | 142,160 | 611,289 | 23.2558% |
+| 2022 | 138,762 | 572,754 | 24.2272% |
 
-- Average gross margin = 23.9415%.
-- Sample standard deviation = 0.4316 percentage points.
-- MS = 0.2394147702 / 0.0043159064 = 55.4727.
-- The three newer/older margin ratios compound to MG = -0.0042096541, or -0.4210% per year.
+- Average gross margin = 23.7290%.
+- Sample standard deviation = 0.4254 percentage points.
+- MS = 0.2372897894 / 0.0042543673 = 55.7756.
+- The three newer/older margin ratios compound to MG = -0.0044613179, or -0.4461% per year.
 
 ## Source inputs and reconciliation
 
@@ -57,6 +59,7 @@ These are not the eight-year versions sometimes described in external investment
 
 - Four annual FCF values (FY2025 to FY2022): $12,660m, $15,120m, $11,984m, and $11,075m; total $50,839m.
 - FY2022 total assets: $244,860m. CFOA = 50,839 / 244,860 = 20.7625%.
+- Four-year total revenue values are $680,985m, $648,125m, $611,289m and $572,754m. The first three are in the FY2025 10-K; FY2022 is confirmed in the FY2024 10-K.
 - Market capitalization = $98.239998 × 7,980,418,164 shares = $783,996.264m.
 - Net working capital = $79,458m - $96,584m = -$17,126m.
 - Net PPE = $119,993m.
@@ -90,12 +93,13 @@ The formula's cash adjustment is not simply cash. It is cash + current assets - 
 
 - EBIT is represented by the filed operating income line, consistent with the available annual statement input; this mapping should be confirmed against the original live Yahoo field if exact provider parity is required.
 - The 10-K reports redeemable noncontrolling interest separately from total shareholders' equity. The Yahoo field mapping used here is the nonredeemable $6,408m component; sensitivity to provider treatment of redeemable interest should be checked before broad expansion.
-- MS and MG now match the original four-year notebook implementations. Historical values still need to be reconstructed for the other five companies using point-in-time filings.
+- MS and MG now match the original four-year notebook formula and Yahoo field names. Historical values still need to be reconstructed for the other five companies using point-in-time filings, with Total Revenue kept distinct from Net Sales wherever the issuer reports membership or other revenue separately.
 - These are one-company formula values, not cross-sectional scores. No strategy or performance claim is made.
 
 ## Primary sources
 
 - Original project notebook: Retail_Stock_Comparison_App.ipynb (user's Library copy; exact function definitions in the MS and MG calculation cells).
 - FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
+- FY2024 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm
 - FY2026 Q1 Form 10-Q (filed June 6, 2025): https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/wmt-20250430.htm
 - Historical market price source: Yahoo Finance via yfinance; committed pilot price file.
