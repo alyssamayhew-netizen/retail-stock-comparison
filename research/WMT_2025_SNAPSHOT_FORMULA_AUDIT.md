@@ -16,7 +16,7 @@ This is a one-company reconstruction of point-in-time inputs and original app fo
 |---|---|---:|---|
 | NWC / Total Assets | (Current Assets - Current Liabilities) / Total Assets | -6.5661% | Verified |
 | STA | (Net Income - Operating Cash Flow) / Total Assets | -6.2441% | Verified |
-| CFOA | Sum of four most recent annual Free Cash Flow values / latest reported Total Assets | 19.4918% | Reconstructed; denominator corrected to latest assets |
+| CFOA | Sum of four most recent annual Free Cash Flow values / latest annual-balance-sheet Total Assets | 19.4918% | Reconstructed; denominator corrected to latest assets |
 | SNOA | ((Total Assets - Cash) - (Total Assets - short-term debt - long-term debt - minority interest - preferred stock - common equity)) / Total Assets | 48.8649% | Recalculated from explicit filing components |
 | BM | Common Stock Equity / Market Capitalization | 11.6089% | Recalculated; point-in-time shares and price |
 | Earnings Yield | EBIT / EV; EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | 3.5040% | Recalculated using the exact original EV adjustment |
@@ -62,7 +62,7 @@ For Walmart FY2025:
 ## Other point-in-time inputs
 
 - Four annual FCF values (FY2025 to FY2022): $12,660m, $15,120m, $11,984m, and $11,075m; total $50,839m.
-- The original `calculate_cfoa` function explicitly selects the latest reported Total Assets (first non-null Yahoo balance-sheet observation) as the denominator. At the July 1, 2025 snapshot this is FY2025 Total Assets of $260,823m, not FY2022 assets.
+- The original `calculate_cfoa` function reads the annual Yahoo `balance_sheet` series and selects its first non-null Total Assets observation. Under the agreed annual-financial-statement-only pilot convention, the denominator is FY2025 Total Assets of $260,823m, not FY2022 assets. Walmart's FY2026 Q1 10-Q, filed June 6, 2025, also reported quarterly Total Assets of $262,372m; that newer quarterly figure is deliberately excluded to preserve annual-series parity with the original app and the pilot's annual-only input rule.
 - CFOA = $50,839m / $260,823m = 19.4918%.
 - Market capitalization = $98.239998 × 7,980,418,164 shares = $783,996.264m.
 - Net working capital = $79,458m - $96,584m = -$17,126m.
