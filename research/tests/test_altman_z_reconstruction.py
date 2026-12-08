@@ -32,6 +32,11 @@ class AltmanZReconstructionTests(unittest.TestCase):
         for row in self.results:
             self.assertTrue(math.isclose(row["altman_z"], expected[row["ticker"]], abs_tol=1e-9))
 
+    def test_ratio_fields_are_unweighted_inputs(self):
+        by_ticker = {row["ticker"]: row for row in self.results}
+        self.assertTrue(math.isclose(by_ticker["WMT"]["working_capital_to_assets"], -0.0656613872242862, abs_tol=1e-12))
+        self.assertTrue(math.isclose(by_ticker["WMT"]["sales_to_assets"], 2.610908547176, abs_tol=1e-12))
+
     def test_negative_retained_earnings_are_preserved(self):
         by_ticker = {row["ticker"]: row for row in self.inputs}
         self.assertEqual(float(by_ticker["LOW"]["retained_earnings_usd_millions"]), -14799.0)
