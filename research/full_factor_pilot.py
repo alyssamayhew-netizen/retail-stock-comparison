@@ -26,7 +26,7 @@ def index_rows(rows, label):
 
 def percentile_ranks(values, lower_is_better=False):
     """Pandas-compatible average percentile ranks; best observation receives 100."""
-    ordered = sorted(values, reverse=not lower_is_better)
+    ordered = sorted(values, reverse=lower_is_better)
     n = len(ordered)
     rank_by_value = {}
     for value in set(values):
