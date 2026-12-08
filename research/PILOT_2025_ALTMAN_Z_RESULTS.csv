@@ -1,0 +1,7 @@
+ticker,snapshot_date,working_capital_to_assets,retained_earnings_to_assets,ebit_to_assets,market_cap_to_total_liabilities,sales_to_assets,altman_z,status
+WMT,2025-07-01,-5.740569893729,-1.713651757562,-45.778130561719,0.239551531972,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+TGT,2025-07-01,-6.014869888476,-4.217100371747,-35.082452044610,0.404472345776,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+HD,2025-07-01,29.627068166777,7.189609530113,122.854841495698,0.560947628421,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+LOW,2025-07-01,-9.243597751405,6.537164272330,80.036518425984,0.685194923154,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+COST,2025-07-01,-14.465517241379,-8.135467980296,-358.990703612479,0.181601317336,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
+AZO,2025-07-01,3.143895063816,-2.691830244607,-44.197468674600,1.185821211461,NaN,NaN,filing_reconstructed_ebit_mapping_pending_yahoo_parity
