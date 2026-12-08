@@ -1,3 +1,4 @@
+import csv
 import math
 import sys
 import unittest
@@ -5,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from full_factor_pilot import calculate_from_sources, percentile_ranks
+from full_factor_pilot import calculate_from_sources, percentile_ranks, write_artifacts
 
 
 class FullFactorPilotTests(unittest.TestCase):
@@ -55,6 +56,18 @@ class FullFactorPilotTests(unittest.TestCase):
             details = self.summary["category_strategies"][strategy]
             self.assertEqual(details["selected_tickers"], tickers)
             self.assertTrue(math.isclose(details["portfolio_return_pct"], result, abs_tol=1e-8))
+
+    def test_writer_recreates_full_factor_and_category_artifacts(self):
+        ranked, summary = write_artifacts(ROOT)
+        with (ROOT / "PILOT_2025_FULL_FACTOR_RESULTS.csv").open(newline="", encoding="utf-8") as handle:
+            full_rows = list(csv.DictReader(handle))
+        with (ROOT / "PILOT_2025_CATEGORY_STRATEGY_COMPARISON.csv").open(newline="", encoding="utf-8") as handle:
+            category_rows = list(csv.DictReader(handle))
+        report = (ROOT / "PILOT_2025_FULL_FACTOR_COMPARISON.md").read_text(encoding="utf-8")
+        self.assertEqual(len(full_rows), 6)
+        self.assertEqual(len(category_rows), 12)
+        self.assertIn("Category-only comparison", report)
+        self.assertEqual(summary["selected_tickers"], ["LOW", "HD", "AZO"])
 
     def test_all_source_prices_use_exact_pilot_dates(self):
         for row in self.ranked:
