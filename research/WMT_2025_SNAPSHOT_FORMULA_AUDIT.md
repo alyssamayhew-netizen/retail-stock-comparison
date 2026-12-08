@@ -21,8 +21,8 @@ This is a one-company reconstruction of point-in-time inputs and original app fo
 | BM | Common Stock Equity / Market Capitalization | 11.6089% | Recalculated; point-in-time shares and price |
 | Earnings Yield | EBIT / EV; EV = market cap + total debt - (cash + current assets - current liabilities) + preferred stock + minority interest | 3.5040% | Recalculated using the exact original EV adjustment |
 | ROC | EBIT / (Net PPE + Net Working Capital) | 28.5300% | Recalculated using the exact original denominator |
-| MS | Mean of four annual (Gross Profit / Total Revenue) observations / sample standard deviation of those margins | 55.7756 | Exact original notebook implementation; denominator corrected to Total Revenue |
-| MG | Geometric annual growth in Gross Profit / Total Revenue across four annual observations (three year-to-year intervals) | -0.4461% | Exact original notebook implementation; denominator corrected to Total Revenue |
+| MS | Mean of four annual (Yahoo Gross Profit / Yahoo Total Revenue) observations / sample standard deviation of those margins | 56.3597 | Reconstructed using the original Yahoo field mapping |
+| MG | Geometric annual growth in Yahoo Gross Profit / Yahoo Total Revenue across four annual observations | -0.3300% | Reconstructed using the original Yahoo field mapping |
 
 ## Exact MS and MG definitions recovered
 
@@ -30,36 +30,41 @@ The original Retail_Stock_Comparison_App.ipynb notebook defines both metrics wit
 
 For each year:
 
-Gross Margin = Gross Profit / Total Revenue
+Gross Margin = Yahoo Finance Gross Profit / Yahoo Finance Total Revenue
 
 - **MS (Margin Stability):** arithmetic mean of the four gross margins divided by their sample standard deviation (pandas.Series.std(), default ddof=1). A zero or missing standard deviation returns unavailable.
 - **MG (Margin Growth):** calculate each newer-year gross margin divided by the next older-year gross margin; multiply the three ratios, take the one-third power, then subtract one. This is the geometric annual growth rate across the three intervals. Non-positive ratios return unavailable.
 
-**Important correction:** the original function uses the Yahoo Finance row Total Revenue, not Net Sales. Walmart reports total revenues that include membership and other income, while gross profit is defined as net sales less cost of sales. The first provisional calculation used Net Sales as the denominator and therefore did not exactly reproduce the notebook. It has been corrected below. This is precisely why we are reconciling field names before scaling the backtest.
+### Yahoo field mapping matters
 
-These are not the eight-year versions sometimes described in external investment literature. The notebook's actual implementation is four annual observations. The app's input is Gross Profit / Total Revenue, not Gross Profit / Total Assets.
+The notebook reads the Yahoo Finance rows named Gross Profit and Total Revenue. The current Yahoo Finance income-statement presentation shows Gross Profit = Total Revenue - Cost of Revenue for Walmart and the other pilot issuers. This is not always the same as an issuer's separately presented SEC "Gross profit" or "Gross margin" subtotal.
+
+For Walmart FY2025:
+- Yahoo Total Revenue = $680,985m.
+- Yahoo Cost of Revenue = $511,753m.
+- Yahoo Gross Profit = $680,985m - $511,753m = $169,232m.
+- The issuer's 10-K separately reports Gross Profit of $162,785m, defined as Net Sales less Cost of Sales. That SEC subtotal is not the Yahoo Gross Profit field consumed by the original notebook.
+
+The earlier provisional MS/MG calculation used the SEC-reported gross-profit subtotal. It has now been replaced with the Yahoo field mapping used by the app. This is a key reconciliation: we must not substitute a similarly named issuer subtotal for the exact source field the code reads.
 
 ### Walmart's four annual observations
 
-| Fiscal year | Gross profit ($m) | Total revenue ($m) | Gross margin |
-|---|---:|---:|---:|
-| 2025 | 162,785 | 680,985 | 23.9043% |
-| 2024 | 152,495 | 648,125 | 23.5286% |
-| 2023 | 142,160 | 611,289 | 23.2558% |
-| 2022 | 138,762 | 572,754 | 24.2272% |
+| Fiscal year | Yahoo Total Revenue ($m) | Yahoo Cost of Revenue ($m) | Yahoo Gross Profit ($m) | Margin |
+|---|---:|---:|---:|---:|
+| 2025 | 680,985 | 511,753 | 169,232 | 24.8511% |
+| 2024 | 648,125 | 490,142 | 157,983 | 24.3754% |
+| 2023 | 611,289 | 463,721 | 147,568 | 24.1405% |
+| 2022 | 572,754 | 429,000 | 143,754 | 25.0987% |
 
-- Average gross margin = 23.7290%.
-- Sample standard deviation = 0.4254 percentage points.
-- MS = 0.2372897894 / 0.0042543673 = 55.7756.
-- The three newer/older margin ratios compound to MG = -0.0044613179, or -0.4461% per year.
+- Average gross margin = 24.6164%.
+- Sample standard deviation = 0.4368 percentage points.
+- MS = 0.2461641230 / 0.0043677314 = 56.3597.
+- MG = -0.0033001841, or -0.3300% per year.
 
-## Source inputs and reconciliation
-
-### Annual and point-in-time market inputs
+## Other point-in-time inputs
 
 - Four annual FCF values (FY2025 to FY2022): $12,660m, $15,120m, $11,984m, and $11,075m; total $50,839m.
 - FY2022 total assets: $244,860m. CFOA = 50,839 / 244,860 = 20.7625%.
-- Four-year total revenue values are $680,985m, $648,125m, $611,289m and $572,754m. The first three are in the FY2025 10-K; FY2022 is confirmed in the FY2024 10-K.
 - Market capitalization = $98.239998 × 7,980,418,164 shares = $783,996.264m.
 - Net working capital = $79,458m - $96,584m = -$17,126m.
 - Net PPE = $119,993m.
@@ -80,25 +85,24 @@ The formula's cash adjustment is not simply cash. It is cash + current assets - 
 
 - Net PPE + NWC = $119,993m + (-$17,126m) = $102,867m.
 - ROC = $29,348m / $102,867m = 28.5300%.
-- This replaces the earlier incorrect candidate denominator of debt + equity - cash.
 
 ### SNOA
 
 - Operating assets = total assets - cash = $260,823m - $9,037m = $251,786m.
 - Operating liabilities = total assets - short-term debt - long-term debt - minority interest - preferred stock - common equity = $124,335m.
 - SNOA = ($251,786m - $124,335m) / $260,823m = 48.8649%.
-- Debt includes short-term borrowings, current maturities of long-term debt, and long-term debt. Minority interest and preferred stock are separately identified above.
 
 ## Remaining limitations
 
-- EBIT is represented by the filed operating income line, consistent with the available annual statement input; this mapping should be confirmed against the original live Yahoo field if exact provider parity is required.
-- The 10-K reports redeemable noncontrolling interest separately from total shareholders' equity. The Yahoo field mapping used here is the nonredeemable $6,408m component; sensitivity to provider treatment of redeemable interest should be checked before broad expansion.
-- MS and MG now match the original four-year notebook formula and Yahoo field names. Historical values still need to be reconstructed for the other five companies using point-in-time filings, with Total Revenue kept distinct from Net Sales wherever the issuer reports membership or other revenue separately.
+- EBIT is represented by the filed operating income line; confirm exact live Yahoo field parity before broad expansion.
+- The 10-K reports redeemable noncontrolling interest separately from total shareholders' equity. The $6,408m nonredeemable component is used for the current Yahoo-style minority-interest mapping; provider treatment of redeemable interest needs sensitivity review.
+- MS/MG for all six pilot issuers are now reconstructed from four point-in-time annual observations using Yahoo's Gross Profit / Total Revenue field mapping. The combined dataset documents the filing and source for every row. These are source-reconstructed values, not archived yfinance downloads from July 2025.
 - These are one-company formula values, not cross-sectional scores. No strategy or performance claim is made.
 
 ## Primary sources
 
 - Original project notebook: Retail_Stock_Comparison_App.ipynb (user's Library copy; exact function definitions in the MS and MG calculation cells).
+- Yahoo Finance WMT income statement: https://finance.yahoo.com/quote/WMT/financials/
 - FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
 - FY2024 Form 10-K: https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm
 - FY2026 Q1 Form 10-Q (filed June 6, 2025): https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/wmt-20250430.htm
