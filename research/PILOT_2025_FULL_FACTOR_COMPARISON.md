@@ -30,6 +30,15 @@ This six-stock peer set is a pilot simplification. It does not reproduce the app
 - SPY adjusted return: **+22.0794%**.
 - Difference versus SPY: **-28.0692 percentage points**.
 
+## Category-only comparison
+
+| Strategy | Top three | Equal-weight return | Difference vs SPY |
+|---|---|---:|---:|
+| Risk | LOW, COST, WMT | +1.6591% | -20.4203 pp |
+| Valuation | TGT, WMT, HD | +13.0549% | -9.0245 pp |
+| Quality | AZO, HD, LOW | -5.9898% | -28.0692 pp |
+| Overall | LOW, HD, AZO | -5.9898% | -28.0692 pp |
+
 Returns use Yahoo Finance adjusted-close endpoint ratios, which incorporate splits and dividends; dividends are not added again. The pilot excludes transaction costs, slippage and taxes.
 
 ## Interpretation and limitations
