@@ -147,6 +147,25 @@ def write_artifacts(data_dir=ROOT):
         writer.writeheader()
         writer.writerows(ranked)
 
+    category_path = Path(data_dir) / "PILOT_2025_CATEGORY_STRATEGY_COMPARISON.csv"
+    category_fields = ["strategy", "selection_rank", "ticker", "equal_weight_pct", "forward_return_pct", "strategy_portfolio_return_pct", "spy_return_pct", "difference_vs_spy_pp"]
+    with category_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=category_fields)
+        writer.writeheader()
+        for strategy, details in summary["category_strategies"].items():
+            for rank, ticker in enumerate(details["selected_tickers"], 1):
+                stock = next(row for row in ranked if row["ticker"] == ticker)
+                writer.writerow({
+                    "strategy": strategy,
+                    "selection_rank": rank,
+                    "ticker": ticker,
+                    "equal_weight_pct": 100 / 3,
+                    "forward_return_pct": stock["forward_return_pct"],
+                    "strategy_portfolio_return_pct": details["portfolio_return_pct"],
+                    "spy_return_pct": summary["benchmark_return_pct"],
+                    "difference_vs_spy_pp": details["portfolio_return_pct"] - summary["benchmark_return_pct"],
+                })
+
     lines = [
         "# Provisional full-factor comparison — July 1, 2025 to July 1, 2026",
         "",
