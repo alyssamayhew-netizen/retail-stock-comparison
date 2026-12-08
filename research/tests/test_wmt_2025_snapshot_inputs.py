@@ -55,12 +55,20 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         self.assertLessEqual(self.snapshot["share_count_as_of_date"], self.snapshot["snapshot_date"])
         self.assertEqual(self.snapshot["price_date"], self.snapshot["snapshot_date"])
 
-    def test_four_year_cfoa_reconciles(self):
+    def test_four_year_cfoa_uses_latest_reported_total_assets(self):
+        fcf_sum = sum(float(row["free_cash_flow_usd_millions"]) for row in self.annual)
+        latest_assets = float(self.snapshot["total_assets_usd_millions"])
+        result = fcf_sum / latest_assets
+        self.assertEqual(fcf_sum, 50839.0)
+        self.assertEqual(latest_assets, 260823.0)
+        self.assertTrue(math.isclose(result, 0.19491762612959745, abs_tol=1e-12))
+
+    def test_cfoa_does_not_use_oldest_year_assets(self):
         fcf_sum = sum(float(row["free_cash_flow_usd_millions"]) for row in self.annual)
         oldest_assets = float(self.annual[-1]["total_assets_usd_millions"])
-        result = fcf_sum / oldest_assets
-        self.assertEqual(fcf_sum, 50839.0)
-        self.assertTrue(math.isclose(result, 0.20762476517193498, abs_tol=1e-12))
+        incorrect_result = fcf_sum / oldest_assets
+        self.assertTrue(math.isclose(incorrect_result, 0.20762476517193498, abs_tol=1e-12))
+        self.assertNotAlmostEqual(incorrect_result, 0.19491762612959745, places=8)
 
     def test_corrected_snoa_earnings_yield_and_roc(self):
         row = self.snapshot
@@ -99,7 +107,6 @@ class Walmart2025SnapshotInputTests(unittest.TestCase):
         self.assertTrue(math.isclose(result, 0.11608856333195178, abs_tol=1e-12))
 
     def test_margin_stability_and_growth_match_original_yahoo_fields(self):
-        # Original notebook uses Yahoo Gross Profit / Yahoo Total Revenue.
         margins = [
             float(row["yahoo_gross_profit_usd_millions"]) / float(row["total_revenue_usd_millions"])
             for row in self.annual
