@@ -23,8 +23,8 @@ The live retail_company_scores.csv is a current dataset, not a July 1, 2025 poin
 | ROC | EBIT / (Net PPE + Net Working Capital) | Use this exact denominator |
 | Altman Z | 0.012 × WC/TA + 0.014 × retained earnings/TA + 0.033 × EBIT/TA + 0.006 × market cap/total liabilities + 0.999 × sales/TA | Requires all five components and point-in-time market cap |
 | Gross Profitability (original short-term app) | (Total Revenue - Cost Of Revenue) / Total Assets | Not the same as gross margin; not currently a category score in the live retail app |
-| MS | Mean of four annual (Gross Profit / Total Revenue) observations / sample standard deviation of those margins; pandas default ddof=1 | Exact notebook implementation recovered; four most recent common annual observations |
-| MG | Geometric annual growth in Gross Profit / Total Revenue across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Exact notebook implementation recovered; three year-to-year intervals |
+| MS | Mean of four annual (Yahoo Gross Profit / Yahoo Total Revenue) observations / sample standard deviation; pandas default ddof=1 | Exact notebook implementation recovered; four most recent common annual observations |
+| MG | Geometric annual growth in Yahoo Gross Profit / Yahoo Total Revenue across four annual observations: product of newer/older adjacent-year margin ratios raised to 1/3, minus 1 | Exact notebook implementation recovered; three year-to-year intervals |
 
 ### Important implementation detail for MS and MG
 
@@ -32,12 +32,12 @@ The original notebook's calculate_ms(income, years=4) and calculate_mg(income, y
 
 - MS is arithmetic mean gross margin divided by sample standard deviation (Pandas default ddof=1).
 - MG divides each newer-year gross margin by the next older-year gross margin, takes the geometric mean across the three adjacent-year ratios, and subtracts one.
-- Do not substitute an eight-year academic-paper version. Do not confuse gross margin (Gross Profit / Total Revenue) with gross profitability (Gross Profit / Total Assets).
-- Keep Total Revenue distinct from Net Sales when a retailer reports membership fees or other revenue separately. Walmart is a confirmed example: FY2025 Total Revenue was $680,985m while Net Sales were $674,538m. Gross Profit is defined as Net Sales less Cost of Sales, but the notebook's denominator is Total Revenue.
+- Do not substitute an eight-year academic-paper version.
+- The code reads Yahoo's Gross Profit and Total Revenue rows. For the pilot reconstruction, Yahoo Gross Profit is mapped as Total Revenue minus Cost of Revenue, consistent with Yahoo's published annual financial statements. This can differ from an issuer's own separately reported gross-profit subtotal. Walmart is the clear example: SEC-reported Gross Profit is $162,785m, while Yahoo's Gross Profit field is $169,232m (= $680,985m Total Revenue - $511,753m Cost of Revenue).
 
 ## Walmart reconstruction
 
-The Walmart audit now applies the original definitions and records corrected results:
+The Walmart audit now applies the exact original field mapping and records corrected results:
 
 - NWC / Total Assets: -6.5661%.
 - STA: -6.2441%.
@@ -46,12 +46,16 @@ The Walmart audit now applies the original definitions and records corrected res
 - BM: 11.6089%.
 - Earnings Yield: 3.5040%.
 - ROC: 28.5300%.
-- MS: 55.7756.
-- MG: -0.4461%.
+- MS: 56.3597.
+- MG: -0.3300%.
 
-The four annual gross margins used for MS/MG (FY2025 to FY2022) are 23.9043%, 23.5286%, 23.2558%, and 24.2272%. These use gross profit divided by Total Revenue, not Net Sales. The exact calculations and source inputs are in WMT_2025_SNAPSHOT_FORMULA_AUDIT.md.
+The four annual gross margins used for MS/MG (FY2025 to FY2022) are 24.8511%, 24.3754%, 24.1405%, and 25.0987%. These use Yahoo Gross Profit / Yahoo Total Revenue, where Yahoo Gross Profit is Total Revenue less Cost of Revenue. The earlier provisional calculation using the SEC-reported Gross Profit subtotal has been superseded.
 
-Remaining Walmart caveats: EBIT is mapped to filed operating income and should be compared against the exact live Yahoo field if provider parity is required; redeemable noncontrolling interest is separately reported from the nonredeemable $6,408m minority-interest input used here. No category or peer percentile is calculated for one company.
+## Six-company MS/MG reconstruction
+
+A point-in-time annual gross-margin input file and summary table now cover WMT, TGT, HD, LOW, COST and AZO. Each company has four annual observations; every source filing date is on or before July 1, 2025. Costco and AutoZone use FY2024 as their latest available fiscal year because their next fiscal-year filings were not available at the snapshot. The file documents the SEC filing source for every annual observation.
+
+These are reconstructed Yahoo-field-equivalent values, not archived yfinance downloads from July 2025. Yahoo's current annual financial statements were checked to confirm the Gross Profit / Total Revenue field mapping. Filing-based historical values remain subject to provider restatements and mapping differences.
 
 ## Scoring rules recovered from the live Store
 
@@ -67,9 +71,9 @@ The July 2025 pilot's agreed research Risk variant excludes Altman Z. It must be
 
 ## Next validation gate
 
-1. Reconstruct the remaining Walmart inputs for the full live Risk/Valuation/Quality model only after the EBIT and minority-interest mappings are reconciled.
-2. Extract four years of Gross Profit and Total Revenue for the other five US pilot companies, using filings available by July 1, 2025; do not substitute Net Sales when Total Revenue differs.
-3. Reconstruct all required factors for the six-company set; keep any unavailable inputs explicit.
+1. Reconcile historical EBIT, minority-interest, debt and invested-capital fields before claiming full Valuation/Quality category reconstruction.
+2. Continue the six-company point-in-time reconstruction for remaining factors.
+3. Keep unavailable or mismatched inputs explicit; do not silently substitute similar-looking statement subtotals.
 4. Only then calculate peer percentiles/category scores and compare category strategies with SPY.
 
 The existing two-factor result remains an exploratory demonstration only.
