@@ -38,4 +38,9 @@ This is a research extension only. It does not change the Store or Fitting Room,
 
 ## Current status
 
-Planning only. Historical inputs for 2022–2024 have not yet been assembled or validated. No multi-period performance result should be displayed until the point-in-time inputs, price endpoints, calculations and automated tests pass.
+- Created `research/HISTORICAL_10K_AVAILABILITY_REGISTER.csv` with 24 company/snapshot rows covering all six tickers at all four proposed snapshot dates.
+- Identified the latest annual 10-K fiscal period and filing date available before each snapshot. The selected filing dates are all well before July 1, so none of these annual filings is a same-day-after-close edge case.
+- Added SEC filing document URLs and accession identifiers to the register. The 2022–2024 SEC filing document URLs were opened and checked for availability; the 2025 rows reuse the filing references from the existing pilot.
+- The register establishes filing availability only. It does not yet contain reconstructed historical factor inputs, point-in-time shares/market capitalizations, or historical price endpoints.
+
+Next steps: extract and reconcile the annual financial statement inputs for each historical snapshot, then assemble adjusted market-price observations for each snapshot and one-year endpoint. No multi-period performance result should be displayed until the point-in-time inputs, price endpoints, calculations and automated tests pass.
