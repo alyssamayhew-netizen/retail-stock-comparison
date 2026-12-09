@@ -108,6 +108,16 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - Added tests for six-company coverage, price/market-cap completeness, endpoint return consistency, and strategy membership/return arithmetic. The research workflow will rerun against the completed artifacts.
 
 
+### Historical input harmonization — completed for the four snapshots
+
+- Standardized SNOA and EV debt to short-term borrowings + current maturities + long-term debt, excluding finance and operating leases from the debt measure in all 24 company/snapshot rows.
+- Standardized EBIT for EY, ROC and Altman Z to filed operating income (AutoZone operating profit) across all snapshots. 2025 TGT, HD and COST were changed from mixed EBIT constructions to filed operating income candidates.
+- Recalculated all affected ratios, six-company percentiles, category scores, overall scores and top-three strategy outcomes. Source inputs and the prior values are retained for audit.
+- Added `HARMONIZED_POINT_IN_TIME_INPUTS.csv`, `HARMONIZED_FACTOR_RESULTS.csv`, `HARMONIZED_STRATEGY_COMPARISON.csv`, `HISTORICAL_INPUT_HARMONIZATION.md`, `harmonize_historical_inputs.py` and automated tests.
+- Remaining qualifications: historical Yahoo EBIT parity is not authenticated; finance-lease amounts are not captured for every year; preferred-stock zero is inherited for 2022–2024; other filing and price inputs have not been fully re-audited.
+- The updated `MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv` and `.md` now show harmonized results; the original pre-harmonization strategy CSV is preserved separately.
+- Back Office, Store and Fitting Room remain unchanged.
+
 ### July 1, 2025 snapshot — reused and included in four-period summary
 
 - Confirmed the existing 2025 point-in-time filing manifest covers all six companies and that the selected annual 10-Ks were available before July 1, 2025.
