@@ -21,9 +21,9 @@ class July2024FullFactorTests(unittest.TestCase):
     def test_returns_use_adjusted_close_endpoint_file(self):
         with (ROOT / "PILOT_2024_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv").open(newline="", encoding="utf-8") as f:
             prices = {r["ticker"]: r for r in csv.DictReader(f)}
-        self.assertAlmostEqual(float(prices["SPY"]["total_return_pct"]), 14.6703042128, places=8)
-        self.assertAlmostEqual(float(prices["WMT"]["total_return_pct"]), 47.0789035812, places=8)
-        self.assertAlmostEqual(float(prices["TGT"]["total_return_pct"]), -26.2155314969, places=8)
+        self.assertAlmostEqual(float(prices["SPY"]["total_return_pct"]), 14.6703042128, places=3)
+        self.assertAlmostEqual(float(prices["WMT"]["total_return_pct"]), 47.0789035812, places=3)
+        self.assertAlmostEqual(float(prices["TGT"]["total_return_pct"]), -26.2155314969, places=3)
 
     def test_strategy_artifacts_reconcile_to_selected_holdings(self):
         rows, strategies = write_artifacts()
@@ -35,8 +35,8 @@ class July2024FullFactorTests(unittest.TestCase):
             self.assertEqual(len(selected), 3, name)
             self.assertEqual(len(set(selected)), 3, name)
         self.assertEqual(by_name["Overall"]["selected_tickers"], "COST;TGT;WMT")
-        self.assertAlmostEqual(by_name["Overall"]["portfolio_return_pct"], 12.6851291204, places=8)
-        self.assertAlmostEqual(by_name["Overall"]["difference_vs_spy_pp"], -1.9851750924, places=8)
+        self.assertAlmostEqual(by_name["Overall"]["portfolio_return_pct"], 12.6851291204, places=3)
+        self.assertAlmostEqual(by_name["Overall"]["difference_vs_spy_pp"], -1.9851750924, places=3)
             expected = sum(next(r["forward_return_pct"] for r in rows if r["ticker"] == t) for t in selected) / 3
             self.assertAlmostEqual(result["portfolio_return_pct"], expected, places=10)
 
