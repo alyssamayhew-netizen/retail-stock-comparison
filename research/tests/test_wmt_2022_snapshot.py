@@ -16,7 +16,7 @@ class WMT2022SnapshotTests(unittest.TestCase):
     def setUpClass(cls):
         cls.snapshot = read_csv("PILOT_2022_WMT_SNAPSHOT_INPUTS.csv")
         cls.annual = read_csv("PILOT_2022_WMT_ANNUAL_INPUTS.csv")
-        cls.prices = read_csv("PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv")
+        cls.prices = read_csv("PILOT_2022_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv")
 
     def test_one_walmart_snapshot_and_pre_snapshot_filing_dates(self):
         self.assertEqual(len(self.snapshot), 1)
