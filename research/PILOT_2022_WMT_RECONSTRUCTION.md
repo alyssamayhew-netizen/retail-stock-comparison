@@ -47,7 +47,7 @@ The FY2022 balance sheet also separately presents finance-lease obligations. The
 
 ## Four-year gross-margin and free-cash-flow history
 
-The original app's margin factors use Yahoo-style Gross Profit = Total Revenue − Cost Of Revenue. Walmart's filing presents Cost of Sales rather than a separate gross-profit subtotal, so the Yahoo-equivalent value is reconstructed as Total Revenue less Cost of Sales. It is intentionally not substituted with Walmart's segment gross-profit-rate disclosures.
+The original app's MS/MG factors use Yahoo-style Gross Profit = Total Revenue − Cost Of Revenue. Walmart's filing presents Cost of Sales rather than a separate gross-profit subtotal, so the Yahoo-equivalent value is reconstructed as Total Revenue less Cost of Sales. It is intentionally not substituted with Walmart's segment gross-profit-rate disclosures. Gross Profitability is not one of the ten factors in the current retail scoring model; this calculation is retained only as an intermediate input check, not a model factor.
 
 | Fiscal year | Revenue | Cost of sales | Yahoo-equivalent gross profit | Gross margin | Operating cash flow | Capex | Free cash flow |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -72,7 +72,6 @@ The following are arithmetic checks on the sourced inputs, not peer percentiles 
 |---|---:|---|
 | NWC / Total Assets | −2.5766% | Directly reconstructed from current assets, current liabilities and total assets |
 | CFOA | 28.1157% | Four annual FCF values / latest annual total assets |
-| Gross Profitability | 58.7086% | (Total revenue − cost of sales) / total assets |
 | MS | 122.1494 | Four Yahoo-equivalent gross margins; sample standard deviation |
 | MG | +0.0013% | Geometric annual gross-margin growth |
 | Book-to-Market | 26.0655% | Provisional: common equity / market cap |
