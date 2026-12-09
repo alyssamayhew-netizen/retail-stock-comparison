@@ -1,4 +1,4 @@
-# Manual historical coverage review: BBW, BURL, CATO, DG, FLXS, GIFT, GROV, HVT, and SGU
+# Manual historical coverage review: BBW, BURL, CATO, DG, FLXS, GIFT, GROV, HVT, ROST, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS and SGU that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU and ROST that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
@@ -19,6 +19,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | BBW | 14 / 19 | 18 / 19 | The 2021 10-K supports a derived operating-income proxy, explicit zero funded debt, and derived total liabilities. Minority interest is not separately reported. |
 | FLXS | 14 / 19 | 16 / 19 | The 2021 10-K reports a $3.5 million line of credit within long-term liabilities and no current funded debt. Short-term investments, minority interest and preferred stock remain not separately reported. |
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
+| ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
 
 Values entered in `GIFT_GROV_MANUAL_FACTS.csv` are reported values or explicitly labelled calculations/proxies. GIFT's debt fields are transparent sums of separately reported note lines; its gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line, and its debt/preferred-stock zeroes are explicit. BURL's gross profit follows the company's stated definition; its operating-income proxy is medium confidence because it is derived rather than reported. CATO's gross-profit calculation follows the company's retail-sales-less-cost-of-goods-sold definition, and the filing explicitly states there were no credit-facility borrowings. BBW's operating-income proxy is medium confidence; its zero funded debt is explicit. DG's current debt remains blank because a current carrying-value split is not separately reported. FLXS's $3.5 million line of credit is reported within long-term liabilities. Derived total-liability amounts are reconciled to the balance-sheet totals and include lease liabilities. Blank fields remain blank where a separate value is not disclosed.
 
@@ -127,6 +128,23 @@ The following fields remain blank rather than being guessed:
 The SEC filing index confirms that Grove's S-4/A containing audited Legacy Grove financial statements was filed **April 18, 2022**, before the July 1, 2022 snapshot. The 2022 Form 10-K later confirms that the June 2022 transaction was accounted for as a reverse recapitalization, with Legacy Grove as the accounting acquirer, and that historical financial information represents Legacy Grove's accounts. This is the correct predecessor basis for the July 2022 historical snapshot.
 
 Manually reviewed facts recover **17 of 19** candidate groups for fiscal 2021. All six duration groups are present. Balance-sheet coverage is present except short-term investments and minority interest, which are not separately reported. The filing presents amounts in thousands; the CSV converts all values to USD dollars. Current and noncurrent debt exclude operating lease liabilities and follow the filing's separate debt lines.
+
+## ROST — Ross Stores
+
+Ross Stores' audited fiscal-2021 Form 10-K (year ended January 29, 2022) was filed March 29, 2022, before the July 1, 2022 snapshot. The statements present amounts in thousands; the manual facts CSV converts them to USD dollars.
+
+Reviewed and recorded values:
+
+- **Gross profit:** $5.207337 billion, derived as sales of $18.916244 billion less cost of goods sold of $13.708907 billion.
+- **Operating income:** $2.332868 billion, derived as sales less cost of goods sold and SG&A of $2.874469 billion. Net interest expense is excluded; the statement presents earnings before taxes after interest rather than a separate operating-income subtotal.
+- **Current debt:** $0. The balance sheet shows no current portion of long-term debt and the filing says there were no revolving-credit borrowings outstanding at year-end. Current operating lease liabilities are excluded.
+- **Long-term debt:** $2.452325 billion, reported separately from noncurrent operating lease liabilities.
+- **Preferred stock:** $0; the filing explicitly states that no preferred stock is issued or outstanding.
+- **Total liabilities:** $9.580206 billion, derived as total assets of $13.640256 billion less stockholders' equity of $4.060050 billion. This includes operating lease liabilities.
+
+Short-term investments remain blank: the balance sheet has no distinct current short-term-investments line, and the collateral-trust disclosure combines restricted cash, cash equivalents and investments without separately quantifying a current short-term investment amount. Minority interest is not separately reported; the filing says the consolidated subsidiaries are wholly owned. Neither field is assumed to be zero.
+
+Source: [Ross Stores fiscal-2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/745732/000074573222000014/rost-20220129.htm), filed March 29, 2022; balance sheet and statements on pp. 37–40, preferred-stock note, and credit-facility disclosure.
 
 ## SGU — Star Group, L.P.
 
