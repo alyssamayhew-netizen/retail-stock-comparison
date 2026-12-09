@@ -153,9 +153,9 @@ def fact_coverage(payload,cutoff):
 def yahoo_prices(ticker,ua):
     p1=int(datetime(2022,6,25,tzinfo=timezone.utc).timestamp())
     p2=int(datetime(2026,7,12,tzinfo=timezone.utc).timestamp())
-    symbols=[x[0] for x in PRICE_TICKER_HISTORY.get(ticker,[(ticker,date.min,date.max)])]
+    symbol_ranges=PRICE_TICKER_HISTORY.get(ticker,[(ticker,date.min,date.max)])
     all_dates=set(); date_symbols={}; errors=[]
-    for symbol in symbols:
+    for symbol,valid_from,valid_through in symbol_ranges:
         url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol,safe='')}?period1={p1}&period2={p2}&interval=1d&events=div%2Csplits"
         try:
             payload=get_json(url,ua,45); results=payload.get("chart",{}).get("result") or []
@@ -167,6 +167,7 @@ def yahoo_prices(ticker,ua):
             for stamp,value in zip(ts,adj):
                 if value is None: continue
                 d=datetime.fromtimestamp(stamp,timezone.utc).date()
+                if not valid_from<=d<=valid_through: continue
                 all_dates.add(d); date_symbols[d]=symbol
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
             errors.append(f"{symbol}: {str(exc)[:120]}")
