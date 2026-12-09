@@ -26,7 +26,7 @@ LISTING_START = {
  "BOBS": (date(2026,2,5), "https://ir.mybobs.com/company-information/faq"),
 }
 
-# Giftify traded as RSTN before changing its ticker to GIFT in September 2024.
+# Giftify traded as RSTN before the final ticker change to GIFT effective October 28, 2024.
 PRICE_TICKER_HISTORY = {
  "GIFT": [("RSTN", date.min, date(2024,10,27)),
           ("GIFT", date(2024,10,28), date.max)]
