@@ -36,7 +36,7 @@ The table below reports the arithmetic average and median of the four separate o
 | Strategy | Average annual return | Median annual return | Periods beating SPY |
 |---|---:|---:|---:|
 | Risk | +11.38% | +13.24% | 1 of 4 |
-| Valuation | +19.16% | +19.43% | 2 of 4 |
+| Valuation | +19.16% | +19.78% | 2 of 4 |
 | Quality | +14.99% | +15.91% | 2 of 4 |
 | Overall | +13.65% | +13.23% | 1 of 4 |
 | SPY | +19.91% | +20.19% | — |
