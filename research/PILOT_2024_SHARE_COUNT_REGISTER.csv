@@ -1,0 +1,7 @@
+ticker,company,shares_outstanding_as_reported,shares_as_of_date,10q_filing_date,sec_accession,10q_url,split_adjustment_ratio,shares_used_for_market_cap,notes
+WMT,Walmart Inc.,8043543330,2024-06-05,2024-06-07,0000104169-24-000105,https://www.sec.gov/Archives/edgar/data/104169/000010416924000105/wmt-20240430.htm,1,8043543330,Reported after the 2024 3-for-1 split; Yahoo historical Close is split-adjusted.
+TGT,Target Corporation,462636573,2024-05-24,2024-05-29,0000027419-24-000129,https://www.sec.gov/Archives/edgar/data/27419/000002741924000129/tgt-20240504.htm,1,462636573,Latest located pre-snapshot 10-Q share count.
+HD,The Home Depot Inc.,991614186,2024-05-14,2024-05-21,0000354950-24-000152,https://www.sec.gov/Archives/edgar/data/354950/000035495024000152/hd-20240428.htm,1,991614186,Latest located pre-snapshot 10-Q share count.
+LOW,Lowe's Companies Inc.,569835275,2024-05-28,2024-05-31,0000060667-24-000085,https://www.sec.gov/Archives/edgar/data/60667/000006066724000085/low-20240503.htm,1,569835275,Latest located pre-snapshot 10-Q share count.
+COST,Costco Wholesale Corporation,443335024,2024-05-29,2024-06-05,0000909832-24-000029,https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm,1,443335024,Latest located pre-snapshot 10-Q share count.
+AZO,AutoZone Inc.,17082810,2024-05-31,2024-06-07,0001558370-24-009005,https://www.sec.gov/Archives/edgar/data/866787/000155837024009005/azo-20240504x10q.htm,1,17082810,Latest located pre-snapshot 10-Q share count.
