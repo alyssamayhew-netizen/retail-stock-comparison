@@ -31,7 +31,7 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertEqual(mapped['AAA'][0]['cik'], '0000000123')
 
     def test_filing_history_parser_combines_recent_and_older_blocks(self):
-        recent = {'form': ['10-Q'], 'filingDate': ['2023-05-01'],
+        recent = {'form': ['10-K'], 'filingDate': ['2023-05-01'],
                   'reportDate': ['2023-03-31'], 'accessionNumber': ['recent'],
                   'primaryDocument': ['recent.htm']}
         older = {'form': ['10-K'], 'filingDate': ['2022-02-24'],
