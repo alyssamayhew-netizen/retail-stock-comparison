@@ -74,6 +74,7 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertEqual(price_ticker_for_date('GIFT', date(2024, 8, 1), price_data), 'RSTN')
         self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 1), price_data), 'GIFT')
         self.assertEqual(LISTING_START['MSS'][0], date(2023, 10, 5))
+        self.assertEqual(LISTING_START['SN'][0], date(2023, 7, 31))
 
     def test_eligible_filing_uses_latest_filing_available_at_snapshot(self):
         rows = [
