@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the first company-level record for the July 1, 2022 multi-snapshot pilot. The annual filing and the most recent pre-snapshot share-count filing have been identified. The financial-statement values below are transcribed from SEC filings. This is **not yet a validated full factor score or backtest result**: exact Yahoo field parity, the STA formula/input mapping, debt/lease mapping, and adjusted market-price series still need reconciliation.
+This is the first company-level record for the July 1, 2022 multi-snapshot pilot. The annual filing and the most recent pre-snapshot share-count filing have been identified. The financial-statement values below are transcribed from SEC filings. This is **not yet a validated full factor score or backtest result**: the historical Yahoo field response is unavailable, so EBIT and some field mappings remain filing-based proxies; dividend-adjusted daily return endpoints still need a consistent series.
 
 ## Filing availability
 
@@ -27,6 +27,9 @@ All amounts are USD millions unless otherwise stated.
 | Total assets | 244,860 | FY2022 10-K consolidated balance sheet |
 | Cash and cash equivalents | 14,760 | FY2022 10-K consolidated balance sheet |
 | Short-term borrowings | 410 | FY2022 10-K consolidated balance sheet |
+| Current debt due within one year | 2,803 | FY2022 10-K consolidated balance sheet |
+| Current finance lease obligations | 511 | FY2022 10-K consolidated balance sheet |
+| Long-term finance lease obligations | 4,243 | FY2022 10-K consolidated balance sheet |
 | Long-term debt due within one year | 2,803 | FY2022 10-K consolidated balance sheet |
 | Long-term debt | 34,864 | FY2022 10-K consolidated balance sheet |
 | Current finance lease obligations | 511 | Separately presented; debt mapping still under review |
@@ -43,7 +46,7 @@ All amounts are USD millions unless otherwise stated.
 | Total revenue | 572,754 | FY2022 income statement |
 | Cost of sales | 429,000 | Used as Yahoo Cost Of Revenue equivalent |
 
-The FY2022 balance sheet also separately presents finance-lease obligations. The current pilot's SNOA/EY reconstruction convention has so far focused on borrowings and debt maturities; whether the Yahoo Finance debt fields include finance-lease obligations must be checked before treating those factor values as final. Operating lease obligations are not silently included.
+The original app's SNOA function explicitly requests Yahoo fields named `Current Debt And Capital Lease Obligation` and `Long Term Debt And Capital Lease Obligation`. The filing-based mapping therefore includes borrowings, current maturities of long-term debt, and finance-lease obligations: current = 410 + 2,803 + 511 = **3,724**; long-term = 34,864 + 4,243 = **39,107**; combined debt-and-capital-lease candidate = **42,831 million**. Operating lease obligations (1,483 current and 13,009 long-term) are excluded because the requested Yahoo fields specify capital leases, not operating leases. The EY function separately requests Yahoo `Total Debt`; for this reconstruction it is provisionally mapped to the same 42,831 million sum. The historical Yahoo response is unavailable, so this is a transparent filing-based mapping, not certified provider parity.
 
 ## Four-year gross-margin and free-cash-flow history
 
@@ -58,6 +61,10 @@ The original app's MS/MG factors use Yahoo-style Gross Profit = Total Revenue �
 
 Four-year FCF sum = **$68,844 million**. Latest annual total assets at the snapshot = **$244,860 million**. Reconstructed CFOA = 68,844 / 244,860 = **28.1157%**.
 
+## STA (scaled total accruals)
+
+The six-company 2025 verified-input file stores STA values that exactly reproduce as `(consolidated net income − operating cash flow) / total assets`. This matches the standard scaled-total-accruals definition. For Walmart FY2022: (13,940 − 24,181) / 244,860 = **−4.1824%**. Lower is treated as better in the pilot. This is distinct from NWC/TA and SNOA.
+
 Using the four gross margins above:
 - MS (mean gross margin / sample standard deviation) = **122.1494**.
 - MG (geometric annual growth across the three adjacent gross-margin ratios) = **+0.0013% per year**, effectively flat.
@@ -71,26 +78,27 @@ The following are arithmetic checks on the sourced inputs, not peer percentiles 
 | Metric | Preliminary value | Status |
 |---|---:|---|
 | NWC / Total Assets | −2.5766% | Directly reconstructed from current assets, current liabilities and total assets |
+| STA | −4.1824% | (Consolidated net income − operating cash flow) / total assets; matches the 2025 pilot input values |
 | CFOA | 28.1157% | Four annual FCF values / latest annual total assets |
 | MS | 122.1494 | Four Yahoo-equivalent gross margins; sample standard deviation |
 | MG | +0.0013% | Geometric annual gross-margin growth |
-| Book-to-Market | 26.0655% | Provisional: common equity / market cap |
+| Book-to-Market | 78.1966% | Provisional: common equity / corrected market cap |
 | ROC | 29.4107% | Provisional: operating income / (net PPE + NWC) |
-| Earnings Yield | 7.2532% | Provisional: operating income / EV; excludes finance-lease debt pending field mapping |
-| Altman Z | 2.3575 | Provisional: operating income as EBIT candidate and provisional historical market cap |
-| SNOA | 47.0506% | Provisional: excludes separately presented finance-lease obligations pending field mapping |
+| Earnings Yield | 17.3543% | Provisional: operating income / EV; EV uses debt-and-capital-lease candidate of 42,831m |
+| Altman Z | 2.3491 | Provisional: operating income as EBIT candidate and corrected historical market cap |
+| SNOA | 48.9921% | Provisional: includes finance-lease obligations in Yahoo-style capital-lease debt fields; operating leases excluded |
 | STA | Not calculated | Exact current-app formula and point-in-time input mapping still need to be confirmed |
 
 ## Market-cap and corporate-action handling
 
-The 10-Q reports **2,741,150,050 pre-split shares** as of June 1, 2022. Walmart later effected a 3-for-1 split in February 2024. The historical price source reports the July 1, 2022 close as **$38.84 on a post-split-adjusted basis**. To keep units consistent, the share count is multiplied by three to 8,223,450,150 post-split-equivalent shares. This implies market capitalization of approximately **$319.399 billion**. The split adjustment changes share units, not total market value.
+The 10-Q reports **2,741,150,050 shares** as of June 1, 2022. The July 1, 2022 raw closing price was **$38.84**. Both are expressed in the pre-February-2024-split share units, so the market-cap calculation uses them directly: 2,741,150,050 × $38.84 = approximately **$106.466 billion**. The earlier draft incorrectly multiplied the share count by three while leaving the pre-split $38.84 close unchanged, overstating market cap threefold. That error is corrected in the structured CSV and all provisional market-cap-dependent ratios above.
 
 Sources:
 - [Walmart stock split history](https://stock.walmart.com/stock-data/stock-split-history)
 - [Walmart announcement of 3-for-1 split](https://corporate.walmart.com/news/2024/01/30/walmart-announces-3-for-1-stock-split)
 - [StatMuse daily WMT price history showing July 1, 2022 close](https://www.statmuse.com/money/ask/wmt-stock-price-july-2022)
 
-The close is currently treated as a provisional split-adjusted historical close for market capitalization. It is not used as a dividend-adjusted return series. The July 1, 2022 to July 3, 2023 adjusted-close series for WMT and SPY must be captured and reconciled before the holding-period return is accepted.
+The raw close is used only for point-in-time market capitalization. It is not used as a total-return series. For performance, both WMT and SPY must use a consistent split- and dividend-adjusted close series. Public search results confirm raw close observations for WMT on July 1, 2022 ($38.84) and July 3, 2023 ($50.92), and SPY on July 1, 2022 ($361.38) and July 3, 2023 (source variants return $426.48–$427.54). However, those search snippets do not provide a consistent, auditable adjusted-close series across both dates. No holding-period return is accepted yet.
 
 ## Open validation items
 
