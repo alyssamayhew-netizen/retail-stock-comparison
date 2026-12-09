@@ -64,3 +64,22 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - No cross-sectional percentiles, strategy selections or portfolio results have been calculated from the WMT-only data.
 - Next, reconstruct the same July 2022 point-in-time financial and share inputs for TGT, HD, LOW, COST and AZO, then retrieve their daily adjusted prices using the same Yahoo method. Only after all six companies have comparable inputs should we calculate factor percentiles, strategy selections and portfolio returns.
 - After the July 2022 snapshot is complete, repeat the same process for July 2023, July 2024 and July 2025. Keep the existing Store and Fitting Room untouched until the multi-period results are validated.
+
+
+### Target and Home Depot — July 1, 2022
+
+- Added point-in-time balance-sheet and income-statement inputs for Target and Home Depot from their FY2021 10-K filings, both filed before the snapshot.
+- Added the latest located pre-snapshot share counts from their May 2022 10-Q filings.
+- Added four annual observations (FY2021–FY2018) for each company, including revenue, cost of revenue, operating cash flow, capex, reconstructed free cash flow, and gross margin. For Target, FY2019 operating cash flow includes discontinued operations as reported; this is retained rather than silently changing the reported total.
+- Preliminary four-year FCF sums are $19,504m for Target and $51,986m for Home Depot. These are input checks only; no percentiles or strategy scores have been calculated.
+- Target debt candidate is $13,720m (current portion of long-term debt and other borrowings plus long-term debt and other borrowings). Home Depot debt candidate is $40,086m (short-term debt, current installments of long-term debt, and long-term debt excluding current installments).
+- Finance-lease mapping to the original Yahoo capital-lease fields remains unverified for both companies. The current debt candidates are explicitly flagged as provisional debt-only mappings; operating lease liabilities are not included as debt.
+- Added tests for the two companies' filing cutoffs, share counts, balance-sheet inputs, STA arithmetic, four-year FCF/gross-margin history, and debt component totals.
+- Files: `research/PILOT_2022_TGT_HD_SNAPSHOT_INPUTS.csv`, `research/PILOT_2022_TGT_HD_ANNUAL_INPUTS.csv`, and `research/tests/test_tgt_hd_2022_snapshot.py`.
+
+### Remaining July 2022 work
+
+- Reconstruct the same point-in-time financial and four-year annual history for Lowe's, Costco, and AutoZone.
+- Verify finance-lease/debt field mapping for Target and Home Depot before finalizing SNOA and Earnings Yield inputs.
+- Retrieve and validate adjusted daily price endpoints for all six stocks and SPY. The retrieval script has been expanded to all seven tickers; CI execution still needs to be confirmed.
+- Only after all six companies have comparable inputs should we calculate factor percentiles, strategy selections, and portfolio returns.
