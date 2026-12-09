@@ -63,7 +63,7 @@ The FinanceCharts weekly observations retained in `GIFT_PRICE_OBSERVATIONS.csv` 
 
 The automated Company Facts scan checks standard US-GAAP and IFRS tags. It does not prove that the tag represents the intended economic measure, that the period is comparable, or that the value is usable in a formula. It can also miss values presented in filing-specific HTML statements or issuer extensions.
 
-Nine companies have now received manual review for the July 2022 snapshot:
+Ten companies have now received manual review for the July 2022 snapshot:
 - **GIFT, July 2022:** the eligible report is Form 1-K filed March 11, 2022. Automated standard-tag coverage is 0/19, but manual review of the audited statement document recovered 16/19 candidate groups. The financial statements are in a separate document, not the short primary cover document.
 - **GROV, July 2022:** automated standard-tag coverage is 11/19; manual review of Legacy Grove's audited 2021 statements recovered 17/19 candidate groups.
 - **HVT, July 2022:** automated standard-tag coverage is 13/19; manual review of the 2021 10-K recovered 17/19 candidate groups. The filing's EBIT line is labelled “income before interest and income taxes”; it explicitly reports no funded debt and no preferred stock issued. Short-term investments and minority interest remain not separately reported.
@@ -73,6 +73,7 @@ Nine companies have now received manual review for the July 2022 snapshot:
 - **BBW, July 2022:** automated standard-tag coverage is 14/19; manual review of the 2021 10-K recovered 18/19 candidate groups. Operating income is a clearly labelled derived proxy; the filing explicitly states there were no credit-facility borrowings; total liabilities is derived from total assets less equity. Minority interest is not separately reported.
 - **FLXS, July 2022:** automated standard-tag coverage is 14/19; manual review of the 2021 10-K recovered 16/19 candidate groups. The filing reports a $3.5 million line of credit within long-term liabilities and no current funded-debt line. Short-term investments, minority interest and preferred stock remain not separately reported.
 - **SGU, July 2022:** automated standard-tag coverage is 13/19; manual review of Star Group’s 2021 10-K recovered total liabilities as a clearly labelled derived amount ($575.659 million = total assets $853.863 million less partners’ capital $278.204 million). Because Star is a limited partnership, partners’ capital is not relabelled as shareholder equity or retained earnings.
+- **ROST, July 2022:** automated standard-tag coverage is 14/19. Manual review of the fiscal-2021 10-K records gross profit and operating income calculations, zero current funded debt, reported long-term debt, explicit zero preferred stock, and derived total liabilities. Short-term investments and minority interest remain blank because the filing does not separately quantify them.
 
 Those manual facts remain in `GIFT_GROV_MANUAL_FACTS.csv`, with source, treatment, and confidence notes. They should not be silently written into the current live scoring CSV: they describe historical 2021 financial statements, not the current period.
 
