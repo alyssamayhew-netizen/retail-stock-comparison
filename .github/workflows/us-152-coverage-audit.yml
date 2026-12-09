@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - research/sec-pit-diagnostics
+    paths:
+      - "research/us_152_coverage_audit.py"
+      - "retail_company_scores.csv"
+
+concurrency:
+  group: us-152-coverage-audit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   audit:
     runs-on: ubuntu-latest
