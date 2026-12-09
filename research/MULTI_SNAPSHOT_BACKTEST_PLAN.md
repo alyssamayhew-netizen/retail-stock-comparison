@@ -96,3 +96,13 @@ This is a research extension only. It does not change the Store or Fitting Room,
 ### Historical price validation note
 
 - Yahoo's historical data can be revised between retrievals. The expanded-price tests therefore validate exact requested dates, ticker coverage, adjusted-close return arithmetic, and the no-double-counting convention rather than hard-coding a particular Yahoo return percentage. The earlier WMT/SPY endpoint figures remain the result of their earlier recorded retrieval and should not be treated as immutable provider values.
+
+
+### July 1, 2022 snapshot — assembled and calculated
+
+- Completed the point-in-time snapshot inputs for all six pilot companies: WMT, TGT, HD, LOW, COST and AZO. The historical close, share-count-adjusted market capitalization and price date are populated for every company.
+- Retrieved daily Yahoo Finance/yfinance prices for all six stocks and SPY from July 1, 2022 through July 3, 2023. Exact start/end adjusted-close observations are recorded in `research/PILOT_2022_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv`; the full daily history is retained in the GitHub Actions artifact `july-2022-historical-adjusted-prices`.
+- Calculated the ten factor values, six-company percentile ranks, Risk/Valuation/Quality/Overall scores, top-three selections and equal-weight forward returns. Results are recorded in `research/PILOT_2022_FULL_FACTOR_RESULTS.csv`, `research/PILOT_2022_STRATEGY_COMPARISON.csv` and `research/PILOT_2022_FULL_FACTOR_COMPARISON.md`.
+- July 2022 top-three returns versus SPY (+18.3079%): Risk selected TGT/WMT/HD and returned +14.1227% (−4.1852 pp); Valuation selected AZO/COST/LOW and returned +18.8440% (+0.5362 pp); Quality selected COST/WMT/HD and returned +19.1351% (+0.8272 pp); Overall selected AZO/COST/HD and returned +13.7686% (−4.5393 pp).
+- These are provisional research results, not a validated full-app backtest. Debt/lease mapping remains provisional for several companies, operating income is used as an EBIT proxy, Costco's gross-margin convention differs from its reported net-sales margin, and the sample retains current-universe/survivorship bias. One six-stock period cannot establish predictive power.
+- Added tests for six-company coverage, price/market-cap completeness, endpoint return consistency, and strategy membership/return arithmetic. The research workflow will rerun against the completed artifacts.
