@@ -106,3 +106,14 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - July 2022 top-three returns versus SPY (+18.3079%): Risk selected TGT/WMT/HD and returned +14.1227% (−4.1852 pp); Valuation selected AZO/COST/LOW and returned +18.8440% (+0.5362 pp); Quality selected COST/WMT/HD and returned +19.1351% (+0.8272 pp); Overall selected AZO/COST/HD and returned +13.7686% (−4.5393 pp).
 - These are provisional research results, not a validated full-app backtest. Debt/lease mapping remains provisional for several companies, operating income is used as an EBIT proxy, Costco's gross-margin convention differs from its reported net-sales margin, and the sample retains current-universe/survivorship bias. One six-stock period cannot establish predictive power.
 - Added tests for six-company coverage, price/market-cap completeness, endpoint return consistency, and strategy membership/return arithmetic. The research workflow will rerun against the completed artifacts.
+
+
+### July 1, 2025 snapshot — reused and included in four-period summary
+
+- Confirmed the existing 2025 point-in-time filing manifest covers all six companies and that the selected annual 10-Ks were available before July 1, 2025.
+- Reused the existing six-company 2025 factor reconstructions, point-in-time share-count inputs, and Yahoo adjusted-price endpoints for July 1, 2025 through July 1, 2026. The existing full-factor test checks percentile direction, score weights, all six names, the top-three picks, strategy returns and exact price dates.
+- July 2025 strategy results: Risk LOW/COST/WMT +1.6591%; Valuation TGT/WMT/HD +13.0549%; Quality AZO/HD/LOW -5.9898%; Overall LOW/HD/AZO -5.9898%; SPY +22.0794%.
+- The research validation workflow completed successfully after the July 2024 test correction; its offline test suite includes the 2025 full-factor pilot test.
+- Created `research/MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv` and `.md` to consolidate all four snapshot periods. Added a test for period/strategy coverage and return arithmetic.
+- The four-period summary is descriptive only. Cross-snapshot debt/lease mappings are not fully harmonized, and the 2025 issuer-level EBIT mappings are not uniform. These limitations must be resolved before presenting the four-period comparison as a clean apples-to-apples model validation.
+- Store, Fitting Room, and Back Office UI remain unchanged; all changes are confined to the research branch.
