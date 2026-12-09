@@ -1,4 +1,4 @@
-# Manual historical coverage review: BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, and SGU
+# Manual historical coverage review: BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, RVLV, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST and FIGS that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
@@ -19,6 +19,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | BBW | 14 / 19 | 18 / 19 | The 2021 10-K supports a derived operating-income proxy, explicit zero funded debt, and derived total liabilities. Minority interest is not separately reported. |
 | FLXS | 14 / 19 | 16 / 19 | The 2021 10-K reports a $3.5 million line of credit within long-term liabilities and no current funded debt. Short-term investments, minority interest and preferred stock remain not separately reported. |
 | FIGS | 14 / 19 | 17 / 19 | The 2021 10-K explicitly supports zero funded debt and zero preferred stock. Short-term investments and minority interest are not separately reported. |
+| RVLV | 14 / 19 (2022 snapshot) | 16 / 19 | The 2021 10-K explicitly reports no outstanding line-of-credit borrowings. Short-term investments, minority interest and preferred stock are not separately quantified. |
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
 | ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
 
@@ -167,6 +168,17 @@ FIGS' audited 2021 Form 10-K was filed March 10, 2022, before the July 1, 2022 s
 - **Minority interest:** not separately reported as a distinct balance-sheet line. Leave blank rather than infer zero.
 
 Source: [FIGS 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1846576/000095017022003380/figs-20211231.htm), filed March 10, 2022; audited balance sheet pp. 67, statements of operations p. 68, cash flow statement p. 70, and revolving-credit-facility note.
+
+## RVLV — Revolve Group, Inc.
+
+Revolve's audited 2021 Form 10-K was filed February 28, 2022, before the July 1, 2022 snapshot. The statements are presented in thousands. Manual review confirms two additional candidate groups, raising the July 2022 assessment from **14 of 19 to 16 of 19**.
+
+- **Current funded debt:** $0 and **long-term funded debt:** $0. The company explicitly states that no borrowings were outstanding under its $75 million revolving line of credit at December 31, 2021. Current and non-current lease liabilities are separately presented and excluded from funded debt.
+- **Short-term investments:** not separately reported. The filing says money-market funds are included in cash equivalents because highly liquid investments with original maturities of three months or less are treated as cash equivalents.
+- **Minority interest:** not separately reported as a distinct balance-sheet line. Leave blank rather than infer zero.
+- **Preferred stock:** no balance-sheet amount is separately presented. The filing notes that the charter authorizes blank-check preferred stock, but authorization alone does not establish whether shares were issued; leave blank rather than infer zero.
+
+Source: [Revolve Group 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1746618/000095017022002309/rvlv-20211231.htm), audited balance sheet p. 82 and Note 6, line-of-credit disclosure.
 
 ## Price-data conclusion
 
