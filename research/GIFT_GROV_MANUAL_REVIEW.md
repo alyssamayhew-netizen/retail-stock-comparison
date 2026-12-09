@@ -1,4 +1,4 @@
-# Manual historical coverage review: BBW, BURL, CATO, DG, FLXS, GIFT, GROV, and HVT
+# Manual historical coverage review: BBW, BURL, CATO, DG, FLXS, GIFT, GROV, HVT, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW and FLXS that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS and SGU that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
@@ -127,6 +127,16 @@ The following fields remain blank rather than being guessed:
 The SEC filing index confirms that Grove's S-4/A containing audited Legacy Grove financial statements was filed **April 18, 2022**, before the July 1, 2022 snapshot. The 2022 Form 10-K later confirms that the June 2022 transaction was accounted for as a reverse recapitalization, with Legacy Grove as the accounting acquirer, and that historical financial information represents Legacy Grove's accounts. This is the correct predecessor basis for the July 2022 historical snapshot.
 
 Manually reviewed facts recover **17 of 19** candidate groups for fiscal 2021. All six duration groups are present. Balance-sheet coverage is present except short-term investments and minority interest, which are not separately reported. The filing presents amounts in thousands; the CSV converts all values to USD dollars. Current and noncurrent debt exclude operating lease liabilities and follow the filing's separate debt lines.
+
+## SGU — Star Group, L.P.
+
+Star Group's audited 2021 Form 10-K was filed December 9, 2021, before the July 1, 2022 snapshot. The statements present amounts in thousands. Manual review adds one candidate group, raising coverage from **13 of 19 to 14 of 19**.
+
+- **Total liabilities:** $575.659 million, derived as total assets of $853.863 million less total partners' capital of $278.204 million. This reconciles to the balance-sheet liabilities and includes operating lease liabilities.
+
+Star Group is a limited partnership. Its partners' capital is not relabelled as corporate shareholder equity or retained earnings. The filing does not separately report short-term investments or minority interest; preferred stock and retained earnings are not treated as applicable corporate-equity fields. Those groups remain blank rather than being inferred as zero.
+
+Source: [Star Group 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1002590/000156459021059752/sgu-10k_20210930.htm), F-4, consolidated balance sheets.
 
 ## Price-data conclusion
 
