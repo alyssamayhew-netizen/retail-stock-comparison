@@ -48,21 +48,42 @@ class WMT2022SnapshotTests(unittest.TestCase):
         self.assertTrue(math.isclose(ms, 122.14944423763734, rel_tol=1e-10))
         self.assertTrue(math.isclose(mg, 0.00001327077153612, rel_tol=1e-8, abs_tol=1e-12))
 
-    def test_split_adjusted_market_cap_uses_matching_share_units(self):
+    def test_market_cap_uses_same_date_share_and_price_units(self):
         row = self.snapshot[0]
-        shares = float(row["shares_outstanding_as_of_date"]) * float(row["split_adjustment_ratio"])
-        price = float(row["close_split_adjusted_usd"])
+        shares = float(row["shares_outstanding_as_of_date"])
+        price = float(row["close_usd"])
         market_cap = shares * price / 1_000_000
-        self.assertEqual(shares, 8223450150.0)
-        self.assertTrue(math.isclose(market_cap, 319398.803826, abs_tol=1e-6))
+        self.assertEqual(shares, 2741150050.0)
+        self.assertEqual(price, 38.84)
+        self.assertTrue(math.isclose(market_cap, 106466.267942, abs_tol=1e-6))
         self.assertTrue(math.isclose(market_cap, float(row["market_cap_usd_millions"]), abs_tol=1e-6))
+        self.assertEqual(row["price_status"], "unadjusted_close_at_snapshot")
 
-    def test_finance_lease_obligations_are_preserved_as_separate_inputs(self):
+    def test_yahoo_debt_and_capital_lease_field_mapping(self):
+        row = self.snapshot[0]
+        current = 410 + 2803 + 511
+        long_term = 34864 + 4243
+        self.assertEqual(current, 3724)
+        self.assertEqual(long_term, 39107)
+        self.assertEqual(float(row["current_debt_and_capital_lease_obligation_usd_millions"]), current)
+        self.assertEqual(float(row["long_term_debt_and_capital_lease_obligation_usd_millions"]), long_term)
+        self.assertEqual(float(row["total_debt_candidate_usd_millions"]), current + long_term)
+        self.assertEqual(row["debt_mapping_status"], "filing_components_mapped_to_yahoo_capital_lease_fields")
+
+    def test_sta_matches_scaled_total_accruals_definition(self):
+        row = self.snapshot[0]
+        sta = (
+            float(row["net_income_consolidated_usd_millions"])
+            - float(row["operating_cash_flow_usd_millions"])
+        ) / float(row["total_assets_usd_millions"])
+        self.assertTrue(math.isclose(sta, -0.04182389937106918, abs_tol=1e-12))
+        self.assertTrue(math.isclose(sta, float(row["sta"]), abs_tol=1e-12))
+
+    def test_finance_leases_included_but_operating_leases_not_mapped_as_debt(self):
         row = self.snapshot[0]
         self.assertEqual(float(row["current_finance_lease_obligations_usd_millions"]), 511.0)
         self.assertEqual(float(row["long_term_finance_lease_obligations_usd_millions"]), 4243.0)
-        self.assertEqual(row["price_status"], "provisional_split_adjusted_close")
-        self.assertEqual(row["market_cap_status"], "provisional_uses_price_and_split_adjusted_shares")
+        self.assertEqual(row["debt_mapping_status"], "filing_components_mapped_to_yahoo_capital_lease_fields")
 
 
 if __name__ == "__main__":
