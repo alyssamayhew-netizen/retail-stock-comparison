@@ -34,7 +34,7 @@ class MultiSnapshotSummaryTests(unittest.TestCase):
 
     def test_report_discloses_cross_snapshot_limitations(self):
         report = (ROOT / "MULTI_SNAPSHOT_STRATEGY_COMPARISON.md").read_text(encoding="utf-8")
-        self.assertIn("Survivorship bias remains", report)
+        self.assertIn("survivorship/current-universe bias", report)
         self.assertIn("Debt and lease mappings are not fully harmonized", report)
         self.assertIn("not evidence that the factors predict future returns", report)
 
