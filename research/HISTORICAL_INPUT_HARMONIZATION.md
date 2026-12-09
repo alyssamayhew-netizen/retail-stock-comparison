@@ -58,8 +58,8 @@ The filed operating-income/profit candidates are WMT $29,348m; TGT $5,566m; HD $
 ## Important caveats
 
 - Yahoo's historical EBIT row is not archived for all four snapshot dates. Operating income/profit is a consistent, defensible proxy, but provider parity remains unverified. Yahoo's newer financial-statement methodology may differ.
-- Finance lease amounts were not present in every historical input extract. They are excluded from the debt measure, and the normalized input file distinguishes reported lease fields from missing capture. This is not a complete lease-accounting restatement.
-- Preferred stock was set to zero in the 2022–2024 calculations as in the prior pilot code; this remains an inherited assumption that should be checked against each filing before production use.
+- Finance lease current and noncurrent liabilities have now been verified against all 24 selected 10-Ks and captured in `PREFERRED_STOCK_LEASE_VERIFICATION_REGISTER.csv`. The amounts are retained separately but excluded from the ordinary-debt measure. This is not a complete lease-accounting restatement.
+- Preferred stock is now checked against all 24 selected 10-Ks and remains zero throughout. The verification register distinguishes explicit no-shares statements from presentation-based zeros (Walmart FY2022 and Home Depot).
 - Debt line-item classifications can differ by issuer. The normalized source columns document the component sum, but this work does not independently re-audit every filing footnote.
 - The fixed six-company sample has current-universe/survivorship bias; percentiles are only among those six names. Four annual periods are far too few to establish predictive power or statistical significance.
 - Existing STA, CFOA, MS and MG histories, market capitalization, point-in-time share counts, liabilities and Yahoo adjusted-close returns are retained rather than rebuilt.
@@ -67,7 +67,8 @@ The filed operating-income/profit candidates are WMT $29,348m; TGT $5,566m; HD $
 
 ## Files
 
-- `HARMONIZED_POINT_IN_TIME_INPUTS.csv`: 24 normalized company/snapshot input rows, including debt components, lease-capture status, EBIT source notes and recalculated ratios.
+- `HARMONIZED_POINT_IN_TIME_INPUTS.csv`: 24 normalized company/snapshot input rows, including debt components, verified current/noncurrent finance leases, preferred-stock evidence, EBIT source notes and recalculated ratios.
+- `PREFERRED_STOCK_LEASE_VERIFICATION.md` and `PREFERRED_STOCK_LEASE_VERIFICATION_REGISTER.csv`: filing-level verification for all 24 selected 10-Ks.
 - `HARMONIZED_FACTOR_RESULTS.csv`: 24 recalculated factor and score rows, with prior SNOA/EY/ROC/Altman Z values retained for comparison.
 - `HARMONIZED_STRATEGY_COMPARISON.csv`: 16 strategy-period results.
 - `harmonize_historical_inputs.py`: reproducible calculation script.
