@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class July2024PriceEndpointTests(unittest.TestCase):
     def test_exact_snapshot_and_forward_dates(self):
-        self.assertEqual(endpoint_return(100, 110), 0.1)
+        self.assertAlmostEqual(endpoint_return(100, 110), 0.1, places=12)
 
     def test_share_count_register_has_six_pre_snapshot_rows(self):
         path = ROOT / "PILOT_2024_SHARE_COUNT_REGISTER.csv"
