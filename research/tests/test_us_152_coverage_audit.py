@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import date
 
-from research.us_152_coverage_audit import decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe
+from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START)
 
 
 class US152CoverageAuditTests(unittest.TestCase):
@@ -39,6 +39,41 @@ class US152CoverageAuditTests(unittest.TestCase):
                  'primaryDocument': ['older.htm']}
         rows = filings_from_blocks([recent, older])
         self.assertEqual({row['accession'] for row in rows}, {'recent', 'older'})
+
+    def test_parser_recognizes_foreign_and_regulation_a_annual_forms(self):
+        block = {'form': ['20-F', '40-F', '1-K'], 'filingDate': ['2023-03-01', '2023-03-02', '2023-03-03'],
+                 'reportDate': ['2022-12-31', '2022-12-31', '2022-12-31'],
+                 'accessionNumber': ['20f', '40f', '1k'],
+                 'primaryDocument': ['20f.htm', '40f.htm', '1k.htm']}
+        rows = filings_from_blocks([block])
+        self.assertEqual({row['form'] for row in rows}, {'20-F', '40-F', '1-K'})
+
+    def test_eligible_filing_accepts_20f_and_1k(self):
+        rows = [
+            {'form': '20-F', 'filed': '2023-03-01', 'report_end': '2022-12-31', 'accession': 'foreign'},
+            {'form': '1-K', 'filed': '2023-04-01', 'report_end': '2022-12-31', 'accession': 'reg-a'},
+        ]
+        self.assertEqual(eligible_filing(rows, date(2023, 7, 1))['accession'], 'reg-a')
+
+    def test_ifrs_fact_coverage_tracks_currency_and_20f_facts(self):
+        payload = {'facts': {'ifrs-full': {
+            'Revenue': {'units': {'EUR': [
+                {'form': '20-F', 'filed': '2023-03-01', 'start': '2022-01-01', 'end': '2022-12-31', 'val': 1000},
+            ]}},
+            'CurrentAssets': {'units': {'EUR': [
+                {'form': '20-F', 'filed': '2023-03-01', 'end': '2022-12-31', 'val': 500},
+            ]}},
+        }}}
+        coverage = fact_coverage(payload, date(2023, 7, 1))
+        self.assertTrue(coverage['revenue']['present'])
+        self.assertTrue(coverage['current_assets']['present'])
+        self.assertEqual(coverage['revenue']['units'], ['EUR'])
+
+    def test_historical_ticker_alias_and_listing_metadata_are_available(self):
+        price_data = {'date_symbols': {date(2024, 8, 1): 'RSTN', date(2024, 10, 1): 'GIFT'}}
+        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 8, 1), price_data), 'RSTN')
+        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 1), price_data), 'GIFT')
+        self.assertEqual(LISTING_START['MSS'][0], date(2023, 10, 5))
 
     def test_eligible_filing_uses_latest_filing_available_at_snapshot(self):
         rows = [
