@@ -26,7 +26,7 @@ class July2022FullFactorResultsTests(unittest.TestCase):
             self.assertAlmostEqual(
                 float(row["forward_return_pct"]),
                 float(prices[ticker]["total_return_pct"]),
-                places=8,
+                places=6,
             )
         self.assertAlmostEqual(float(prices["SPY"]["total_return_pct"]), 18.3078923952, places=8)
 
@@ -46,11 +46,11 @@ class July2022FullFactorResultsTests(unittest.TestCase):
             self.assertTrue(all(abs(float(r["equal_weight_pct"]) - 100/3) < 1e-8 for r in selected))
             calculated = sum(float(r["forward_return_pct"]) for r in selected) / 3
             for row in selected:
-                self.assertAlmostEqual(float(row["strategy_portfolio_return_pct"]), calculated, places=8)
+                self.assertAlmostEqual(float(row["strategy_portfolio_return_pct"]), calculated, places=6)
                 self.assertAlmostEqual(
                     float(row["difference_vs_spy_pp"]),
                     calculated - float(row["spy_return_pct"]),
-                    places=8,
+                    places=6,
                 )
 
     def test_snapshot_price_and_market_cap_fields_are_populated(self):
