@@ -22,7 +22,17 @@ Four historical snapshots are checked: July 1, 2022; July 1, 2023; July 1, 2024;
 
 ## SEC request identity
 
-The SEC requires an identifying User-Agent with contact information. The workflow asks for a project name and contact email at manual run time; it does not contain a fabricated address or a hard-coded personal email. Do not run the workflow until an appropriate project contact address is available.
+The SEC requires an identifying User-Agent with contact information. For privacy, the workflow reads this from a GitHub Actions repository secret named `SEC_USER_AGENT`; it does not ask for the email as a workflow input or store the address in the repository.
+
+Before running the workflow, add the secret in the repository:
+
+1. Open **Settings**.
+2. Go to **Secrets and variables → Actions**.
+3. Choose **New repository secret**.
+4. Set the name to `SEC_USER_AGENT`.
+5. Set the value to `RetailResearchAudit your-contact-email@example.com`, replacing the example with the authorized contact email.
+
+The value should identify the project and provide a monitored contact address. Do not commit the email or paste it into workflow inputs. If the secret is missing, the workflow stops with a clear error before making SEC requests.
 
 ## Interpretation guardrails
 
@@ -42,4 +52,4 @@ The SEC requires an identifying User-Agent with contact information. The workflo
 
 ## Run
 
-From the repository's Actions tab, select **US 152-company coverage audit**, choose **Run workflow** on `research/sec-pit-diagnostics`, and provide an identifying SEC User-Agent such as a project name plus an authorized contact email. The resulting CSVs and Markdown report are uploaded as a 30-day workflow artifact.
+From the repository's Actions tab, select **US 152-company coverage audit**, choose **Run workflow** on `research/sec-pit-diagnostics`, and start the workflow. The workflow reads the SEC contact identity from the `SEC_USER_AGENT` repository secret. The resulting CSVs and Markdown report are uploaded as a 30-day workflow artifact.
