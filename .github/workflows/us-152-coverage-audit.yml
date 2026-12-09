@@ -1,0 +1,35 @@
+name: US 152-company coverage audit
+on:
+  workflow_dispatch:
+    inputs:
+      sec_user_agent:
+        description: 'Identifying project name and contact email for SEC fair-access requests'
+        required: true
+        type: string
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run SEC and adjusted-price coverage audit
+        env:
+          SEC_USER_AGENT: ${{ inputs.sec_user_agent }}
+        run: python research/us_152_coverage_audit.py
+      - name: Upload audit report and CSVs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-152-coverage-audit
+          path: research/us_152_coverage_audit/
+          if-no-files-found: warn
+          retention-days: 30
