@@ -83,3 +83,16 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - Verify finance-lease/debt field mapping for Target and Home Depot before finalizing SNOA and Earnings Yield inputs.
 - Retrieve and validate adjusted daily price endpoints for all six stocks and SPY. The retrieval script has been expanded to all seven tickers; CI execution still needs to be confirmed.
 - Only after all six companies have comparable inputs should we calculate factor percentiles, strategy selections, and portfolio returns.
+
+
+### Lowe's — July 1, 2022
+
+- Added the point-in-time balance-sheet and income-statement inputs from the FY2021 10-K filed March 21, 2022, plus the latest located pre-snapshot share count (639,128,830 shares as of May 24, 2022; disclosed in the May 27, 2022 10-Q).
+- Added four annual observations (FY2021–FY2018) for revenue, cost of sales, operating cash flow, capex, reconstructed free cash flow, and gross margin. FY2018 cash-flow inputs use the earlier annual report available before the snapshot.
+- Preliminary four-year FCF sum is $25,349m; CFOA input check is 56.7854%. No peer percentiles, factor ranks, or strategy selections have been calculated.
+- Debt candidate is $24,727m (current maturities of long-term debt $868m plus long-term debt excluding current maturities $23,859m). Finance-lease mapping remains provisional and is not claimed to match archived Yahoo fields.
+- Added research/PILOT_2022_LOW_SNAPSHOT_INPUTS.csv, research/PILOT_2022_LOW_ANNUAL_INPUTS.csv, and research/tests/test_low_2022_snapshot.py.
+
+### Historical price validation note
+
+- Yahoo's historical data can be revised between retrievals. The expanded-price tests therefore validate exact requested dates, ticker coverage, adjusted-close return arithmetic, and the no-double-counting convention rather than hard-coding a particular Yahoo return percentage. The earlier WMT/SPY endpoint figures remain the result of their earlier recorded retrieval and should not be treated as immutable provider values.
