@@ -1,11 +1,6 @@
 name: US 152-company coverage audit
 on:
   workflow_dispatch:
-    inputs:
-      sec_user_agent:
-        description: 'Identifying project name and contact email for SEC fair-access requests'
-        required: true
-        type: string
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -21,9 +16,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Check SEC contact secret
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "Missing repository Actions secret SEC_USER_AGENT."
+            echo "Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
       - name: Run SEC and adjusted-price coverage audit
         env:
-          SEC_USER_AGENT: ${{ inputs.sec_user_agent }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python research/us_152_coverage_audit.py
       - name: Upload audit report and CSVs
         if: always()
