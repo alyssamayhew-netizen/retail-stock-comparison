@@ -81,7 +81,7 @@ class WMT2022SnapshotTests(unittest.TestCase):
         self.assertTrue(math.isclose(sta, float(row["sta"]), abs_tol=1e-12))
 
     def test_adjusted_price_endpoints_use_same_dates_and_total_return_convention(self):
-        self.assertEqual({row["ticker"] for row in self.prices}, {"WMT", "SPY"})
+        self.assertEqual({row["ticker"] for row in self.prices}, {"WMT", "TGT", "HD", "LOW", "COST", "AZO", "SPY"})
         for row in self.prices:
             self.assertEqual(row["start_date"], "2022-07-01")
             self.assertEqual(row["end_date"], "2023-07-03")
