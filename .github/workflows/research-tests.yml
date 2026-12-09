@@ -41,12 +41,12 @@ jobs:
           path: |
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY.md
-      - name: Retrieve July 2022 Walmart and SPY adjusted-price endpoints
+      - name: Retrieve July 2022 six-stock universe and SPY adjusted-price endpoints
         run: python research/historical_price_endpoints.py
       - name: Upload historical adjusted-price data
         uses: actions/upload-artifact@v4
         with:
           name: july-2022-historical-adjusted-prices
           path: |
-            research/PILOT_2022_DAILY_ADJUSTED_PRICES_WMT_SPY.csv
-            research/PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv
+            research/PILOT_2022_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv
+            research/PILOT_2022_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv
