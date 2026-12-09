@@ -1,4 +1,4 @@
-# Manual historical coverage review: GIFT and GROV
+# Manual historical coverage review: GIFT, GROV, and HVT
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,14 +6,15 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for both companies because it did not capture a Regulation A Form 1-K for Giftify and did not connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. It also missed some issuer-specific presentation details in Haverty's 2021 10-K, including its EBIT line and explicit zero funded-debt disclosures.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
+| HVT | 13 / 19 | 17 / 19 | The 2021 10-K reports EBIT as “income before interest and income taxes,” explicitly says there was no funded debt, and states no preferred stock was issued. Two groups remain not separately reported. |
 
-No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. Blank fields remain blank where the filing does not disclose a separate value.
+No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line; HVT's debt and preferred-stock zeroes are explicitly supported by the filing. Blank fields remain blank where the filing does not disclose a separate value.
 
 ## GIFT — Giftify, formerly RDE, ticker RSTN
 
@@ -37,6 +38,20 @@ The same source shows weekly adjusted-close observations of $3.12 on July 7, 202
 The audit's price-source query now tries Yahoo's current GIFT symbol over the full historical range first, then tries RSTN as a fallback for dates before October 28, 2024. This tests whether Yahoo consolidates renamed-issuer history under the current symbol without discarding the historical alias path.
 
 Giftify's 2024 Form 10-K confirms the symbol change from RSTN to GIFT became effective **October 28, 2024**. The earlier script mapping had incorrectly moved the symbol on September 4, 2024 (the board approval date). The research script and tests have been corrected to use October 28, 2024.
+
+## HVT — Haverty Furniture Companies
+
+Haverty's 2021 Form 10-K was filed March 1, 2022, before the July 1, 2022 snapshot. The audited consolidated statements are presented in thousands; values below are converted to USD dollars.
+
+Manual review raises candidate-group coverage from **13 of 19 to 17 of 19**:
+
+- **Operating income / EBIT proxy:** $118.304 million, reported as “income before interest and income taxes.” This is a clearly labelled proxy rather than a line item literally called operating income.
+- **Current debt:** $0 and **long-term debt:** $0. The filing explicitly states that there were no short-term borrowings or funded debt and no outstanding borrowings under its revolving credit agreement at year-end. Current and noncurrent operating lease liabilities remain excluded from debt, consistent with the treatment used in the GIFT/GROV review.
+- **Preferred stock:** $0; the balance sheet says none was issued.
+- **Short-term investments:** not separately reported; the current-asset listing has no separate line. Leave blank rather than infer zero.
+- **Minority interest:** not separately reported as a separate balance-sheet line. Leave blank rather than infer zero.
+
+The 2021 balance sheet and income statement are in the SEC-filed 10-K. The filing's contractual-obligations discussion and credit-arrangement note support the zero-debt treatment.
 
 ## GROV — Grove Collaborative
 
@@ -62,5 +77,6 @@ The alias correction is now in the research script, but the existing automated a
 - [Grove S-4/A filing index (filed April 18, 2022)](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/0001193125-22-107407-index.htm)
 - [Grove audited Legacy Grove financial statements in S-4/A](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/d272389ds4a.htm)
 - [Grove 2022 Form 10-K — reverse recapitalization and accounting predecessor](https://www.sec.gov/Archives/edgar/data/1841761/000184176123000012/grov-20221231.htm)
+- [Haverty Furniture 2021 Form 10-K — audited financial statements and debt disclosures](https://www.sec.gov/Archives/edgar/data/216085/000114036122007311/hvt10k123121.htm)
 - [Giftify 2024 Form 10-K — ticker change effective October 28, 2024](https://www.sec.gov/Archives/edgar/data/1760233/000164117225001500/form10-k.htm)
 - [FinanceCharts GIFT historical price page](https://www.financecharts.com/stocks/GIFT/summary/price)
