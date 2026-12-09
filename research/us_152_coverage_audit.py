@@ -19,6 +19,7 @@ FORMS = {"10-K", "10-K/A", "10-K405", "10-KT", "10-KT/A",
 
 # Manually verified first public-trading dates for issuers flagged in the first audit.
 LISTING_START = {
+ "SN": (date(2023,7,31), "https://ir.sharkninja.com/resources/investor-faqs/default.aspx"),
  "MSS": (date(2023,10,5), "https://www.sec.gov/Archives/edgar/data/1892292/000101376223002898/ea186513ex99-2_maison.htm"),
  "SVV": (date(2023,6,29), "https://www.sec.gov/Archives/edgar/data/1883313/000188331323000017/svv-20230930.htm"),
  "PTRN": (date(2025,9,19), "https://www.sec.gov/Archives/edgar/data/1811935/000181193526000013/ptrn-20251231.htm"),
