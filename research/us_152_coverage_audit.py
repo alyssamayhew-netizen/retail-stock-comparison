@@ -150,7 +150,8 @@ def main():
                     cache[cik]=(filings_from_submissions(sub),facts)
                 filings,facts=cache[cik]
             except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc: error=str(exc)[:180]
-            prices=yahoo_prices(t,a.user_agent); time.sleep(max(0,a.delay))
+        prices=yahoo_prices(t,a.user_agent)
+        time.sleep(max(0,a.delay))
         for snap in SNAPSHOTS:
             filing=eligible_filing(filings,snap) if filings else None
             cov=fact_coverage(facts,snap) if facts else {}
