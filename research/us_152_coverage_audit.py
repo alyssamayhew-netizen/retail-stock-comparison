@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Preliminary SEC/XBRL and Yahoo price coverage audit for 152 additional US tickers."""
 from __future__ import annotations
-import argparse, csv, json, os, time
+import argparse, csv, gzip, json, os, time
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -38,10 +38,17 @@ INSTANT = {
 }
 GROUPS={**DURATION,**INSTANT}
 
+def decode_json_response(raw):
+    # SEC endpoints may return gzip-compressed bytes when compression is requested.
+    if raw[:2] == b"\\x1f\\x8b":
+        raw = gzip.decompress(raw)
+    return json.loads(raw.decode("utf-8"))
+
+
 def get_json(url, ua, timeout=60):
     req=Request(url,headers={"User-Agent":ua,"Accept-Encoding":"gzip, deflate"})
     with urlopen(req,timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+        return decode_json_response(response.read())
 
 def universe():
     with UNIVERSE.open(encoding="utf-8-sig",newline="") as f:
