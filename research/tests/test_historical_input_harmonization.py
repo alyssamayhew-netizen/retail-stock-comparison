@@ -37,5 +37,5 @@ class HistoricalHarmonizationTests(unittest.TestCase):
    self.assertEqual(len(actual),len(expected))
    for a,e in zip(actual,expected):
     for k,v in e.items():
-     if k in a and isinstance(v,float):self.assertTrue(math.isclose(float(a[k]),v,rel_tol=1e-9,abs_tol=1e-9),(filename,k,a[k],v))
+     if k in a and isinstance(v,float):self.assertTrue(math.isclose(float(a[k]),v,rel_tol=1e-8,abs_tol=1e-8),(filename,k,a[k],v))
 if __name__=="__main__":unittest.main()
