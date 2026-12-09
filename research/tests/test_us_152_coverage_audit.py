@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import date
 
-from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START)
+from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START, PRICE_TICKER_HISTORY)
 
 
 class US152CoverageAuditTests(unittest.TestCase):
@@ -75,6 +75,17 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 1), price_data), 'GIFT')
         self.assertEqual(LISTING_START['MSS'][0], date(2023, 10, 5))
         self.assertEqual(LISTING_START['SN'][0], date(2023, 7, 31))
+
+    def test_giftify_ticker_change_is_effective_october_28_2024(self):
+        history = PRICE_TICKER_HISTORY['GIFT']
+        self.assertEqual(history[0][2], date(2024, 10, 27))
+        self.assertEqual(history[1][1], date(2024, 10, 28))
+        price_data = {'date_symbols': {
+            date(2024, 9, 30): 'RSTN',
+            date(2024, 10, 28): 'GIFT',
+        }}
+        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 9, 30), price_data), 'RSTN')
+        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 28), price_data), 'GIFT')
 
     def test_eligible_filing_uses_latest_filing_available_at_snapshot(self):
         rows = [
