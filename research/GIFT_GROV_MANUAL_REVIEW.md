@@ -10,7 +10,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
-| RENT | 14 / 19 (2022 snapshot) | 16 / 19 | The 2022 10-K separately reports $3.5 million of short-term financing within current liabilities and confirms no preferred shares remained outstanding after the IPO. |
+| RENT | 14 / 19 (2022 snapshot) | Filing-level review | The 2022 10-K separately reports $3.5 million of short-term financing within current liabilities and confirms no preferred shares remained outstanding after the IPO. |
 | AOUT | 14 / 19 | 17 / 19 | The 2021 10-K explicitly reports no borrowings under its revolving credit facility and no preferred shares issued or outstanding. |
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
@@ -226,7 +226,7 @@ The filing reports the line-of-credit availability and zero outstanding borrowin
 
 ## RENT — Rent the Runway
 
-Rent the Runway's fiscal-2021 Form 10-K (year ended January 31, 2022) was filed April 14, 2022, before the July 1, 2022 snapshot. The audited financial statements report amounts in millions. Manual review adds two clearly supported groups:
+Rent the Runway's fiscal-2021 Form 10-K (year ended January 31, 2022) was filed April 14, 2022, before the July 1, 2022 snapshot. The audited financial statements report amounts in millions. Manual review adds a clearly identified current-debt value and confirms preferred stock is zero:
 
 - **Current debt:** $3.5 million. Note 9 separately lists $3.5 million of short-term financing within accrued expenses and other current liabilities. This is included as current funded debt rather than being hidden inside the general accrued-liability total. Operating lease liabilities are excluded.
 - **Preferred stock:** $0. No preferred shares were issued or outstanding at January 31, 2022. The IPO converted the previously outstanding redeemable preferred shares into Class A common shares.
