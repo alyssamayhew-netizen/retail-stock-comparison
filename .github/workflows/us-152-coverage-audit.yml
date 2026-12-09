@@ -1,0 +1,39 @@
+name: US 152-company coverage audit
+on:
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check SEC contact secret
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "Missing repository Actions secret SEC_USER_AGENT."
+            echo "Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Run SEC and adjusted-price coverage audit
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python research/us_152_coverage_audit.py
+      - name: Upload audit report and CSVs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-152-coverage-audit
+          path: research/us_152_coverage_audit/
+          if-no-files-found: warn
+          retention-days: 30
