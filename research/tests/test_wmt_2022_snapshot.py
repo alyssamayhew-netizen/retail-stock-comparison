@@ -16,6 +16,7 @@ class WMT2022SnapshotTests(unittest.TestCase):
     def setUpClass(cls):
         cls.snapshot = read_csv("PILOT_2022_WMT_SNAPSHOT_INPUTS.csv")
         cls.annual = read_csv("PILOT_2022_WMT_ANNUAL_INPUTS.csv")
+        cls.prices = read_csv("PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv")
 
     def test_one_walmart_snapshot_and_pre_snapshot_filing_dates(self):
         self.assertEqual(len(self.snapshot), 1)
@@ -78,6 +79,22 @@ class WMT2022SnapshotTests(unittest.TestCase):
         ) / float(row["total_assets_usd_millions"])
         self.assertTrue(math.isclose(sta, -0.04182389937106918, abs_tol=1e-12))
         self.assertTrue(math.isclose(sta, float(row["sta"]), abs_tol=1e-12))
+
+    def test_adjusted_price_endpoints_use_same_dates_and_total_return_convention(self):
+        self.assertEqual({row["ticker"] for row in self.prices}, {"WMT", "SPY"})
+        for row in self.prices:
+            self.assertEqual(row["start_date"], "2022-07-01")
+            self.assertEqual(row["end_date"], "2023-07-03")
+            calculated = (
+                float(row["end_adj_close"]) / float(row["start_adj_close"]) - 1
+            ) * 100
+            self.assertTrue(math.isclose(calculated, float(row["total_return_pct"]), abs_tol=1e-10))
+            self.assertEqual(row["dividend_and_split_adjustment_included"], "True")
+            self.assertEqual(row["separate_dividends_added"], "False")
+        wmt = next(row for row in self.prices if row["ticker"] == "WMT")
+        spy = next(row for row in self.prices if row["ticker"] == "SPY")
+        self.assertTrue(math.isclose(float(wmt["total_return_pct"]), 31.085383541965818, abs_tol=1e-10))
+        self.assertTrue(math.isclose(float(spy["total_return_pct"]), 18.307892395214797, abs_tol=1e-10))
 
     def test_finance_leases_included_but_operating_leases_not_mapped_as_debt(self):
         row = self.snapshot[0]
