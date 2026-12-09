@@ -41,7 +41,8 @@ def strategy_summary(rows, spy_return):
 def calculate(data_dir=ROOT):
     base_ranked, base_summary = calculate_from_sources(data_dir)
     eyroc = read_index(Path(data_dir) / "PILOT_2025_EY_ROC_PROXY_RESULTS.csv")
-    altman = read_index(Path(data_dir) / "PILOT_2025_ALTMAN_Z_RESULTS.csv")
+    altman_inputs = read_index(Path(data_dir) / "PILOT_2025_ALTMAN_Z_INPUTS.csv")
+    altman_results = read_index(Path(data_dir) / "PILOT_2025_ALTMAN_Z_RESULTS.csv")
     mapping = read_index(Path(data_dir) / INPUT.name)
     base = {row["ticker"]: dict(row) for row in base_ranked}
 
@@ -50,7 +51,8 @@ def calculate(data_dir=ROOT):
     for ticker in sorted(TICKERS):
         row = base[ticker]
         e = eyroc[ticker]
-        z = altman[ticker]
+        z = altman_inputs[ticker]
+        z_result = altman_results[ticker]
         m = mapping[ticker]
         candidate_ebit = float(m["operating_income_candidate_usd_millions"])
         ev = float(e["enterprise_value_usd_millions"])
@@ -71,7 +73,7 @@ def calculate(data_dir=ROOT):
             "operating_income_ey": candidate_ey,
             "current_pilot_roc": float(e["roc"]),
             "operating_income_roc": candidate_roc,
-            "current_pilot_altman_z": float(z["altman_z"]),
+            "current_pilot_altman_z": float(z_result["altman_z"]),
             "operating_income_altman_z": candidate_z,
             "operating_income_ebit_usd_millions": candidate_ebit,
             "ebit_mapping_note": m["source_note"],
