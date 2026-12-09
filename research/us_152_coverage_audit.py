@@ -13,27 +13,43 @@ ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE = ROOT / "retail_company_scores.csv"
 PILOT = {"WMT", "TGT", "HD", "LOW", "COST", "AZO"}
 SNAPSHOTS = [date(y, 7, 1) for y in (2022, 2023, 2024, 2025)]
-FORMS = {"10-K", "10-K/A", "10-K405", "10-KT", "10-KT/A"}
+# Annual-report forms for domestic, foreign-private, and Regulation A issuers.
+FORMS = {"10-K", "10-K/A", "10-K405", "10-KT", "10-KT/A",
+         "20-F", "20-F/A", "40-F", "40-F/A", "1-K", "1-K/A"}
+
+# Manually verified first public-trading dates for issuers flagged in the first audit.
+LISTING_START = {
+ "MSS": (date(2023,10,5), "https://www.sec.gov/Archives/edgar/data/1892292/000101376223002898/ea186513ex99-2_maison.htm"),
+ "SVV": (date(2023,6,29), "https://www.sec.gov/Archives/edgar/data/1883313/000188331323000017/svv-20230930.htm"),
+ "PTRN": (date(2025,9,19), "https://www.sec.gov/Archives/edgar/data/1811935/000181193526000013/ptrn-20251231.htm"),
+ "BOBS": (date(2026,2,5), "https://ir.mybobs.com/company-information/faq"),
+}
+
+# Giftify traded as RSTN before changing its ticker to GIFT in September 2024.
+PRICE_TICKER_HISTORY = {
+ "GIFT": [("RSTN", date.min, date(2024,9,3)),
+          ("GIFT", date(2024,9,4), date.max)]
+}
 DURATION = {
  "net_income":["NetIncomeLoss","ProfitLoss"],
- "operating_cash_flow":["NetCashProvidedByUsedInOperatingActivities"],
- "capex":["PaymentsToAcquirePropertyPlantAndEquipment","PaymentsToAcquireProductiveAssets"],
+ "operating_cash_flow":["NetCashProvidedByUsedInOperatingActivities","CashFlowsFromUsedInOperatingActivities"],
+ "capex":["PaymentsToAcquirePropertyPlantAndEquipment","PaymentsToAcquireProductiveAssets","PurchaseOfPropertyPlantAndEquipment"],
  "gross_profit":["GrossProfit"],
- "revenue":["RevenueFromContractWithCustomerExcludingAssessedTax","Revenues","SalesRevenueNet"],
- "operating_income":["OperatingIncomeLoss"],
+ "revenue":["RevenueFromContractWithCustomerExcludingAssessedTax","Revenues","SalesRevenueNet","Revenue"],
+ "operating_income":["OperatingIncomeLoss","OperatingProfitLoss"],
 }
 INSTANT = {
- "current_assets":["AssetsCurrent"], "current_liabilities":["LiabilitiesCurrent"],
+ "current_assets":["AssetsCurrent","CurrentAssets"], "current_liabilities":["LiabilitiesCurrent","CurrentLiabilities"],
  "total_assets":["Assets"],
- "cash":["CashAndCashEquivalentsAtCarryingValue","CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
+ "cash":["CashAndCashEquivalentsAtCarryingValue","CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents","CashAndCashEquivalents"],
  "short_term_investments":["ShortTermInvestments","MarketableSecuritiesCurrent"],
- "retained_earnings":["RetainedEarningsAccumulatedDeficit"],
- "equity":["StockholdersEquity","StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
- "minority_interest":["MinorityInterest"],
+ "retained_earnings":["RetainedEarningsAccumulatedDeficit","RetainedEarnings"],
+ "equity":["StockholdersEquity","StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest","Equity"],
+ "minority_interest":["MinorityInterest","NoncontrollingInterests"],
  "preferred_stock":["PreferredStockValue","PreferredStockCarryingValue","PreferredStockIncludingAdditionalPaidInCapital"],
- "net_ppe":["PropertyPlantAndEquipmentNet"],
- "current_debt":["ShortTermBorrowings","LongTermDebtCurrent"],
- "long_term_debt":["LongTermDebtNoncurrent","LongTermDebt"],
+ "net_ppe":["PropertyPlantAndEquipmentNet","PropertyPlantAndEquipment"],
+ "current_debt":["ShortTermBorrowings","LongTermDebtCurrent","BorrowingsCurrent"],
+ "long_term_debt":["LongTermDebtNoncurrent","LongTermDebt","BorrowingsNoncurrent"],
  "total_liabilities":["Liabilities"],
 }
 GROUPS={**DURATION,**INSTANT}
@@ -110,44 +126,62 @@ def eligible_filing(rows, cutoff):
     return max(valid,key=lambda r:(r["filed"],r["report_end"]),default=None)
 
 def fact_coverage(payload,cutoff):
-    concepts=payload.get("facts",{}).get("us-gaap",{}); result={}
+    # Check standard US-GAAP and IFRS candidate tags. Retain currency units so
+    # foreign-currency observations are visible but never silently normalized.
+    fact_sets=payload.get("facts",{}); result={}
     for group,tags in GROUPS.items():
-        found,periods=set(),set()
-        for tag in tags:
-            for unit,observations in concepts.get(tag,{}).get("units",{}).items():
-                if unit!="USD": continue
-                for r in observations:
-                    if r.get("form") not in FORMS or not r.get("filed") or not r.get("end"): continue
-                    try:
-                        filed,end=date.fromisoformat(r["filed"]),date.fromisoformat(r["end"])
-                        start=date.fromisoformat(r["start"]) if r.get("start") else None
-                    except ValueError: continue
-                    if filed>cutoff or end>cutoff: continue
-                    if group in DURATION:
-                        if start is None or not 330<=(end-start).days<=400: continue
-                    elif start is not None: continue
-                    found.add(tag); periods.add(r["end"])
-        result[group]={"tags":sorted(found),"periods":len(periods),"present":bool(found)}
+        found,periods,units_found=set(),set(),set()
+        for taxonomy in ("us-gaap","ifrs-full"):
+            concepts=fact_sets.get(taxonomy,{})
+            for tag in tags:
+                for unit,observations in concepts.get(tag,{}).get("units",{}).items():
+                    if not (len(unit)==3 and unit.isalpha() and unit.isupper()): continue
+                    for r in observations:
+                        if r.get("form") not in FORMS or not r.get("filed") or not r.get("end"): continue
+                        try:
+                            filed,end=date.fromisoformat(r["filed"]),date.fromisoformat(r["end"])
+                            start=date.fromisoformat(r["start"]) if r.get("start") else None
+                        except ValueError: continue
+                        if filed>cutoff or end>cutoff: continue
+                        if group in DURATION:
+                            if start is None or not 330<=(end-start).days<=400: continue
+                        elif start is not None: continue
+                        found.add(f"{taxonomy}:{tag}"); periods.add(r["end"]); units_found.add(unit)
+        result[group]={"tags":sorted(found),"periods":len(periods),"units":sorted(units_found),"present":bool(found)}
     return result
 
 def yahoo_prices(ticker,ua):
     p1=int(datetime(2022,6,25,tzinfo=timezone.utc).timestamp())
     p2=int(datetime(2026,7,12,tzinfo=timezone.utc).timestamp())
-    url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(ticker,safe='')}?period1={p1}&period2={p2}&interval=1d&events=div%2Csplits"
-    try:
-        payload=get_json(url,ua,45); results=payload.get("chart",{}).get("result") or []
-        if not results:
-            err=(payload.get("chart",{}).get("error") or {}).get("description","")
-            return {"status":"NO_YAHOO_CHART","detail":str(err)[:180],"dates":[]}
-        item=results[0]; ts=item.get("timestamp") or []
-        adj=(item.get("indicators",{}).get("adjclose") or [{}])[0].get("adjclose") or []
-        dates=[datetime.fromtimestamp(t,timezone.utc).date() for t,v in zip(ts,adj) if v is not None]
-        return {"status":"OK" if dates else "NO_ADJUSTED_CLOSE","detail":"","dates":dates}
-    except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
-        return {"status":"YAHOO_REQUEST_ERROR","detail":str(exc)[:180],"dates":[]}
+    symbols=[x[0] for x in PRICE_TICKER_HISTORY.get(ticker,[(ticker,date.min,date.max)])]
+    all_dates=set(); date_symbols={}; errors=[]
+    for symbol in symbols:
+        url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol,safe='')}?period1={p1}&period2={p2}&interval=1d&events=div%2Csplits"
+        try:
+            payload=get_json(url,ua,45); results=payload.get("chart",{}).get("result") or []
+            if not results:
+                err=(payload.get("chart",{}).get("error") or {}).get("description","")
+                errors.append(f"{symbol}: {str(err)[:120]}"); continue
+            item=results[0]; ts=item.get("timestamp") or []
+            adj=(item.get("indicators",{}).get("adjclose") or [{}])[0].get("adjclose") or []
+            for stamp,value in zip(ts,adj):
+                if value is None: continue
+                d=datetime.fromtimestamp(stamp,timezone.utc).date()
+                all_dates.add(d); date_symbols[d]=symbol
+        except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
+            errors.append(f"{symbol}: {str(exc)[:120]}")
+    return {"status":"OK" if all_dates else ("YAHOO_REQUEST_ERROR" if errors else "NO_YAHOO_CHART"),
+            "detail":"; ".join(errors)[:180],"dates":sorted(all_dates),"date_symbols":date_symbols}
 
 def next_session(dates,target):
     return next((d for d in dates if target<=d<=target+timedelta(days=7)),None)
+
+def listing_metadata(ticker):
+    return LISTING_START.get(ticker,(None,""))
+
+def price_ticker_for_date(ticker,price_date,price_data):
+    if not price_date: return ""
+    return price_data.get("date_symbols",{}).get(price_date,ticker)
 
 def main():
     p=argparse.ArgumentParser()
@@ -187,19 +221,26 @@ def main():
             detail.append({
              "ticker":t,"company":c["company"],"category":c["category"],"sec_mapping_status":status,
              "cik":cik,"sec_name":name,"exchange":exchange,"snapshot_date":snap.isoformat(),
-             "eligible_10k_form":filing["form"] if filing else "",
-             "eligible_10k_filing_date":filing["filed"] if filing else "",
-             "eligible_10k_report_end":filing["report_end"] if filing else "",
-             "eligible_10k_accession":filing["accession"] if filing else "",
-             "eligible_10k_primary_document":filing["document"] if filing else "",
+             "eligible_annual_report_form":filing["form"] if filing else "",
+             "eligible_annual_report_filing_date":filing["filed"] if filing else "",
+             "eligible_annual_report_period_end":filing["report_end"] if filing else "",
+             "eligible_annual_report_accession":filing["accession"] if filing else "",
+             "eligible_annual_report_primary_document":filing["document"] if filing else "",
              "sec_request_error":error,"fact_groups_present":sum(v["present"] for v in cov.values()),
              "fact_groups_total":len(GROUPS),
-             "fact_group_coverage":";".join(f"{k}:{','.join(v['tags']) or 'MISSING'}" for k,v in cov.items()),
+             "fact_group_coverage":";".join(f"{k}:{','.join(v['tags']) or 'MISSING'} [units={','.join(v['units'])}]" for k,v in cov.items()),
              "four_year_history_groups":";".join(k for k,v in cov.items() if v["periods"]>=4),
              "yahoo_price_status":prices["status"],"yahoo_price_detail":prices["detail"],
+             "listing_start_date":listing_metadata(t)[0].isoformat() if listing_metadata(t)[0] else "",
+             "listing_start_source":listing_metadata(t)[1],
+             "publicly_listed_at_snapshot":not listing_metadata(t)[0] or snap>=listing_metadata(t)[0],
              "adjusted_close_start_date":start.isoformat() if start else "",
+             "adjusted_close_start_ticker":price_ticker_for_date(t,start,prices),
              "adjusted_close_anniversary_date":end.isoformat() if end else "",
-             "adjusted_close_start_available":bool(start),"adjusted_close_anniversary_available":bool(end)})
+             "adjusted_close_anniversary_ticker":price_ticker_for_date(t,end,prices),
+             "adjusted_close_start_available":bool(start),"adjusted_close_anniversary_available":bool(end),
+             "adjusted_close_start_status":"PRE_LISTING" if listing_metadata(t)[0] and snap<listing_metadata(t)[0] else ("OK" if start else "MISSING"),
+             "adjusted_close_anniversary_status":"PRE_LISTING" if listing_metadata(t)[0] and anniversary<listing_metadata(t)[0] else ("OK" if end else "MISSING")})
         print(f"[{n}/{len(companies)}] {t}: {status}; price={prices['status']}")
     detail_path=a.output_dir/"US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv"
     with detail_path.open("w",newline="",encoding="utf-8") as f:
@@ -209,8 +250,9 @@ def main():
         rows=[r for r in detail if r["ticker"]==c["ticker"]]
         summary.append({**c,"sec_mapping_status":rows[0]["sec_mapping_status"],"cik":rows[0]["cik"],
           "sec_name":rows[0]["sec_name"],"exchange":rows[0]["exchange"],
-          "snapshots_with_eligible_10k":sum(bool(r["eligible_10k_filing_date"]) for r in rows),
+          "snapshots_with_eligible_annual_report":sum(bool(r["eligible_annual_report_filing_date"]) for r in rows),
           "snapshots_with_both_price_endpoints":sum(r["adjusted_close_start_available"] and r["adjusted_close_anniversary_available"] for r in rows),
+          "snapshots_before_public_listing":sum(not r["publicly_listed_at_snapshot"] for r in rows),
           "snapshots_with_any_four_year_fact_history":sum(bool(r["four_year_history_groups"]) for r in rows),
           "sec_request_error":rows[0]["sec_request_error"]})
     summary_path=a.output_dir/"US_152_COVERAGE_COMPANY_SUMMARY.csv"
@@ -223,13 +265,15 @@ def main():
       "## Scope","",
       "- Snapshots: July 1, 2022, 2023, 2024 and 2025.",
       "- SEC issuer matching: exact ticker match against the current SEC ticker/exchange file.",
-      "- Filing coverage: latest 10-K-family filing with filing date and report period end on/before each snapshot.",
-      "- Financial coverage: candidate standard US-GAAP XBRL tag presence; not proof of semantic comparability or formula readiness.",
-      "- Price coverage: Yahoo adjusted-close observation on/after each snapshot and one-year anniversary, within seven calendar days.","",
+      "- Filing coverage: latest eligible 10-K, 20-F, 40-F, or 1-K annual/transition report with filing date and report period end on/before each snapshot.",
+      "- Financial coverage: candidate US-GAAP and IFRS XBRL tag presence; not proof of semantic comparability or formula readiness.",
+      "- Price coverage: Yahoo adjusted-close observation on/after each snapshot and one-year anniversary, within seven calendar days; documented ticker aliases and pre-IPO periods are identified.","",
       "## SEC issuer matching",""]+[f"- {k}: {v}" for k,v in sorted(counts.items())]+[
       "","## Limitations","",
       "- SEC ticker associations are current, not a historical ticker ledger. Unmatched issuers need historical identity evidence.",
-      "- Company Facts contains standard taxonomy facts only; issuer-specific extensions and statement presentation require review.",
+      "- Company Facts contains standard taxonomy facts only; issuer-specific extensions and statement presentation require review.
+      "- IFRS tags are diagnostic candidates only; currency units and accounting bases must not be combined without normalization.",
+      "- IPO dates are manually sourced for flagged issuers and recorded with source URLs in the detailed CSV.",",
       "- Tag presence does not validate debt/lease treatment, preferred stock, share counts, historical market capitalization, or formula semantics.",
       "- Yahoo endpoint coverage is indicative, not a verified total-return series; adjusted prices may be revised.",
       "- Current-universe survivorship bias remains. This audit does not reconstruct a point-in-time universe.",
