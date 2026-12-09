@@ -73,15 +73,33 @@ def ticker_map(payload):
     return result
 
 def filings_from_submissions(payload):
-    recent=payload.get("filings",{}).get("recent",{})
+    """Read recent submissions plus every SEC continuation file (older history)."""
+    filing_data=payload.get("filings",{})
+    blocks=[filing_data.get("recent",{})]
+    return filings_from_blocks(blocks)
+
+
+def filings_from_blocks(blocks):
     keys=("form","filingDate","reportDate","accessionNumber","primaryDocument")
-    n=min((len(recent.get(k,[])) for k in keys),default=0); out=[]
-    for i in range(n):
-        form,filed,report=recent["form"][i],recent["filingDate"][i],recent["reportDate"][i]
-        if form in FORMS and filed and report:
-            out.append({"form":form,"filed":filed,"report_end":report,
-                        "accession":recent["accessionNumber"][i],"document":recent["primaryDocument"][i]})
+    out=[]
+    for block in blocks:
+        n=min((len(block.get(k,[])) for k in keys),default=0)
+        for i in range(n):
+            form,filed,report=block["form"][i],block["filingDate"][i],block["reportDate"][i]
+            if form in FORMS and filed and report:
+                out.append({"form":form,"filed":filed,"report_end":report,
+                            "accession":block["accessionNumber"][i],"document":block["primaryDocument"][i]})
     return out
+
+
+def complete_filing_history(payload, ua):
+    filing_data=payload.get("filings",{})
+    blocks=[filing_data.get("recent",{})]
+    for item in filing_data.get("files",[]):
+        name=item.get("name")
+        if name:
+            blocks.append(get_json(f"https://data.sec.gov/submissions/{name}",ua))
+    return filings_from_blocks(blocks)
 
 def eligible_filing(rows, cutoff):
     valid=[]
@@ -153,8 +171,9 @@ def main():
                 if cik not in cache:
                     if n>1: time.sleep(max(0,a.delay))
                     sub=get_json(f"https://data.sec.gov/submissions/CIK{cik}.json",a.user_agent)
+                    filings=complete_filing_history(sub,a.user_agent)
                     facts=get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",a.user_agent)
-                    cache[cik]=(filings_from_submissions(sub),facts)
+                    cache[cik]=(filings,facts)
                 filings,facts=cache[cik]
             except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc: error=str(exc)[:180]
         prices=yahoo_prices(t,a.user_agent)
