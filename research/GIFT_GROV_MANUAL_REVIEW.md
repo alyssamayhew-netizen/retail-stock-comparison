@@ -30,9 +30,11 @@ Not separately disclosed as a distinct line: short-term investments, minority in
 
 ### GIFT price history
 
-The historical-price search found a FinanceCharts observation of **$0.75 on July 1, 2022** with reported volume of 400. That is an exact-date traded close, but the source does not label it adjusted close, so it is only a candidate fallback and not an automatic replacement for Yahoo adjusted close.
+FinanceCharts labels its first price column **Adjusted Close**. Its weekly historical table shows **$0.90 on July 1, 2022** with reported volume of 400. Because the available observation is weekly rather than a verifiable daily series, it remains a candidate only and is not an automatic replacement for a daily adjusted-close endpoint.
 
-The same source showed weekly observations of $3.12 on July 7, 2023 and $4.20 on July 5, 2024, both with zero reported volume. Those observations are likely stale/indicative for this thinly traded OTC security and are **not accepted as reliable daily closes**. We therefore leave the corresponding 2023 and 2024 price endpoints unresolved rather than manufacture a daily price from a zero-volume weekly quote.
+The same source shows weekly adjusted-close observations of $3.12 on July 7, 2023 and $4.20 on July 5, 2024, both with zero reported volume. Those observations are **not accepted as verified daily endpoints**. We leave those endpoints unresolved rather than manufacture daily prices from weekly, zero-volume quotes.
+
+The audit's price-source query now tries Yahoo's current GIFT symbol over the full historical range first, then tries RSTN as a fallback for dates before October 28, 2024. This tests whether Yahoo consolidates renamed-issuer history under the current symbol without discarding the historical alias path.
 
 Giftify's 2024 Form 10-K confirms the symbol change from RSTN to GIFT became effective **October 28, 2024**. The earlier script mapping had incorrectly moved the symbol on September 4, 2024 (the board approval date). The research script and tests have been corrected to use October 28, 2024.
 
