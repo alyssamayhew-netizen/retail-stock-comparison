@@ -1,0 +1,7 @@
+ticker,company,shares_outstanding,shares_as_of_date,source_form,source_filing_date,source_accession_or_url,eligible_for_2023-07-01_snapshot,notes
+WMT,Walmart Inc.,2692835112,2023-05-31,10-Q,2023-06-01,https://www.sec.gov/Archives/edgar/data/104169/000010416923000052/wmt-20230430.htm,yes,Reported shares outstanding on the 10-Q cover as of May 31 2023.
+TGT,Target Corporation,461559612,2023-05-19,10-Q,2023-05-26,https://www.sec.gov/Archives/edgar/data/27419/000002741923000025/tgt-20230429.htm,yes,Reported shares outstanding on the 10-Q cover as of May 19 2023.
+HD,The Home Depot Inc.,1005376130,2023-05-16,10-Q,2023-05-23,https://www.sec.gov/Archives/edgar/data/354950/000035495023000144/hd-20230430.htm,yes,Reported shares outstanding on the 10-Q cover as of May 16 2023.
+LOW,Lowe's Companies Inc.,585980783,2023-05-30,10-Q,2023-06-01,https://www.sec.gov/Archives/edgar/data/60667/000006066723000114/low-20230505.htm,yes,Reported shares outstanding on the 10-Q cover as of May 30 2023.
+COST,Costco Wholesale Corporation,443148481,2023-05-24,10-Q,2023-06-01,https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm,yes,Reported shares outstanding on the 10-Q cover as of May 24 2023.
+AZO,AutoZone Inc.,18155969,2023-06-02,10-Q,2023-06-09,https://www.sec.gov/Archives/edgar/data/866787/000155837023010958/azo-20230506x10q.htm,yes,Reported shares outstanding on the 10-Q cover as of June 2 2023.
