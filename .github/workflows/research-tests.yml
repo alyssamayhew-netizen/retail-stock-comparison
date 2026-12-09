@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install audit dependency
-        run: python -m pip install --upgrade pandas pyarrow
+        run: python -m pip install --upgrade pandas pyarrow yfinance
       - name: Check Streamlit page syntax
         run: python -m py_compile app.py pages/0_The_Store.py pages/1_The_Fitting_Room.py pages/2_The_Back_Office.py
       - name: Run offline research tests
@@ -41,3 +41,12 @@ jobs:
           path: |
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY.md
+      - name: Retrieve July 2022 Walmart and SPY adjusted-price endpoints
+        run: python research/historical_price_endpoints.py
+      - name: Upload historical adjusted-price data
+        uses: actions/upload-artifact@v4
+        with:
+          name: july-2022-historical-adjusted-prices
+          path: |
+            research/PILOT_2022_DAILY_ADJUSTED_PRICES_WMT_SPY.csv
+            research/PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv
