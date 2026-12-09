@@ -31,7 +31,7 @@ Exact unrounded values and observed price dates are in `MULTI_SNAPSHOT_STRATEGY_
 
 ## Summary across the four periods
 
-The table below reports the arithmetic average and median of the four separate one-year returns. These are descriptive summaries of four overlapping-in-time historical windows, not a compounded portfolio track record.
+The table below reports the arithmetic average and median of the four separate one-year returns. These are descriptive summaries of four sequential historical windows, not a compounded portfolio track record.
 
 | Strategy | Average annual return | Median annual return | Periods beating SPY |
 |---|---:|---:|---:|
