@@ -26,10 +26,12 @@ LISTING_START = {
  "BOBS": (date(2026,2,5), "https://ir.mybobs.com/company-information/faq"),
 }
 
-# Giftify traded as RSTN before the final ticker change to GIFT effective October 28, 2024.
+# Query Yahoo with the current GIFT symbol across the full history first. Some
+# providers consolidate a renamed issuer's price history under its current
+# symbol. Retain RSTN as a fallback for pre-change dates if GIFT lacks them.
 PRICE_TICKER_HISTORY = {
- "GIFT": [("RSTN", date.min, date(2024,10,27)),
-          ("GIFT", date(2024,10,28), date.max)]
+ "GIFT": [("GIFT", date.min, date.max),
+          ("RSTN", date.min, date(2024,10,27))]
 }
 DURATION = {
  "net_income":["NetIncomeLoss","ProfitLoss"],
@@ -169,7 +171,7 @@ def yahoo_prices(ticker,ua):
                 if value is None: continue
                 d=datetime.fromtimestamp(stamp,timezone.utc).date()
                 if not valid_from<=d<=valid_through: continue
-                all_dates.add(d); date_symbols[d]=symbol
+                all_dates.add(d); date_symbols.setdefault(d,symbol)
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
             errors.append(f"{symbol}: {str(exc)[:120]}")
     return {"status":"OK" if all_dates else ("YAHOO_REQUEST_ERROR" if errors else "NO_YAHOO_CHART"),
