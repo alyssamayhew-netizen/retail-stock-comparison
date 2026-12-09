@@ -1,6 +1,6 @@
 """Fetch the July 2022–July 2023 WMT/SPY adjusted-price endpoints from Yahoo Finance.
 
-This uses the free, unofficial yfinance interface. Yahoo may revise historical data.
+This uses the free, unofficial yfinance interface. Yahoo may revise historical data. This script records the retrieval date and exact requested trading sessions.
 The downloaded Adj Close series is used for total-return comparisons; no separate
 dividend cash flow is added, avoiding double counting.
 """
