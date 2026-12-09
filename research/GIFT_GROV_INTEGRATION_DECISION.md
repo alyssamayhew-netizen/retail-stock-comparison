@@ -1,4 +1,4 @@
-# Decision: whether to import GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, and FIGS manual historical facts into the live app
+# Decision: whether to import GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, FIGS, and RVLV manual historical facts into the live app
 
 **Decision:** Do not import the July 2022 manual facts into `retail_company_scores.csv` or the live Streamlit app.
 
@@ -6,7 +6,7 @@
 
 The app's two pages load the single current `retail_company_scores.csv` file. The Store page displays and ranks the current factor values and scores; The Fitting Room page uses live Yahoo Finance price history for a hypothetical forward investment illustration. Neither page has a historical-snapshot selector or a point-in-time financial-data model.
 
-The manual GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, and FIGS facts recovered in this review are fiscal-2021 financial-statement values available before the July 1, 2022 historical snapshot. They are useful for validating historical coverage and for a future historical-backtesting dataset, but they are not substitutes for the current-period values already used to calculate the live scores.
+The manual GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, FIGS, and RVLV facts recovered in this review are fiscal-2021 financial-statement values available before the July 1, 2022 historical snapshot. They are useful for validating historical coverage and for a future historical-backtesting dataset, but they are not substitutes for the current-period values already used to calculate the live scores.
 
 Replacing the current GIFT or GROV fields with 2021 values would silently mix reporting periods, distort cross-company comparisons, and potentially change rankings for the wrong reason. In particular, the 2021 statements do not supply all the average balance-sheet inputs needed to reproduce every multi-year factor exactly. A blank current ROC for GROV must not be filled with a 2021 proxy derived from a different period.
 
