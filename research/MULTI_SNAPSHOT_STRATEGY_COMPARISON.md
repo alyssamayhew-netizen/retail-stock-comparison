@@ -1,60 +1,48 @@
-# Four-snapshot strategy comparison — July 2022 to July 2025
+# Four-snapshot strategy comparison — harmonized inputs
 
-## Scope
-
-This report combines the four existing six-company research snapshots: July 1, 2022; July 1, 2023; July 1, 2024; and July 1, 2025. Each snapshot ranks WMT, TGT, HD, LOW, COST and AZO within that six-stock set, selects the top three for Risk, Valuation, Quality and Overall, and equal-weights those selections for the following approximately one-year holding period. SPY is the benchmark.
-
-The 2025 snapshot was already assembled in the single-period pilot and has been reused here rather than reconstructed a second time. Its full-factor tests passed in the research validation workflow.
+This is the updated four-period summary after applying the common debt-only and operating-income conventions documented in [HISTORICAL_INPUT_HARMONIZATION.md](HISTORICAL_INPUT_HARMONIZATION.md). The original, pre-harmonization comparison is preserved in `PRE_HARMONIZATION_MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv`.
 
 ## Period-by-period results
 
 | Snapshot | Strategy | Top three | Portfolio return | SPY | Difference |
 |---|---|---|---:|---:|---:|
-| 2022 | Risk | TGT, WMT, HD | +14.12% | +18.31% | -4.19 pp |
-| 2022 | Valuation | AZO, COST, LOW | +18.84% | +18.31% | +0.54 pp |
-| 2022 | Quality | COST, WMT, HD | +19.14% | +18.31% | +0.83 pp |
-| 2022 | Overall | AZO, COST, HD | +13.77% | +18.31% | -4.54 pp |
-| 2023 | Risk | TGT, AZO, HD | +12.35% | +24.60% | -12.25 pp |
-| 2023 | Valuation | COST, AZO, LOW | +24.02% | +24.60% | -0.58 pp |
-| 2023 | Quality | TGT, COST, WMT | +34.14% | +24.60% | +9.54 pp |
-| 2023 | Overall | TGT, COST, WMT | +34.14% | +24.60% | +9.54 pp |
-| 2024 | Risk | AZO, TGT, WMT | +17.38% | +14.67% | +2.71 pp |
-| 2024 | Valuation | COST, AZO, HD | +20.71% | +14.67% | +6.04 pp |
-| 2024 | Quality | TGT, COST, WMT | +12.69% | +14.67% | -1.99 pp |
-| 2024 | Overall | COST, TGT, WMT | +12.69% | +14.67% | -1.99 pp |
-| 2025 | Risk | LOW, COST, WMT | +1.66% | +22.08% | -20.42 pp |
-| 2025 | Valuation | TGT, WMT, HD | +13.05% | +22.08% | -9.02 pp |
-| 2025 | Quality | AZO, HD, LOW | -5.99% | +22.08% | -28.07 pp |
-| 2025 | Overall | LOW, HD, AZO | -5.99% | +22.08% | -28.07 pp |
+| 2022 | Risk | TGT, WMT, HD | +14.12% | 18.31% | -4.19 pp |
+| 2022 | Valuation | AZO, COST, LOW | +18.84% | 18.31% | +0.54 pp |
+| 2022 | Quality | COST, WMT, HD | +19.14% | 18.31% | +0.83 pp |
+| 2022 | Overall | AZO, COST, HD | +13.77% | 18.31% | -4.54 pp |
+| 2023 | Risk | TGT, AZO, HD | +12.35% | 24.60% | -12.25 pp |
+| 2023 | Valuation | COST, AZO, LOW | +24.02% | 24.60% | -0.58 pp |
+| 2023 | Quality | TGT, COST, WMT | +34.14% | 24.60% | +9.54 pp |
+| 2023 | Overall | TGT, COST, WMT | +34.14% | 24.60% | +9.54 pp |
+| 2024 | Risk | AZO, TGT, WMT | +17.38% | 14.67% | +2.71 pp |
+| 2024 | Valuation | COST, AZO, HD | +20.71% | 14.67% | +6.04 pp |
+| 2024 | Quality | TGT, COST, WMT | +12.69% | 14.67% | -1.99 pp |
+| 2024 | Overall | COST, TGT, WMT | +12.69% | 14.67% | -1.99 pp |
+| 2025 | Risk | AZO, TGT, HD | +4.67% | 22.08% | -17.41 pp |
+| 2025 | Valuation | COST, AZO, HD | -7.54% | 22.08% | -29.62 pp |
+| 2025 | Quality | TGT, COST, WMT | +12.32% | 22.08% | -9.76 pp |
+| 2025 | Overall | COST, TGT, WMT | +12.32% | 22.08% | -9.76 pp |
 
-Exact unrounded values and observed price dates are in `MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv`.
+## Four-period summary
 
-## Summary across the four periods
+The arithmetic averages and medians below summarize four separate sequential one-year periods; they are not a compounded portfolio track record.
 
-The table below reports the arithmetic average and median of the four separate one-year returns. These are descriptive summaries of four sequential historical windows, not a compounded portfolio track record.
-
-| Strategy | Average annual return | Median annual return | Periods beating SPY |
+| Strategy | Average return | Median return | Periods beating SPY |
 |---|---:|---:|---:|
-| Risk | +11.38% | +13.24% | 1 of 4 |
-| Valuation | +19.16% | +19.78% | 2 of 4 |
-| Quality | +14.99% | +15.91% | 2 of 4 |
-| Overall | +13.65% | +13.23% | 1 of 4 |
+| Risk | +12.13% | +13.24% | 1 of 4 |
+| Valuation | +14.01% | +19.78% | 2 of 4 |
+| Quality | +19.57% | +15.91% | 2 of 4 |
+| Overall | +18.23% | +13.23% | 1 of 4 |
 | SPY | +19.91% | +20.19% | — |
 
-For Overall, the average excess return versus SPY was **-6.26 percentage points** across the four periods. Overall beat SPY in **one of four** periods (2023), with its best result in 2023 (+34.14%) and worst in 2025 (-5.99%).
+The harmonized Overall strategy averaged **+18.23%**, versus **+19.91%** for SPY, an average difference of approximately **−1.69 percentage points**. It beat SPY in one of four periods. The largest change from the earlier comparison is July 2025, where the consistent operating-income EBIT scenario changes the Overall basket to COST/TGT/WMT and its return to +12.32%.
 
-## Interpretation and important limitations
+## Scope and limitations
 
-- This is a four-period exploratory demonstration, not evidence that the factors predict future returns. Four annual observations and six stocks per snapshot are far too small for statistical conclusions.
-- The six companies come from the current app universe. The sample therefore retains survivorship/current-universe bias and excludes companies that disappeared, failed, merged or left the universe.
-- Percentile ranks are calculated only among these six companies, not across the full retail category peer universe used by the app.
-- The snapshots were assembled over several research iterations. Debt and lease mappings are not fully harmonized across all four years; the 2022 pilot has known differences from the debt-only mapping used in later snapshots. The 2025 EBIT inputs also use issuer-specific filing mappings (including reconstructed EBIT for some issuers), rather than one provider-parity field across all six companies.
-- EBIT is a filing-derived proxy, not certified parity with Yahoo Finance's historical EBIT field. Other filing-based factors are reconstructions, not archived point-in-time Yahoo downloads.
-- Yahoo Finance adjusted-close data is unofficial and may be revised. Adjusted Close is used for total returns because it incorporates dividends and splits; dividends are not added again.
-- The first trading session on or after the snapshot date is used for prices. July 1, 2023 was a Saturday, so the 2023 start price is July 3, 2023. The one-year anniversary endpoint likewise uses the first trading session on or after the anniversary.
-- The portfolios select three stocks and equal-weight them. There are no transaction costs, slippage, taxes, rebalancing or cash drag.
-- Results do not change the Store or Fitting Room and should not be treated as investment advice or a recommendation.
+- Debt for SNOA and enterprise value uses short-term borrowings + current maturities + long-term debt. Finance and operating lease liabilities are excluded from the debt measure.
+- EBIT for Earnings Yield, ROC and Altman Z uses filed operating income, or AutoZone's filed operating profit. This is a consistent filing proxy, not authenticated parity with the historical Yahoo EBIT field.
+- Existing NWC/TA, STA, CFOA, BM, MS, MG, share counts, market capitalizations, liabilities and Yahoo adjusted-close returns are retained. The normalized source file flags missing lease capture and inherited preferred-stock assumptions.
+- Percentiles are within the same six current-universe companies. Survivorship bias remains; four periods are far too few to establish predictive power.
+- No transaction costs, slippage, taxes or rebalancing are included. This is research, not investment advice.
 
-## Research status
-
-All four snapshot result sets now exist on `research/sec-pit-diagnostics`. The 2025 snapshot reuses the earlier tested pilot outputs. The combined comparison is a reporting layer only; it does not resolve the remaining cross-snapshot data-mapping limitations. The Back Office should remain unchanged until the inputs and mappings are reconciled and the combined results are independently reviewed.
+See [HARMONIZED_FACTOR_RESULTS.csv](HARMONIZED_FACTOR_RESULTS.csv) for the 24 company/snapshot rows and [HARMONIZED_STRATEGY_COMPARISON.csv](HARMONIZED_STRATEGY_COMPARISON.csv) for exact strategy-period returns.
