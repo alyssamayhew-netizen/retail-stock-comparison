@@ -1,0 +1,3 @@
+ticker,start_date,end_date,start_close,end_close,start_adj_close,end_adj_close,price_return_pct,total_return_pct,dividend_and_split_adjustment_included,separate_dividends_added,source,status
+WMT,2022-07-01,2023-07-03,40.87666702270508,52.733333587646484,38.84284591674805,50.917293548583984,29.005952364843203,31.085383541965818,True,False,Yahoo Finance via yfinance; unofficial and subject to revision,retrieved_exact_daily_endpoints
+SPY,2022-07-01,2023-07-03,381.239990234375,443.7900085449219,360.4895935058594,426.4876403808594,16.406992947432663,18.307892395214797,True,False,Yahoo Finance via yfinance; unofficial and subject to revision,retrieved_exact_daily_endpoints
