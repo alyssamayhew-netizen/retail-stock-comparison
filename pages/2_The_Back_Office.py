@@ -69,102 +69,52 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.info(
-    "**Pilot project:** This is a small exploratory example using six companies and "
-    "one historical snapshot. It demonstrates the comparison process; it is not a "
-    "validated backtest, investment recommendation, or evidence of predictive power."
+    "**Four-snapshot research example:** Explore the same six companies at four "
+    "historical dates, then compare each strategy's hypothetical top-three basket "
+    "with its subsequent one-year return and SPY. This is exploratory research, "
+    "not a validated backtest or evidence of predictive power."
 )
 
 
 # ==========================================
-# LOAD THE RESEARCH RESULTS
+# LOAD HARMONIZED RESEARCH DATA
 # ==========================================
 
-@st.cache_data
-def load_results():
-    current = pd.read_csv("research/PILOT_2025_FULL_FACTOR_RESULTS.csv")
-    operating = pd.read_csv("research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv")
-    selections = pd.read_csv("research/PILOT_2025_CATEGORY_STRATEGY_COMPARISON.csv")
+SNAPSHOT_PERIODS = {
+    "2022": {
+        "snapshot_date": "2022-07-01",
+        "price_start": "2022-07-01",
+        "return_end": "2023-07-03",
+        "note": "The one-year anniversary fell on a Saturday; the next trading session was July 3, 2023."
+    },
+    "2023": {
+        "snapshot_date": "2023-07-01",
+        "price_start": "2023-07-03",
+        "return_end": "2024-07-01",
+        "note": "July 1, 2023 was a Saturday; July 3, 2023 was the next trading session and price date."
+    },
+    "2024": {
+        "snapshot_date": "2024-07-01",
+        "price_start": "2024-07-01",
+        "return_end": "2025-07-01",
+        "note": "Both endpoints were trading sessions."
+    },
+    "2025": {
+        "snapshot_date": "2025-07-01",
+        "price_start": "2025-07-01",
+        "return_end": "2026-07-01",
+        "note": "Both endpoints were trading sessions."
+    }
+}
 
-    for frame in (current, operating):
-        numeric_columns = [
-            "risk_score", "valuation_score", "quality_score", "overall_score",
-            "forward_return_pct"
-        ]
-        for column in numeric_columns:
-            frame[column] = pd.to_numeric(frame[column], errors="coerce")
-        frame["ticker"] = frame["ticker"].astype(str).str.upper().str.strip()
-
-    selections["strategy"] = selections["strategy"].astype(str)
-    selections["ticker"] = selections["ticker"].astype(str).str.upper().str.strip()
-    selections["selection_rank"] = pd.to_numeric(
-        selections["selection_rank"], errors="coerce"
-    )
-    selections["forward_return_pct"] = pd.to_numeric(
-        selections["forward_return_pct"], errors="coerce"
-    )
-    selections["strategy_portfolio_return_pct"] = pd.to_numeric(
-        selections["strategy_portfolio_return_pct"], errors="coerce"
-    )
-    selections["spy_return_pct"] = pd.to_numeric(
-        selections["spy_return_pct"], errors="coerce"
-    )
-    return current, operating, selections
-
-
-try:
-    current_results, operating_results, selections = load_results()
-except Exception as error:
-    st.error("The historical pilot files could not be loaded.")
-    st.caption(
-        "The Back Office reads its checked-in research CSV files from the research folder."
-    )
-    st.exception(error)
-    st.stop()
-
-
-# ==========================================
-# SCENARIO AND COMPANY CONTROLS
-# ==========================================
-
-scenario_label = st.selectbox(
-    "EBIT calculation used for the pilot",
-    [
-        "Original pilot proxy",
-        "Consistent operating-income sensitivity"
-    ],
-    help=(
-        "The original app reads Yahoo's annual EBIT field. Its exact historical "
-        "provider response is unavailable, so the second option tests a consistent "
-        "filing-reported operating-income alternative."
-    )
-)
-
-if scenario_label == "Consistent operating-income sensitivity":
-    results = operating_results.copy()
-    scenario_note = (
-        "Uses filing-reported operating income as a consistent EBIT candidate for "
-        "Earnings Yield, ROC and Altman Z. This is a sensitivity scenario, not proof "
-        "of the exact historical Yahoo EBIT values."
-    )
-else:
-    results = current_results.copy()
-    scenario_note = (
-        "Uses the original pilot's filing-derived EBIT proxies. EBIT construction "
-        "was not fully consistent across all six companies."
-    )
-
-strategy_options = ["Risk", "Valuation", "Quality", "Overall"]
-strategy_score_columns = {
+STRATEGY_OPTIONS = ["Risk", "Valuation", "Quality", "Overall"]
+STRATEGY_SCORE_COLUMNS = {
     "Risk": "risk_score",
     "Valuation": "valuation_score",
     "Quality": "quality_score",
     "Overall": "overall_score"
 }
-snapshot_date = str(results["snapshot_date"].iloc[0])
-end_date = str(results["return_end_date"].iloc[0]) if "return_end_date" in results else "2026-07-01"
-spy_return = float(selections["spy_return_pct"].dropna().iloc[0])
-
-company_labels = {
+COMPANY_LABELS = {
     "AZO": "AutoZone",
     "COST": "Costco",
     "HD": "Home Depot",
@@ -172,28 +122,119 @@ company_labels = {
     "TGT": "Target",
     "WMT": "Walmart"
 }
-company_options = sorted(results["ticker"].unique())
-selected_ticker = st.selectbox(
-    "Choose a company to investigate",
-    company_options,
-    format_func=lambda ticker: f"{company_labels.get(ticker, ticker)} ({ticker})"
-)
+
+
+@st.cache_data
+def load_results():
+    factors = pd.read_csv("research/HARMONIZED_FACTOR_RESULTS.csv")
+    strategies = pd.read_csv("research/HARMONIZED_STRATEGY_COMPARISON.csv")
+
+    # The research export retains a duplicate copy of its percentile/score
+    # columns for audit comparison. Use the first, canonical set.
+    factors = factors.loc[:, ~factors.columns.duplicated()].copy()
+
+    numeric_columns = [
+        "nwc_to_assets", "sta", "snoa_debt_only", "cfoa",
+        "altman_z_operating_income", "bm", "earnings_yield_operating_income",
+        "roc_operating_income", "ms", "mg", "forward_return_pct",
+        "risk_score", "valuation_score", "quality_score", "overall_score",
+        "nwc_to_assets_percentile", "sta_percentile",
+        "snoa_debt_only_percentile", "cfoa_percentile",
+        "altman_z_operating_income_percentile", "bm_percentile",
+        "earnings_yield_operating_income_percentile",
+        "roc_operating_income_percentile", "ms_percentile", "mg_percentile"
+    ]
+    for column in numeric_columns:
+        factors[column] = pd.to_numeric(factors[column], errors="coerce")
+
+    factors["snapshot_date"] = factors["snapshot_date"].astype(str)
+    factors["ticker"] = factors["ticker"].astype(str).str.upper().str.strip()
+
+    for column in ["portfolio_return_pct", "spy_return_pct", "difference_vs_spy_pp"]:
+        strategies[column] = pd.to_numeric(strategies[column], errors="coerce")
+    strategies["snapshot_date"] = strategies["snapshot_date"].astype(str)
+    strategies["strategy"] = strategies["strategy"].astype(str)
+    strategies["selected_tickers"] = strategies["selected_tickers"].astype(str)
+
+    # Use short, consistent names in the display layer.
+    factors = factors.rename(columns={
+        "snoa_debt_only": "snoa",
+        "altman_z_operating_income": "altman_z",
+        "earnings_yield_operating_income": "ey",
+        "roc_operating_income": "roc",
+        "snoa_debt_only_percentile": "snoa_percentile",
+        "altman_z_operating_income_percentile": "altman_z_percentile",
+        "earnings_yield_operating_income_percentile": "ey_percentile",
+        "roc_operating_income_percentile": "roc_percentile"
+    })
+
+    return factors, strategies
+
+
+try:
+    all_results, all_strategies = load_results()
+except Exception as error:
+    st.error("The harmonized historical research files could not be loaded.")
+    st.caption("The Back Office reads its checked-in research CSV files from the research folder.")
+    st.exception(error)
+    st.stop()
+
+
+# ==========================================
+# SNAPSHOT AND COMPANY CONTROLS
+# ==========================================
+
+control_one, control_two = st.columns([1, 2])
+with control_one:
+    selected_year = st.selectbox(
+        "Choose a historical snapshot",
+        list(SNAPSHOT_PERIODS.keys()),
+        index=3,
+        format_func=lambda year: f"July {year}"
+    )
+
+period = SNAPSHOT_PERIODS[selected_year]
+snapshot_date = period["snapshot_date"]
+results = all_results.loc[all_results["snapshot_date"] == snapshot_date].copy()
+selections = all_strategies.loc[
+    all_strategies["snapshot_date"] == snapshot_date
+].copy()
+
+if len(results) != 6 or len(selections) != 4:
+    st.error(f"The {selected_year} snapshot is missing expected company or strategy rows.")
+    st.stop()
+
+with control_two:
+    selected_ticker = st.selectbox(
+        "Choose a company to investigate",
+        sorted(results["ticker"].unique()),
+        format_func=lambda ticker: f"{COMPANY_LABELS.get(ticker, ticker)} ({ticker})"
+    )
+
 company = results.loc[results["ticker"] == selected_ticker].iloc[0]
+spy_return = float(selections["spy_return_pct"].iloc[0])
+actual_return = float(company["forward_return_pct"])
+return_difference = actual_return - spy_return
 
 st.caption(
-    f"Snapshot: {snapshot_date} · Actual return measured through {end_date} · "
-    f"Benchmark (SPY): {spy_return:+.2f}%"
+    f"Financial snapshot: {snapshot_date} · Price start: {period['price_start']} · "
+    f"One-year return endpoint: {period['return_end']} · SPY: {spy_return:+.2f}%"
 )
+st.caption(period["note"])
+
 
 # ==========================================
 # COMPANY RESULT
 # ==========================================
 
 st.divider()
-st.subheader(f"🏷️ {company_labels.get(selected_ticker, selected_ticker)}: prediction vs. reality")
+st.subheader(f"🏷️ {COMPANY_LABELS.get(selected_ticker, selected_ticker)}: prediction vs. reality")
+st.caption(
+    "The score and rank are calculated using only the six companies in this historical "
+    "snapshot. The actual return happened after the snapshot and was not known when the "
+    "hypothetical selections were made."
+)
 
-actual_return = float(company["forward_return_pct"])
-return_difference = actual_return - spy_return
 metric_one, metric_two, metric_three = st.columns(3)
 with metric_one:
     st.metric("Actual one-year return", f"{actual_return:+.2f}%")
@@ -203,31 +244,25 @@ with metric_three:
     st.metric("Difference vs. SPY", f"{return_difference:+.2f} pp")
 
 st.markdown("### How did each strategy view this company?")
-st.caption(
-    "Each strategy gives the company a score and a rank among the six pilot companies. "
-    "The top three are the strategy's hypothetical picks. The actual return shows what "
-    "happened after the snapshot — it was not known when the prediction was made."
-)
 
 strategy_comparison_rows = []
-for strategy in strategy_options:
-    score_column = strategy_score_columns[strategy]
-    ranked_strategy = results.sort_values(
+for strategy in STRATEGY_OPTIONS:
+    score_column = STRATEGY_SCORE_COLUMNS[strategy]
+    ranked = results.sort_values(
         [score_column, "ticker"],
         ascending=[False, True],
         na_position="last"
     ).reset_index(drop=True)
-    rank_matches = ranked_strategy.index[
-        ranked_strategy["ticker"] == selected_ticker
-    ].tolist()
-    strategy_rank = rank_matches[0] + 1 if rank_matches else None
-    hypothetical_pick = strategy_rank is not None and strategy_rank <= 3
-    score_value = company[score_column]
+    matches = ranked.index[ranked["ticker"] == selected_ticker].tolist()
+    rank = matches[0] + 1 if matches else None
     strategy_comparison_rows.append({
         "Strategy": strategy,
-        "Model score": f"{score_value:.2f}/100" if pd.notna(score_value) else "Unavailable",
-        "Rank (of 6)": f"{strategy_rank} of 6" if strategy_rank is not None else "Unranked",
-        "Would it pick this company?": "Yes — top 3" if hypothetical_pick else "No",
+        "Model score": (
+            f"{float(company[score_column]):.2f}/100"
+            if pd.notna(company[score_column]) else "Unavailable"
+        ),
+        "Rank (of 6)": f"{rank} of 6" if rank is not None else "Unranked",
+        "Would it pick this company?": "Yes — top 3" if rank is not None and rank <= 3 else "No",
         "Actual one-year return": f"{actual_return:+.2f}%"
     })
 
@@ -252,116 +287,173 @@ with st.expander("See the company's individual factor scores"):
         ("Margin Growth", "mg", "mg_percentile", "Higher is better")
     ]
     detail_rows = []
-    for label, value_col, percentile_col, direction in factor_rows:
-        value = company.get(value_col)
-        percentile = company.get(percentile_col)
+    percentage_factors = {
+        "nwc_to_assets", "sta", "snoa", "cfoa", "bm", "ey", "roc", "mg"
+    }
+    for label, value_column, percentile_column, direction in factor_rows:
+        value = company.get(value_column)
+        percentile = company.get(percentile_column)
         if pd.isna(value):
             displayed_value = "Unavailable"
-        elif value_col in {"nwc_to_assets", "sta", "snoa", "cfoa", "bm", "ey", "roc", "mg"}:
-            displayed_value = f"{value:.2%}"
+        elif value_column in percentage_factors:
+            displayed_value = f"{float(value):.2%}"
         else:
-            displayed_value = f"{value:.2f}"
+            displayed_value = f"{float(value):.2f}"
         detail_rows.append({
             "Factor": label,
             "Company value": displayed_value,
-            "Peer percentile": f"{percentile:.1f}" if pd.notna(percentile) else "—",
+            "Peer percentile": f"{float(percentile):.1f}" if pd.notna(percentile) else "—",
             "Direction": direction
         })
     st.dataframe(pd.DataFrame(detail_rows), hide_index=True, use_container_width=True)
 
+
 # ==========================================
-# OPTIONAL PORTFOLIO-LEVEL CONTEXT
+# PORTFOLIO-LEVEL CONTEXT FOR SELECTED YEAR
 # ==========================================
 
-with st.expander("How did the four strategies perform as portfolios?"):
-    strategy_returns = (
-        selections.groupby("strategy", as_index=False)
-        .agg(strategy_return=("strategy_portfolio_return_pct", "first"))
-    )
-    strategy_returns["strategy"] = pd.Categorical(
-        strategy_returns["strategy"], categories=strategy_options, ordered=True
-    )
-    strategy_returns = strategy_returns.sort_values("strategy")
-    chart_data = strategy_returns.copy()
-    chart_data["strategy"] = chart_data["strategy"].astype(str)
-    chart_data = pd.concat(
-        [
-            chart_data,
-            pd.DataFrame([{"strategy": "SPY benchmark", "strategy_return": spy_return}])
-        ],
-        ignore_index=True
-    )
-    chart = px.bar(
-        chart_data,
-        x="strategy",
-        y="strategy_return",
-        text="strategy_return"
-    )
-    chart.update_traces(
-        texttemplate="%{text:+.2f}%",
-        textposition="outside",
-        marker_color="#789477",
-        cliponaxis=False
-    )
-    chart.update_layout(
-        paper_bgcolor="#FAF8F2",
-        plot_bgcolor="#FFFFFF",
-        font=dict(color="#465247"),
-        xaxis_title="",
-        yaxis_title="Total return",
-        yaxis_ticksuffix="%",
-        showlegend=False,
-        margin=dict(l=10, r=10, t=25, b=10)
-    )
-    chart.update_yaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#B9B7AC")
-    chart.update_xaxes(showgrid=False)
-    st.plotly_chart(chart, use_container_width=True)
+st.divider()
+st.subheader(f"📊 {selected_year} strategy portfolios")
 
-    selected_strategy = st.selectbox(
-        "See which companies this strategy selected",
-        strategy_options,
-        index=3,
-        key="portfolio_strategy"
-    )
-    strategy_rows = selections[
-        selections["strategy"] == selected_strategy
-    ].sort_values("selection_rank").copy()
-    strategy_rows["Actual one-year return"] = strategy_rows[
-        "forward_return_pct"
-    ].map(lambda value: f"{value:+.2f}%")
-    st.dataframe(
-        strategy_rows[["selection_rank", "ticker", "Actual one-year return"]].rename(
-            columns={"selection_rank": "Selection rank", "ticker": "Ticker"}
-        ),
-        hide_index=True,
-        use_container_width=True
-    )
-    portfolio_return = float(
-        strategy_rows["strategy_portfolio_return_pct"].dropna().iloc[0]
-    )
-    st.metric("Equal-weight portfolio return", f"{portfolio_return:+.2f}%")
-
-st.caption(
-    "The model's 'prediction' here means its historical score, rank and top-three selection — "
-    "not a forecast of an exact percentage return."
+chart_data = selections[["strategy", "portfolio_return_pct"]].copy()
+chart_data = pd.concat([
+    chart_data,
+    pd.DataFrame([{"strategy": "SPY benchmark", "portfolio_return_pct": spy_return}])
+], ignore_index=True)
+chart = px.bar(
+    chart_data,
+    x="strategy",
+    y="portfolio_return_pct",
+    text="portfolio_return_pct",
+    category_orders={"strategy": STRATEGY_OPTIONS + ["SPY benchmark"]}
 )
+chart.update_traces(
+    texttemplate="%{text:+.2f}%",
+    textposition="outside",
+    marker_color="#789477",
+    cliponaxis=False
+)
+chart.update_layout(
+    paper_bgcolor="#FAF8F2",
+    plot_bgcolor="#FFFFFF",
+    font=dict(color="#465247"),
+    xaxis_title="",
+    yaxis_title="One-year adjusted total return",
+    yaxis_ticksuffix="%",
+    showlegend=False,
+    margin=dict(l=10, r=10, t=25, b=10)
+)
+chart.update_yaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#B9B7AC")
+chart.update_xaxes(showgrid=False)
+st.plotly_chart(chart, use_container_width=True)
+
+selected_strategy = st.selectbox(
+    "See which companies this strategy selected",
+    STRATEGY_OPTIONS,
+    index=3,
+    key="portfolio_strategy"
+)
+selected_strategy_row = selections.loc[
+    selections["strategy"] == selected_strategy
+].iloc[0]
+picked_tickers = selected_strategy_row["selected_tickers"].split(";")
+picked_rows = results.set_index("ticker").loc[picked_tickers].reset_index()
+picked_rows.insert(0, "Selection rank", range(1, len(picked_rows) + 1))
+picked_rows["Company"] = picked_rows["ticker"].map(COMPANY_LABELS)
+picked_rows["Actual one-year return"] = picked_rows["forward_return_pct"].map(
+    lambda value: f"{value:+.2f}%"
+)
+st.dataframe(
+    picked_rows[["Selection rank", "Company", "ticker", "Actual one-year return"]].rename(
+        columns={"ticker": "Ticker"}
+    ),
+    hide_index=True,
+    use_container_width=True
+)
+st.metric(
+    "Equal-weight portfolio return",
+    f"{float(selected_strategy_row['portfolio_return_pct']):+.2f}%",
+    f"{float(selected_strategy_row['difference_vs_spy_pp']):+.2f} pp vs. SPY"
+)
+
+
+# ==========================================
+# ALL FOUR SNAPSHOTS
+# ==========================================
+
+st.divider()
+st.subheader("🗓️ Compare all four years")
+st.caption(
+    "Each row is a separate one-year holding period. The average and median below "
+    "are descriptive summaries of four separate periods, not compounded portfolio returns."
+)
+
+comparison = all_strategies.copy()
+comparison["Snapshot"] = comparison["snapshot_date"].str.slice(0, 4)
+comparison["Top three"] = comparison["selected_tickers"].str.replace(";", ", ", regex=False)
+comparison["Portfolio return"] = comparison["portfolio_return_pct"].map(lambda value: f"{value:+.2f}%")
+comparison["SPY return"] = comparison["spy_return_pct"].map(lambda value: f"{value:+.2f}%")
+comparison["Difference vs. SPY"] = comparison["difference_vs_spy_pp"].map(lambda value: f"{value:+.2f} pp")
+comparison["strategy"] = pd.Categorical(
+    comparison["strategy"], categories=STRATEGY_OPTIONS, ordered=True
+)
+comparison = comparison.sort_values(["snapshot_date", "strategy"])
+st.dataframe(
+    comparison[["Snapshot", "strategy", "Top three", "Portfolio return", "SPY return", "Difference vs. SPY"]].rename(
+        columns={"strategy": "Strategy"}
+    ),
+    hide_index=True,
+    use_container_width=True
+)
+
+summary_rows = []
+for strategy in STRATEGY_OPTIONS:
+    rows = all_strategies.loc[all_strategies["strategy"] == strategy]
+    summary_rows.append({
+        "Strategy": strategy,
+        "Average return": rows["portfolio_return_pct"].mean(),
+        "Median return": rows["portfolio_return_pct"].median(),
+        "Periods beating SPY": int((rows["difference_vs_spy_pp"] > 0).sum())
+    })
+spy_by_period = all_strategies.groupby("snapshot_date")["spy_return_pct"].first()
+summary_rows.append({
+    "Strategy": "SPY",
+    "Average return": spy_by_period.mean(),
+    "Median return": spy_by_period.median(),
+    "Periods beating SPY": "—"
+})
+summary = pd.DataFrame(summary_rows)
+summary["Average return"] = summary["Average return"].map(lambda value: f"{value:+.2f}%")
+summary["Median return"] = summary["Median return"].map(lambda value: f"{value:+.2f}%")
+summary["Periods beating SPY"] = summary["Periods beating SPY"].map(
+    lambda value: f"{value} of 4" if isinstance(value, int) else value
+)
+with st.expander("See four-period averages and medians"):
+    st.dataframe(summary, hide_index=True, use_container_width=True)
+
 
 # ==========================================
 # METHODOLOGY AND LIMITATIONS
 # ==========================================
 
-with st.expander("How this pilot works"):
+with st.expander("How this example works"):
     st.markdown(
         f"""
-        - **Snapshot:** {snapshot_date}. Only financial information available by the
-          snapshot date is intended to contribute to the starting scores.
-        - **Holding period:** approximately one year, ending {end_date}.
-        - **Selection rule:** the three highest-scoring companies in each strategy.
-        - **Weighting:** one-third in each selected company.
-        - **Return convention:** adjusted-price returns, incorporating splits and
-          dividend adjustments; dividends are not added a second time.
-        - **Benchmark:** SPY over the same period.
-        - **EBIT scenario:** {scenario_note}
+        - **Financial snapshot:** {snapshot_date}. The selected annual filing was available
+          before this date.
+        - **Price start:** {period['price_start']}; **return endpoint:** {period['return_end']}.
+        - **Selection rule:** each strategy selects its three highest-scoring companies.
+        - **Weighting:** equal one-third weights for the three selected companies.
+        - **Return convention:** Yahoo adjusted-close returns, incorporating splits and
+          dividends. Dividends are not added a second time.
+        - **Benchmark:** SPY over the same holding period.
+        - **EBIT:** filing-reported operating income, or AutoZone's comparable operating
+          profit, is used as a consistent proxy for Earnings Yield, ROC and Altman Z.
+          Historical Yahoo EBIT parity has not been verified.
+        - **Debt and leases:** ordinary borrowings and debt are used in the debt-only
+          calculations. Finance lease liabilities are separately verified from all
+          24 selected 10-Ks and excluded from ordinary debt. Preferred stock is zero
+          across the 24 observations, with evidence strength recorded in the research register.
         """
     )
 
@@ -371,19 +463,21 @@ with st.expander("Important limitations"):
         - Only six companies from the current app universe are included, creating
           survivorship/current-universe bias.
         - Percentile scores are relative to these six pilot companies, not the full
-          retail peer universe used by the live Store.
-        - Some financial inputs are filing-based reconstructions or proxies; exact
-          historical Yahoo field parity has not been established.
-        - This is one snapshot and one holding period. It cannot show consistency
-          across market environments, rolling performance, or drawdowns.
-        - Transaction costs, slippage and taxes are excluded.
+          category peer universe used by the live Store.
+        - Four annual snapshots are a very small sample and do not establish predictive
+          power or statistical significance.
+        - Filed operating income is a consistent EBIT proxy, not authenticated parity
+          with historical Yahoo EBIT.
+        - Some historical financial inputs and field mappings remain reconstructed
+          from filings; the normalized inputs and verification registers document them.
+        - The four-period averages and medians summarize separate one-year periods;
+          they are not a compounded portfolio track record.
+        - Transaction costs, slippage, taxes, cash drag and rebalancing are not modelled.
         - The top-three equal-weight rule is a demonstration choice, not an optimized
           portfolio or investment recommendation.
-        - Six observations are far too few to establish predictive power or
-          statistical significance.
         """
     )
 
 st.caption(
-    "The Retail Stock Shop · The Back Office | Exploratory historical research only"
+    "The Retail Stock Shop · The Back Office | Four-snapshot exploratory historical research only"
 )
