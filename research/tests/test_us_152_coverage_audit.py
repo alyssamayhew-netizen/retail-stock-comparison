@@ -1,10 +1,21 @@
+import gzip
+import json
 import unittest
 from datetime import date
 
-from research.us_152_coverage_audit import eligible_filing, fact_coverage, next_session, ticker_map, universe
+from research.us_152_coverage_audit import decode_json_response, eligible_filing, fact_coverage, next_session, ticker_map, universe
 
 
 class US152CoverageAuditTests(unittest.TestCase):
+    def test_json_response_decoder_handles_gzip(self):
+        expected = {"message": "SEC response"}
+        compressed = gzip.compress(json.dumps(expected).encode("utf-8"))
+        self.assertEqual(decode_json_response(compressed), expected)
+
+    def test_json_response_decoder_handles_plain_json(self):
+        raw = b'{"message": "plain response"}'
+        self.assertEqual(decode_json_response(raw), {"message": "plain response"})
+
     def test_universe_contains_152_unique_additional_us_tickers(self):
         rows = universe()
         tickers = {row['ticker'] for row in rows}
