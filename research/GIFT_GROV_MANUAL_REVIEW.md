@@ -10,7 +10,7 @@ The automated SEC Company Facts scan understated historical coverage for both co
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
-| GIFT | 0 / 19 | 15 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
+| GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
 
 No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. Blank fields remain blank where the filing does not disclose a separate value.
