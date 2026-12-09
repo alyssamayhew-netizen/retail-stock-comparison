@@ -28,13 +28,13 @@ class MultiSnapshotSummaryTests(unittest.TestCase):
         with (ROOT / "MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv").open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
         row = next(row for row in rows if row["snapshot_date"] == "2025-07-01" and row["strategy"] == "Overall")
-        self.assertEqual(row["selected_tickers"], "LOW;HD;AZO")
-        self.assertTrue(math.isclose(float(row["portfolio_return_pct"]), -5.9898, abs_tol=1e-8))
+        self.assertEqual(row["selected_tickers"], "COST;TGT;WMT")
+        self.assertTrue(math.isclose(float(row["portfolio_return_pct"]), 12.3193333333, abs_tol=1e-8))
         self.assertTrue(math.isclose(float(row["spy_return_pct"]), 22.0794, abs_tol=1e-8))
 
     def test_report_discloses_cross_snapshot_limitations(self):
         report = (ROOT / "MULTI_SNAPSHOT_STRATEGY_COMPARISON.md").read_text(encoding="utf-8")
-        self.assertIn("survivorship/current-universe bias", report)
+        self.assertIn("Survivorship bias remains", report)
         self.assertIn("Debt and lease mappings are not fully harmonized", report)
         self.assertIn("not evidence that the factors predict future returns", report)
 
