@@ -19,14 +19,14 @@ No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`.
 
 The SEC filing index shows that RDE filed its 2021 Form 1-K on March 11, 2022. The filing includes audited consolidated financial statements for 2021 and 2020. The primary filing document is a short Form 1-K cover; the actual financial statements are in `part-ll.htm`. This explains why the automated primary-document/Company Facts check returned no candidate facts even though the financial statements are available.
 
-Manually reviewed facts recovered **15 of 19** candidate groups for fiscal 2021:
+Manually reviewed facts recovered **16 of 19** candidate groups for fiscal 2021:
 
 - Income statement: net loss, revenue, operating loss; gross profit calculated as revenue less cost of revenues.
-- Cash flow: net cash used in operating activities.
+- Cash flow: net cash used in operating activities and zero cash capex. The later 2022 Form 10-K explicitly states there were no investing activities in 2021.
 - Balance sheet: current assets, current liabilities, cash, total assets, accumulated deficit, total stockholders' deficiency, preferred stock (explicitly none outstanding), and total liabilities.
 - Debt: current and noncurrent amounts derived from the specific note-payable lines.
 
-Not separately disclosed as a distinct line: capex, short-term investments, minority interest and net PPE. These remain blank. The derived current debt excludes the separately labelled acquisition obligation; lease liabilities are also excluded. Those definitions should be reviewed against the app's factor conventions before any production use.
+Not separately disclosed as a distinct line: short-term investments, minority interest and net PPE. These remain blank. The strict current-debt figure excludes the separately labelled acquisition obligation; an alternative debt-like total including that $77,092 obligation is included as a separate row in the facts CSV. Lease liabilities are excluded from both debt fields. Those definitions should be reviewed against the app's factor conventions before any production use.
 
 ### GIFT price history
 
@@ -56,6 +56,7 @@ The alias correction is now in the research script, but the existing automated a
 
 - [RDE 2021 Form 1-K filing index (filed March 11, 2022)](https://www.sec.gov/Archives/edgar/data/1760233/000149315222006646/0001493152-22-006646-index.html)
 - [RDE 2021 Form 1-K financial statements](https://www.sec.gov/Archives/edgar/data/1760233/000149315222006646/part-ll.htm)
+- [RDE 2022 Form 10-K — comparative 2021 cash flow, balance sheet and investing-activity confirmation](https://www.sec.gov/Archives/edgar/data/1760233/000149315223006895/form10-k.htm)
 - [Grove S-4/A filing index (filed April 18, 2022)](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/0001193125-22-107407-index.htm)
 - [Grove audited Legacy Grove financial statements in S-4/A](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/d272389ds4a.htm)
 - [Grove 2022 Form 10-K — reverse recapitalization and accounting predecessor](https://www.sec.gov/Archives/edgar/data/1841761/000184176123000012/grov-20221231.htm)
