@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import date
 
-from research.us_152_coverage_audit import decode_json_response, eligible_filing, fact_coverage, next_session, ticker_map, universe
+from research.us_152_coverage_audit import decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe
 
 
 class US152CoverageAuditTests(unittest.TestCase):
@@ -29,6 +29,16 @@ class US152CoverageAuditTests(unittest.TestCase):
         mapped = ticker_map(payload)
         self.assertEqual(len(mapped['AAA']), 2)
         self.assertEqual(mapped['AAA'][0]['cik'], '0000000123')
+
+    def test_filing_history_parser_combines_recent_and_older_blocks(self):
+        recent = {'form': ['10-Q'], 'filingDate': ['2023-05-01'],
+                  'reportDate': ['2023-03-31'], 'accessionNumber': ['recent'],
+                  'primaryDocument': ['recent.htm']}
+        older = {'form': ['10-K'], 'filingDate': ['2022-02-24'],
+                 'reportDate': ['2021-12-31'], 'accessionNumber': ['older'],
+                 'primaryDocument': ['older.htm']}
+        rows = filings_from_blocks([recent, older])
+        self.assertEqual({row['accession'] for row in rows}, {'recent', 'older'})
 
     def test_eligible_filing_uses_latest_filing_available_at_snapshot(self):
         rows = [
