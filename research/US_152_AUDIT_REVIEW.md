@@ -46,7 +46,7 @@ Sources:
 - SEC 2024 Form 10-K (ticker history): https://www.sec.gov/Archives/edgar/data/1760233/000164117225001500/form10-k.htm
 - SEC 2025 Form 10-K (final GIFT effective date): https://www.sec.gov/Archives/edgar/data/1760233/000149315226010887/form10-k.htm
 
-The audit's missing RSTN price history must not be relabelled as pre-IPO. The issuer was already public. Do not substitute unadjusted prices or quarterly high/low ranges for adjusted daily closes. Keep the observed July 2022 candidate price and the other manually reviewed observations in `GIFT_PRICE_OBSERVATIONS.csv` with their existing dispositions.
+The audit's missing RSTN price history must not be relabelled as pre-IPO. The issuer was already public. Do not substitute unadjusted prices or quarterly high/low ranges for adjusted daily closes. The FinanceCharts history page labels its first numeric field **Adjusted Close**; the July 1, 2022 weekly observation is $0.90 (not $0.75), with reported volume 400. Because the available table is weekly rather than a verifiable daily series, it remains candidate-only. The July 7, 2023 and July 5, 2024 weekly observations report zero volume and remain rejected as daily endpoints. The corrected observations and dispositions are in `GIFT_PRICE_OBSERVATIONS.csv`.
 
 ## XBRL coverage caveats and manual-review overrides
 
@@ -63,7 +63,7 @@ Those manual facts remain in `GIFT_GROV_MANUAL_FACTS.csv`, with source, treatmen
 1. Keep `retail_company_scores.csv` on `main` unchanged. The live app is a current-period comparison tool, not a historical snapshot engine.
 2. Preserve the 152-company audit outputs and manual GIFT/GROV facts on this research branch.
 3. Treat SN, MSS, SVV, PTRN, and BOBS gaps as point-in-time listing/report-availability constraints.
-4. Investigate an alternative historical price source for GIFT/RSTN if a complete historical backtest is pursued. Until verified adjusted daily closes are found, leave those endpoints missing.
+4. Investigate a daily historical price source for GIFT/RSTN if a complete historical backtest is pursued. Quiver's public page states that its daily adjusted-close history goes back to September 30, 2020, but the public table exposes only the latest 12 months and its raw daily API requires a paid plan. This is a possible lead, not a validated data source for the four snapshot endpoints. Also test whether Yahoo's current GIFT symbol returns pre-October-2024 history before relying on the old RSTN alias. Until daily adjusted closes are obtained and cross-checked, leave those endpoints missing.
 5. If historical scoring is added later, build a separate point-in-time dataset with filing date, fiscal period, currency, ticker identity, price source, and manual treatment metadata. Reconcile factor definitions before calculating scores.
 
 ## Scope limitations
