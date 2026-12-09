@@ -1,6 +1,9 @@
 name: US 152-company coverage audit
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - research/sec-pit-diagnostics
 jobs:
   audit:
     runs-on: ubuntu-latest
