@@ -50,14 +50,14 @@ class WMT2022SnapshotTests(unittest.TestCase):
 
     def test_market_cap_uses_same_date_share_and_price_units(self):
         row = self.snapshot[0]
-        shares = float(row["shares_outstanding_as_of_date"])
+        shares = float(row["shares_outstanding_as_of_date"]) * float(row["split_adjustment_ratio"])
         price = float(row["close_usd"])
         market_cap = shares * price / 1_000_000
-        self.assertEqual(shares, 2741150050.0)
-        self.assertEqual(price, 38.84)
-        self.assertTrue(math.isclose(market_cap, 106466.267942, abs_tol=1e-6))
+        self.assertEqual(shares, 8223450150.0)
+        self.assertTrue(math.isclose(price, 40.87666702270508, abs_tol=1e-10))
+        self.assertTrue(math.isclose(market_cap, 336147.233559, abs_tol=1e-6))
         self.assertTrue(math.isclose(market_cap, float(row["market_cap_usd_millions"]), abs_tol=1e-6))
-        self.assertEqual(row["price_status"], "unadjusted_close_at_snapshot")
+        self.assertEqual(row["price_status"], "split_adjusted_close_excludes_dividends")
 
     def test_yahoo_debt_and_capital_lease_field_mapping(self):
         row = self.snapshot[0]
