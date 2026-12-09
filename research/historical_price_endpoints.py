@@ -7,7 +7,6 @@ dividend cash flow is added, avoiding double counting.
 import csv
 from pathlib import Path
 
-import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent
 DAILY_OUTPUT = ROOT / "PILOT_2022_DAILY_ADJUSTED_PRICES_WMT_SPY.csv"
@@ -28,6 +27,8 @@ def endpoint_return(start_adj_close, end_adj_close):
 
 
 def fetch_prices():
+    import yfinance as yf
+
     frame = yf.download(
         tickers=list(TICKERS),
         start=DOWNLOAD_START,
