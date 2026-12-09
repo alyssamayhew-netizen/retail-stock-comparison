@@ -9,6 +9,7 @@
 The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
+|---|---:|---:|---|
 | AOUT | 14 / 19 | 17 / 19 | The 2021 10-K explicitly reports no borrowings under its revolving credit facility and no preferred shares issued or outstanding. |
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
