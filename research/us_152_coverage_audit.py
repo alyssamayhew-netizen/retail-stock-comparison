@@ -28,8 +28,8 @@ LISTING_START = {
 
 # Giftify traded as RSTN before changing its ticker to GIFT in September 2024.
 PRICE_TICKER_HISTORY = {
- "GIFT": [("RSTN", date.min, date(2024,9,3)),
-          ("GIFT", date(2024,9,4), date.max)]
+ "GIFT": [("RSTN", date.min, date(2024,10,27)),
+          ("GIFT", date(2024,10,28), date.max)]
 }
 DURATION = {
  "net_income":["NetIncomeLoss","ProfitLoss"],
