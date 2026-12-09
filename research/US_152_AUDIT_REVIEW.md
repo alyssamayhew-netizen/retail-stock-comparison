@@ -55,13 +55,14 @@ The automated Company Facts scan checks standard US-GAAP and IFRS tags. It does 
 Two examples already manually reviewed:
 - **GIFT, July 2022:** the eligible report is Form 1-K filed March 11, 2022. Automated standard-tag coverage is 0/19, but manual review of the audited statement document recovered 16/19 candidate groups. The financial statements are in a separate document, not the short primary cover document.
 - **GROV, July 2022:** automated standard-tag coverage is 11/19; manual review of Legacy Grove's audited 2021 statements recovered 17/19 candidate groups.
+- **HVT, July 2022:** automated standard-tag coverage is 13/19; manual review of the 2021 10-K recovered 17/19 candidate groups. The filing's EBIT line is labelled “income before interest and income taxes”; it explicitly reports no funded debt and no preferred stock issued. Short-term investments and minority interest remain not separately reported.
 
 Those manual facts remain in `GIFT_GROV_MANUAL_FACTS.csv`, with source, treatment, and confidence notes. They should not be silently written into the current live scoring CSV: they describe historical 2021 financial statements, not the current period.
 
 ## Decision and next steps
 
 1. Keep `retail_company_scores.csv` on `main` unchanged. The live app is a current-period comparison tool, not a historical snapshot engine.
-2. Preserve the 152-company audit outputs and manual GIFT/GROV facts on this research branch.
+2. Preserve the 152-company audit outputs and manual GIFT/GROV/HVT facts on this research branch.
 3. Treat SN, MSS, SVV, PTRN, and BOBS gaps as point-in-time listing/report-availability constraints.
 4. Investigate a daily historical price source for GIFT/RSTN if a complete historical backtest is pursued. Quiver's public page states that its daily adjusted-close history goes back to September 30, 2020, but the public table exposes only the latest 12 months and its raw daily API requires a paid plan. This is a possible lead, not a validated data source for the four snapshot endpoints. Also test whether Yahoo's current GIFT symbol returns pre-October-2024 history before relying on the old RSTN alias. Until daily adjusted closes are obtained and cross-checked, leave those endpoints missing.
 5. If historical scoring is added later, build a separate point-in-time dataset with filing date, fiscal period, currency, ticker identity, price source, and manual treatment metadata. Reconcile factor definitions before calculating scores.
