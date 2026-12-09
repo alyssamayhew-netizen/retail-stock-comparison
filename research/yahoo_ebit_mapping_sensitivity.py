@@ -115,14 +115,8 @@ def calculate(data_dir=ROOT):
 
 def write_artifacts(data_dir=ROOT):
     rows, summary = calculate(data_dir)
-    fields = [
-        "ticker", "current_pilot_ey", "operating_income_ey",
-        "current_pilot_roc", "operating_income_roc",
-        "current_pilot_altman_z", "operating_income_altman_z",
-        "operating_income_ebit_usd_millions", "ebit_mapping_note",
-        "risk_score", "valuation_score", "quality_score", "overall_score",
-        "forward_return_pct",
-    ]
+    # Keep every factor and percentile in the exported sensitivity dataset.
+    fields = list(rows[0].keys()) if rows else []
     with (Path(data_dir) / RESULTS.name).open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
