@@ -1,0 +1,63 @@
+# Manual historical coverage review: GIFT and GROV
+
+**Branch:** `research/sec-pit-diagnostics`  
+**Review date:** 2026-12-09  
+**Scope:** The July 1, 2022 historical snapshot only. The main app and `retail_company_scores.csv` are not modified.
+
+## Executive result
+
+The automated SEC Company Facts scan understated historical coverage for both companies because it did not capture a Regulation A Form 1-K for Giftify and did not connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker.
+
+| Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
+|---|---:|---:|---|
+| GIFT | 0 / 19 | 15 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
+| GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
+
+No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. Blank fields remain blank where the filing does not disclose a separate value.
+
+## GIFT — Giftify, formerly RDE, ticker RSTN
+
+The SEC filing index shows that RDE filed its 2021 Form 1-K on March 11, 2022. The filing includes audited consolidated financial statements for 2021 and 2020. The primary filing document is a short Form 1-K cover; the actual financial statements are in `part-ll.htm`. This explains why the automated primary-document/Company Facts check returned no candidate facts even though the financial statements are available.
+
+Manually reviewed facts recovered **15 of 19** candidate groups for fiscal 2021:
+
+- Income statement: net loss, revenue, operating loss; gross profit calculated as revenue less cost of revenues.
+- Cash flow: net cash used in operating activities.
+- Balance sheet: current assets, current liabilities, cash, total assets, accumulated deficit, total stockholders' deficiency, preferred stock (explicitly none outstanding), and total liabilities.
+- Debt: current and noncurrent amounts derived from the specific note-payable lines.
+
+Not separately disclosed as a distinct line: capex, short-term investments, minority interest and net PPE. These remain blank. The derived current debt excludes the separately labelled acquisition obligation; lease liabilities are also excluded. Those definitions should be reviewed against the app's factor conventions before any production use.
+
+### GIFT price history
+
+The historical-price search found a FinanceCharts observation of **$0.75 on July 1, 2022** with reported volume of 400. That is an exact-date traded close, but the source does not label it adjusted close, so it is only a candidate fallback and not an automatic replacement for Yahoo adjusted close.
+
+The same source showed weekly observations of $3.12 on July 7, 2023 and $4.20 on July 5, 2024, both with zero reported volume. Those observations are likely stale/indicative for this thinly traded OTC security and are **not accepted as reliable daily closes**. We therefore leave the corresponding 2023 and 2024 price endpoints unresolved rather than manufacture a daily price from a zero-volume weekly quote.
+
+Giftify's 2024 Form 10-K confirms the symbol change from RSTN to GIFT became effective **October 28, 2024**. The earlier script mapping had incorrectly moved the symbol on September 4, 2024 (the board approval date). The research script and tests have been corrected to use October 28, 2024.
+
+## GROV — Grove Collaborative
+
+The SEC filing index confirms that Grove's S-4/A containing audited Legacy Grove financial statements was filed **April 18, 2022**, before the July 1, 2022 snapshot. The 2022 Form 10-K later confirms that the June 2022 transaction was accounted for as a reverse recapitalization, with Legacy Grove as the accounting acquirer, and that historical financial information represents Legacy Grove's accounts. This is the correct predecessor basis for the July 2022 historical snapshot.
+
+Manually reviewed facts recover **17 of 19** candidate groups for fiscal 2021. All six duration groups are present. Balance-sheet coverage is present except short-term investments and minority interest, which are not separately reported. The filing presents amounts in thousands; the CSV converts all values to USD dollars. Current and noncurrent debt exclude operating lease liabilities and follow the filing's separate debt lines.
+
+## Price-data conclusion
+
+The alias correction is now in the research script, but the existing automated audit artifact predates the correction. A rerun is required to refresh the machine-generated price output. Even after the rerun, Yahoo's RSTN endpoint may remain unavailable; no price endpoint should be populated from the low-volume weekly observations without explicit approval of that proxy methodology.
+
+## Files
+
+- `GIFT_GROV_MANUAL_FACTS.csv` — manually transcribed and derived 2021 facts with source URL, statement location, treatment and confidence.
+- `GIFT_PRICE_OBSERVATIONS.csv` — historical vendor observations and limitations.
+- `GIFT_GROV_MANUAL_REVIEW.md` — this methodology and conclusion.
+
+## Primary sources
+
+- [RDE 2021 Form 1-K filing index (filed March 11, 2022)](https://www.sec.gov/Archives/edgar/data/1760233/000149315222006646/0001493152-22-006646-index.html)
+- [RDE 2021 Form 1-K financial statements](https://www.sec.gov/Archives/edgar/data/1760233/000149315222006646/part-ll.htm)
+- [Grove S-4/A filing index (filed April 18, 2022)](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/0001193125-22-107407-index.htm)
+- [Grove audited Legacy Grove financial statements in S-4/A](https://www.sec.gov/Archives/edgar/data/1841761/000119312522107407/d272389ds4a.htm)
+- [Grove 2022 Form 10-K — reverse recapitalization and accounting predecessor](https://www.sec.gov/Archives/edgar/data/1841761/000184176123000012/grov-20221231.htm)
+- [Giftify 2024 Form 10-K — ticker change effective October 28, 2024](https://www.sec.gov/Archives/edgar/data/1760233/000164117225001500/form10-k.htm)
+- [FinanceCharts GIFT historical price page](https://www.financecharts.com/stocks/GIFT/summary/price)
