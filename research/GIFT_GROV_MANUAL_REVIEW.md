@@ -1,4 +1,4 @@
-# Manual historical coverage review: GIFT, GROV, and HVT
+# Manual historical coverage review: BURL, GIFT, GROV, and HVT
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,15 +6,15 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. It also missed some issuer-specific presentation details in Haverty's 2021 10-K, including its EBIT line and explicit zero funded-debt disclosures.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. It also missed some issuer-specific presentation details in Haverty's 2021 10-K and Burlington Stores' 2022 10-K, including reported zero preferred stock and statement values that can be recovered or transparently derived.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
-| HVT | 13 / 19 | 17 / 19 | The 2021 10-K reports EBIT as “income before interest and income taxes,” explicitly says there was no funded debt, and states no preferred stock was issued. Two groups remain not separately reported. |
+| HVT | 13 / 19 | 17 / 19 | The 2021 10-K reports EBIT as “income before interest and income taxes,” explicitly says there was no funded debt, and states no preferred stock was issued. Two groups remain not separately reported. |\n| BURL | 13 / 19 | 17 / 19 | The 2021 10-K supports a company-defined gross-profit calculation, a clearly labelled operating-income proxy, derived total liabilities, and zero preferred stock. Two groups remain not separately reported. |
 
-No estimates were needed for the values entered in `GIFT_GROV_MANUAL_FACTS.csv`. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line; HVT's debt and preferred-stock zeroes are explicitly supported by the filing. Blank fields remain blank where the filing does not disclose a separate value.
+Values entered in `GIFT_GROV_MANUAL_FACTS.csv` are reported values or explicitly labelled calculations/proxies. The two derived GIFT debt fields are transparent sums of separately reported debt lines; GIFT gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line; HVT's debt and preferred-stock zeroes are explicitly supported by the filing. BURL's gross profit follows the company's stated net-sales-less-cost-of-sales definition; its operating-income proxy is derived from the statement's revenue and operating expense lines, and total liabilities is assets less stockholders' equity. BURL's operating-income proxy is medium confidence because it is not a separately reported subtotal. Blank fields remain blank where the filing does not disclose a separate value.
 
 ## GIFT — Giftify, formerly RDE, ticker RSTN
 
@@ -35,7 +35,7 @@ FinanceCharts labels its first price column **Adjusted Close**. Its weekly histo
 
 The same source shows weekly adjusted-close observations of $3.12 on July 7, 2023 and $4.20 on July 5, 2024, both with zero reported volume. Those observations are **not accepted as verified daily endpoints**. We leave those endpoints unresolved rather than manufacture daily prices from weekly, zero-volume quotes.
 
-The audit's price-source query now tries Yahoo's current GIFT symbol over the full historical range first, then tries RSTN as a fallback for dates before October 28, 2024. This tests whether Yahoo consolidates renamed-issuer history under the current symbol without discarding the historical alias path.
+The refreshed audit (run `48256163493`) confirms that Yahoo's current `GIFT` symbol returns both required adjusted-close endpoints for all four snapshots, including the 2022 and 2023 historical periods. The audit now queries `GIFT` across the full historical range first and tries `RSTN` only as a fallback. All eight GIFT endpoint observations in the refreshed output use `GIFT`; the old `RSTN` query still returns HTTP 404 but does not create a coverage gap.
 
 Giftify's 2024 Form 10-K confirms the symbol change from RSTN to GIFT became effective **October 28, 2024**. The earlier script mapping had incorrectly moved the symbol on September 4, 2024 (the board approval date). The research script and tests have been corrected to use October 28, 2024.
 
@@ -53,7 +53,7 @@ Manual review raises candidate-group coverage from **13 of 19 to 17 of 19**:
 
 The 2021 balance sheet and income statement are in the SEC-filed 10-K. The filing's contractual-obligations discussion and credit-arrangement note support the zero-debt treatment.
 
-## GROV — Grove Collaborative
+## BURL — Burlington Stores\n\nBurlington's audited 2021 Form 10-K was filed March 16, 2022, before the July 1, 2022 snapshot. The statements present amounts in thousands; the manual facts CSV converts them to USD dollars. Manual review raises candidate-group coverage from **13 of 19 to 17 of 19**.\n\nRecovered groups:\n\n- **Gross profit:** $3.870394 billion, calculated using the company's stated definition of gross margin as net sales less cost of sales ($9.306549 billion less $5.436155 billion). This is the company's gross-margin basis; other revenue is separately reported.\n- **Operating income proxy:** $760.609 million, derived as total revenue less cost of sales, SG&A, depreciation and amortization, and impairment charges. The filing does not report a distinct operating-income subtotal; non-operating other income and debt-related costs are excluded. This is labelled a medium-confidence proxy, not a reported GAAP line item.\n- **Total liabilities:** $6.329096 billion, derived as total assets of $7.089513 billion less stockholders' equity of $760.417 million. This includes operating lease liabilities and is not a funded-debt figure.\n- **Preferred stock:** $0; the balance sheet and capital-stock note explicitly state that no preferred shares were issued or outstanding.\n\nShort-term investments and minority interest are not separately reported and remain blank. In particular, the broad “prepaid and other current assets” line is not treated as evidence of zero short-term investments.\n\n## GROV — Grove Collaborative
 
 The SEC filing index confirms that Grove's S-4/A containing audited Legacy Grove financial statements was filed **April 18, 2022**, before the July 1, 2022 snapshot. The 2022 Form 10-K later confirms that the June 2022 transaction was accounted for as a reverse recapitalization, with Legacy Grove as the accounting acquirer, and that historical financial information represents Legacy Grove's accounts. This is the correct predecessor basis for the July 2022 historical snapshot.
 
@@ -61,7 +61,7 @@ Manually reviewed facts recover **17 of 19** candidate groups for fiscal 2021. A
 
 ## Price-data conclusion
 
-The alias correction is now in the research script, but the existing automated audit artifact predates the correction. A rerun is required to refresh the machine-generated price output. Even after the rerun, Yahoo's RSTN endpoint may remain unavailable; no price endpoint should be populated from the low-volume weekly observations without explicit approval of that proxy methodology.
+The alias correction has now been tested in the refreshed automated audit. Yahoo's current `GIFT` symbol supplies all four start and anniversary endpoint pairs; no weekly FinanceCharts observation is used to fill a daily endpoint. The RSTN fallback remains documented because the old symbol's endpoint returns HTTP 404. The weekly FinanceCharts observations remain candidate-only/rejected as daily observations and are not part of the successful coverage result.
 
 ## Files
 
