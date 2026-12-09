@@ -1,4 +1,4 @@
-# Decision: whether to import GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, and SGU manual historical facts into the live app
+# Decision: whether to import GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, and SGU manual historical facts into the live app
 
 **Decision:** Do not import the July 2022 manual facts into `retail_company_scores.csv` or the live Streamlit app.
 
