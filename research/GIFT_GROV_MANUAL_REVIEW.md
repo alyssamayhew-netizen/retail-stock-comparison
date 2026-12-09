@@ -1,4 +1,4 @@
-# Manual historical coverage review: BBW, BURL, CATO, DG, FLXS, GIFT, GROV, HVT, ROST, and SGU
+# Manual historical coverage review: BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU and ROST that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST and FIGS that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
@@ -18,6 +18,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | DG | 14 / 19 | 16 / 19 | The 2021 10-K explicitly reports zero preferred stock and supports derived total liabilities. Current debt is not separately available on a carrying-value basis; short-term investments and minority interest are not separately reported. |
 | BBW | 14 / 19 | 18 / 19 | The 2021 10-K supports a derived operating-income proxy, explicit zero funded debt, and derived total liabilities. Minority interest is not separately reported. |
 | FLXS | 14 / 19 | 16 / 19 | The 2021 10-K reports a $3.5 million line of credit within long-term liabilities and no current funded debt. Short-term investments, minority interest and preferred stock remain not separately reported. |
+| FIGS | 14 / 19 | 17 / 19 | The 2021 10-K explicitly supports zero funded debt and zero preferred stock. Short-term investments and minority interest are not separately reported. |
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
 | ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
 
@@ -155,6 +156,17 @@ Star Group's audited 2021 Form 10-K was filed December 9, 2021, before the July 
 Star Group is a limited partnership. Its partners' capital is not relabelled as corporate shareholder equity or retained earnings. The filing does not separately report short-term investments or minority interest; preferred stock and retained earnings are not treated as applicable corporate-equity fields. Those groups remain blank rather than being inferred as zero.
 
 Source: [Star Group 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1002590/000156459021059752/sgu-10k_20210930.htm), F-4, consolidated balance sheets.
+
+## FIGS — FIGS, Inc.
+
+FIGS' audited 2021 Form 10-K was filed March 10, 2022, before the July 1, 2022 snapshot. Its statements are presented in thousands; the manual facts CSV records explicit debt and preferred-stock findings in USD and documents the two remaining fields as not separately reported. Manual review raises the candidate-group assessment from **14 of 19 to 17 of 19**.
+
+- **Current debt:** $0 and **long-term debt:** $0. The company terminated its prior revolving facility in September 2021 and reported no outstanding borrowings under its new $100 million facility at December 31, 2021. Outstanding letters of credit were not funded borrowings and were secured by cash collateral. Deferred rent and lease-incentive liabilities are not reclassified as funded debt.
+- **Preferred stock:** $0; the balance sheet explicitly reports zero preferred shares issued and outstanding.
+- **Short-term investments:** not separately reported. The filing says money-market holdings are cash equivalents because their original maturities are three months or less; they are not reclassified as short-term investments.
+- **Minority interest:** not separately reported as a distinct balance-sheet line. Leave blank rather than infer zero.
+
+Source: [FIGS 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1846576/000095017022003380/figs-20211231.htm), filed March 10, 2022; audited balance sheet pp. 67, statements of operations p. 68, cash flow statement p. 70, and revolving-credit-facility note.
 
 ## Price-data conclusion
 
