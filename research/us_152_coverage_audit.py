@@ -272,9 +272,9 @@ def main():
       "## SEC issuer matching",""]+[f"- {k}: {v}" for k,v in sorted(counts.items())]+[
       "","## Limitations","",
       "- SEC ticker associations are current, not a historical ticker ledger. Unmatched issuers need historical identity evidence.",
-      "- Company Facts contains standard taxonomy facts only; issuer-specific extensions and statement presentation require review.
+      "- Company Facts contains standard taxonomy facts only; issuer-specific extensions and statement presentation require review.",
       "- IFRS tags are diagnostic candidates only; currency units and accounting bases must not be combined without normalization.",
-      "- IPO dates are manually sourced for flagged issuers and recorded with source URLs in the detailed CSV.",",
+      "- IPO dates are manually sourced for flagged issuers and recorded with source URLs in the detailed CSV.",
       "- Tag presence does not validate debt/lease treatment, preferred stock, share counts, historical market capitalization, or formula semantics.",
       "- Yahoo endpoint coverage is indicative, not a verified total-return series; adjusted prices may be revised.",
       "- Current-universe survivorship bias remains. This audit does not reconstruct a point-in-time universe.",
