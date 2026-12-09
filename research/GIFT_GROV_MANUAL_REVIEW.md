@@ -1,4 +1,4 @@
-# Manual historical coverage review: BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, RVLV, and SGU
+# Manual historical coverage review: AOUT, BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, RVLV, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,9 +6,11 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
+|---|---:|---:|---|
+| AOUT | 14 / 19 | 17 / 19 | The 2021 10-K explicitly reports no borrowings under its revolving credit facility and no preferred shares issued or outstanding. |
 |---|---:|---:|---|
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
@@ -22,6 +24,8 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | RVLV | 14 / 19 (2022 snapshot) | 16 / 19 | The 2021 10-K explicitly reports no outstanding line-of-credit borrowings. Short-term investments, minority interest and preferred stock are not separately quantified. |
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
 | ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
+
+AOUT's current and long-term funded-debt zeroes are supported by the explicit no-borrowings disclosure and the absence of other funded-debt lines on its balance sheet; preferred stock is explicitly none issued or outstanding. Current and noncurrent operating lease liabilities are excluded from funded debt. Short-term investments and minority interest remain blank because they are not separately reported.
 
 Values entered in `GIFT_GROV_MANUAL_FACTS.csv` are reported values or explicitly labelled calculations/proxies. GIFT's debt fields are transparent sums of separately reported note lines; its gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line, and its debt/preferred-stock zeroes are explicit. BURL's gross profit follows the company's stated definition; its operating-income proxy is medium confidence because it is derived rather than reported. CATO's gross-profit calculation follows the company's retail-sales-less-cost-of-goods-sold definition, and the filing explicitly states there were no credit-facility borrowings. BBW's operating-income proxy is medium confidence; its zero funded debt is explicit. DG's current debt remains blank because a current carrying-value split is not separately reported. FLXS's $3.5 million line of credit is reported within long-term liabilities. Derived total-liability amounts are reconciled to the balance-sheet totals and include lease liabilities. Blank fields remain blank where a separate value is not disclosed.
 
@@ -206,3 +210,15 @@ The alias correction has now been tested in the refreshed automated audit. Yahoo
 - [Flexsteel Industries 2021 Form 10-K — audited financial statements and credit agreement](https://www.sec.gov/Archives/edgar/data/37472/000003747221000023/flxs-20210630x10k.htm)
 - [Giftify 2024 Form 10-K — ticker change effective October 28, 2024](https://www.sec.gov/Archives/edgar/data/1760233/000164117225001500/form10-k.htm)
 - [FinanceCharts GIFT historical price page](https://www.financecharts.com/stocks/GIFT/summary/price)
+
+
+## AOUT — American Outdoor Brands
+
+American Outdoor Brands' fiscal-2021 Form 10-K covers the year ended April 30, 2021 and was filed before the July 1, 2022 snapshot. The statements present amounts in thousands. Manual review raises candidate-group coverage from **14 of 19 to 17 of 19**:
+
+- **Current funded debt:** $0 and **long-term funded debt:** $0. The filing explicitly states that no borrowings were outstanding under its $50 million revolving credit facility at April 30, 2021. The balance sheet contains no other funded-debt line. Current and noncurrent operating lease liabilities are excluded from funded debt.
+- **Preferred stock:** $0; the balance sheet explicitly states that no shares were issued or outstanding.
+- **Short-term investments:** not separately reported. The broad prepaid/other-current-assets line is not treated as proof of zero investments.
+- **Minority interest:** not separately reported as a separate balance-sheet line; left blank.
+
+The filing reports the line-of-credit availability and zero outstanding borrowings in the liquidity discussion and repeats the no-borrowings status in its market-risk disclosure. The audited balance sheet separately identifies lease liabilities and explicitly identifies the preferred-stock status.
