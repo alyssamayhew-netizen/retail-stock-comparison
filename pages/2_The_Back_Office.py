@@ -123,7 +123,7 @@ except Exception as error:
 
 
 # ==========================================
-# SCENARIO AND STRATEGY CONTROLS
+# SCENARIO AND COMPANY CONTROLS
 # ==========================================
 
 scenario_label = st.selectbox(
@@ -154,171 +154,197 @@ else:
     )
 
 strategy_options = ["Risk", "Valuation", "Quality", "Overall"]
-selected_strategy = st.selectbox(
-    "Explore a strategy",
-    strategy_options,
-    index=3
-)
-
-snapshot_date = str(results["snapshot_date"].iloc[0])
-end_date = str(results["return_end_date"].iloc[0]) if "return_end_date" in results else "2026-07-01"
-spy_return = float(selections["spy_return_pct"].dropna().iloc[0])
-
-
-# ==========================================
-# SUMMARY
-# ==========================================
-
-strategy_returns = (
-    selections.groupby("strategy", as_index=False)
-    .agg(strategy_return=("strategy_portfolio_return_pct", "first"))
-)
-strategy_returns["strategy"] = pd.Categorical(
-    strategy_returns["strategy"], categories=strategy_options, ordered=True
-)
-strategy_returns = strategy_returns.sort_values("strategy")
-best_row = strategy_returns.loc[strategy_returns["strategy_return"].idxmax()]
-
-metric_one, metric_two, metric_three, metric_four = st.columns(4)
-with metric_one:
-    st.metric("Companies tested", f"{results['ticker'].nunique()}")
-with metric_two:
-    st.metric("Snapshot date", snapshot_date)
-with metric_three:
-    st.metric("Best pilot strategy", str(best_row["strategy"]))
-    st.caption(f"{best_row['strategy_return']:+.2f}% return")
-with metric_four:
-    st.metric("SPY benchmark", f"{spy_return:+.2f}%")
-
-st.divider()
-
-
-# ==========================================
-# STRATEGY COMPARISON
-# ==========================================
-
-st.subheader("📊 How did the strategies perform?")
-st.caption(
-    "Each strategy selects its three highest-scoring companies at the snapshot date. "
-    "The three positions are equally weighted and held through the end of the test."
-)
-
-chart_data = strategy_returns.copy()
-chart_data["strategy"] = chart_data["strategy"].astype(str)
-chart_data = pd.concat(
-    [
-        chart_data,
-        pd.DataFrame([{"strategy": "SPY benchmark", "strategy_return": spy_return}])
-    ],
-    ignore_index=True
-)
-chart = px.bar(
-    chart_data,
-    x="strategy",
-    y="strategy_return",
-    text="strategy_return"
-)
-chart.update_traces(
-    texttemplate="%{text:+.2f}%",
-    textposition="outside",
-    marker_color="#789477",
-    cliponaxis=False
-)
-chart.update_layout(
-    paper_bgcolor="#FAF8F2",
-    plot_bgcolor="#FFFFFF",
-    font=dict(color="#465247"),
-    xaxis_title="",
-    yaxis_title="Total return",
-    yaxis_ticksuffix="%",
-    showlegend=False,
-    margin=dict(l=10, r=10, t=25, b=10)
-)
-chart.update_yaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#B9B7AC")
-chart.update_xaxes(showgrid=False)
-st.plotly_chart(chart, use_container_width=True)
-
-comparison_table = chart_data.rename(
-    columns={"strategy": "Strategy", "strategy_return": "One-year return"}
-).copy()
-comparison_table["One-year return"] = comparison_table["One-year return"].map(
-    lambda value: f"{value:+.2f}%"
-)
-st.dataframe(comparison_table, hide_index=True, use_container_width=True)
-
-st.divider()
-
-
-# ==========================================
-# SELECTED STRATEGY BREAKDOWN
-# ==========================================
-
-st.subheader(f"🧾 {selected_strategy}: what did it pick?")
-strategy_rows = selections[
-    selections["strategy"] == selected_strategy
-].sort_values("selection_rank").copy()
-
-selected_tickers = strategy_rows["ticker"].tolist()
-selected_return = float(
-    strategy_rows["strategy_portfolio_return_pct"].dropna().iloc[0]
-)
-difference = selected_return - spy_return
-
-left, right = st.columns([2, 1])
-with left:
-    st.markdown("**The three companies selected on the snapshot date**")
-    company_rows = strategy_rows.merge(
-        results[["ticker", "forward_return_pct"]],
-        on="ticker",
-        how="left",
-        suffixes=("_selection", "_result")
-    )
-    company_rows["Actual one-year return"] = company_rows[
-        "forward_return_pct_result"
-    ].map(lambda value: f"{value:+.2f}%")
-    company_rows = company_rows.rename(
-        columns={"selection_rank": "Selection rank", "ticker": "Ticker"}
-    )
-    st.dataframe(
-        company_rows[["Selection rank", "Ticker", "Actual one-year return"]],
-        hide_index=True,
-        use_container_width=True
-    )
-with right:
-    st.metric("Equal-weight portfolio", f"{selected_return:+.2f}%")
-    st.metric("Difference vs. SPY", f"{difference:+.2f} pp")
-
-st.markdown("**How did all six companies perform?**")
-factor_column = {
+strategy_score_columns = {
     "Risk": "risk_score",
     "Valuation": "valuation_score",
     "Quality": "quality_score",
     "Overall": "overall_score"
-}[selected_strategy]
-ranked = results.sort_values(
-    [factor_column, "ticker"],
-    ascending=[False, True]
-).copy()
-ranked.insert(0, "Strategy rank", range(1, len(ranked) + 1))
-ranked["Selected"] = ranked["ticker"].isin(selected_tickers).map(
-    {True: "Selected", False: "Not selected"}
+}
+snapshot_date = str(results["snapshot_date"].iloc[0])
+end_date = str(results["return_end_date"].iloc[0]) if "return_end_date" in results else "2026-07-01"
+spy_return = float(selections["spy_return_pct"].dropna().iloc[0])
+
+company_labels = {
+    "AZO": "AutoZone",
+    "COST": "Costco",
+    "HD": "Home Depot",
+    "LOW": "Lowe's",
+    "TGT": "Target",
+    "WMT": "Walmart"
+}
+company_options = sorted(results["ticker"].unique())
+selected_ticker = st.selectbox(
+    "Choose a company to investigate",
+    company_options,
+    format_func=lambda ticker: f"{company_labels.get(ticker, ticker)} ({ticker})"
 )
-ranked["Score"] = ranked[factor_column].map(
-    lambda value: f"{value:.2f}" if pd.notna(value) else "—"
+company = results.loc[results["ticker"] == selected_ticker].iloc[0]
+
+st.caption(
+    f"Snapshot: {snapshot_date} · Actual return measured through {end_date} · "
+    f"Benchmark (SPY): {spy_return:+.2f}%"
 )
-ranked["Actual return"] = ranked["forward_return_pct"].map(
-    lambda value: f"{value:+.2f}%" if pd.notna(value) else "—"
+
+# ==========================================
+# COMPANY RESULT
+# ==========================================
+
+st.divider()
+st.subheader(f"🏷️ {company_labels.get(selected_ticker, selected_ticker)}: prediction vs. reality")
+
+actual_return = float(company["forward_return_pct"])
+return_difference = actual_return - spy_return
+metric_one, metric_two, metric_three = st.columns(3)
+with metric_one:
+    st.metric("Actual one-year return", f"{actual_return:+.2f}%")
+with metric_two:
+    st.metric("SPY benchmark return", f"{spy_return:+.2f}%")
+with metric_three:
+    st.metric("Difference vs. SPY", f"{return_difference:+.2f} pp")
+
+st.markdown("### How did each strategy view this company?")
+st.caption(
+    "Each strategy gives the company a score and a rank among the six pilot companies. "
+    "The top three are the strategy's hypothetical picks. The actual return shows what "
+    "happened after the snapshot — it was not known when the prediction was made."
 )
+
+strategy_comparison_rows = []
+for strategy in strategy_options:
+    score_column = strategy_score_columns[strategy]
+    ranked_strategy = results.sort_values(
+        [score_column, "ticker"],
+        ascending=[False, True],
+        na_position="last"
+    ).reset_index(drop=True)
+    rank_matches = ranked_strategy.index[
+        ranked_strategy["ticker"] == selected_ticker
+    ].tolist()
+    strategy_rank = rank_matches[0] + 1 if rank_matches else None
+    hypothetical_pick = strategy_rank is not None and strategy_rank <= 3
+    score_value = company[score_column]
+    strategy_comparison_rows.append({
+        "Strategy": strategy,
+        "Model score": f"{score_value:.2f}/100" if pd.notna(score_value) else "Unavailable",
+        "Rank (of 6)": f"{strategy_rank} of 6" if strategy_rank is not None else "Unranked",
+        "Would it pick this company?": "Yes — top 3" if hypothetical_pick else "No",
+        "Actual one-year return": f"{actual_return:+.2f}%"
+    })
+
 st.dataframe(
-    ranked[["Strategy rank", "ticker", "Score", "Selected", "Actual return"]].rename(
-        columns={"ticker": "Ticker"}
-    ),
+    pd.DataFrame(strategy_comparison_rows),
     hide_index=True,
     use_container_width=True
 )
 
-st.divider()
+st.markdown("### What went into the prediction?")
+with st.expander("See the company's individual factor scores"):
+    factor_rows = [
+        ("NWC / Total Assets", "nwc_to_assets", "nwc_to_assets_percentile", "Higher is better"),
+        ("STA", "sta", "sta_percentile", "Lower is better"),
+        ("SNOA", "snoa", "snoa_percentile", "Lower is better"),
+        ("CFOA", "cfoa", "cfoa_percentile", "Higher is better"),
+        ("Altman Z", "altman_z", "altman_z_percentile", "Higher is better"),
+        ("Book-to-Market", "bm", "bm_percentile", "Higher is better"),
+        ("Earnings Yield", "ey", "ey_percentile", "Higher is better"),
+        ("Return on Capital", "roc", "roc_percentile", "Higher is better"),
+        ("Margin Stability", "ms", "ms_percentile", "Higher is better"),
+        ("Margin Growth", "mg", "mg_percentile", "Higher is better")
+    ]
+    detail_rows = []
+    for label, value_col, percentile_col, direction in factor_rows:
+        value = company.get(value_col)
+        percentile = company.get(percentile_col)
+        if pd.isna(value):
+            displayed_value = "Unavailable"
+        elif value_col in {"nwc_to_assets", "sta", "snoa", "cfoa", "bm", "ey", "roc", "mg"}:
+            displayed_value = f"{value:.2%}"
+        else:
+            displayed_value = f"{value:.2f}"
+        detail_rows.append({
+            "Factor": label,
+            "Company value": displayed_value,
+            "Peer percentile": f"{percentile:.1f}" if pd.notna(percentile) else "—",
+            "Direction": direction
+        })
+    st.dataframe(pd.DataFrame(detail_rows), hide_index=True, use_container_width=True)
 
+# ==========================================
+# OPTIONAL PORTFOLIO-LEVEL CONTEXT
+# ==========================================
+
+with st.expander("How did the four strategies perform as portfolios?"):
+    strategy_returns = (
+        selections.groupby("strategy", as_index=False)
+        .agg(strategy_return=("strategy_portfolio_return_pct", "first"))
+    )
+    strategy_returns["strategy"] = pd.Categorical(
+        strategy_returns["strategy"], categories=strategy_options, ordered=True
+    )
+    strategy_returns = strategy_returns.sort_values("strategy")
+    chart_data = strategy_returns.copy()
+    chart_data["strategy"] = chart_data["strategy"].astype(str)
+    chart_data = pd.concat(
+        [
+            chart_data,
+            pd.DataFrame([{"strategy": "SPY benchmark", "strategy_return": spy_return}])
+        ],
+        ignore_index=True
+    )
+    chart = px.bar(
+        chart_data,
+        x="strategy",
+        y="strategy_return",
+        text="strategy_return"
+    )
+    chart.update_traces(
+        texttemplate="%{text:+.2f}%",
+        textposition="outside",
+        marker_color="#789477",
+        cliponaxis=False
+    )
+    chart.update_layout(
+        paper_bgcolor="#FAF8F2",
+        plot_bgcolor="#FFFFFF",
+        font=dict(color="#465247"),
+        xaxis_title="",
+        yaxis_title="Total return",
+        yaxis_ticksuffix="%",
+        showlegend=False,
+        margin=dict(l=10, r=10, t=25, b=10)
+    )
+    chart.update_yaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#B9B7AC")
+    chart.update_xaxes(showgrid=False)
+    st.plotly_chart(chart, use_container_width=True)
+
+    selected_strategy = st.selectbox(
+        "See which companies this strategy selected",
+        strategy_options,
+        index=3,
+        key="portfolio_strategy"
+    )
+    strategy_rows = selections[
+        selections["strategy"] == selected_strategy
+    ].sort_values("selection_rank").copy()
+    strategy_rows["Actual one-year return"] = strategy_rows[
+        "forward_return_pct"
+    ].map(lambda value: f"{value:+.2f}%")
+    st.dataframe(
+        strategy_rows[["selection_rank", "ticker", "Actual one-year return"]].rename(
+            columns={"selection_rank": "Selection rank", "ticker": "Ticker"}
+        ),
+        hide_index=True,
+        use_container_width=True
+    )
+    portfolio_return = float(
+        strategy_rows["strategy_portfolio_return_pct"].dropna().iloc[0]
+    )
+    st.metric("Equal-weight portfolio return", f"{portfolio_return:+.2f}%")
+
+st.caption(
+    "The model's 'prediction' here means its historical score, rank and top-three selection — "
+    "not a forecast of an exact percentage return."
+)
 
 # ==========================================
 # METHODOLOGY AND LIMITATIONS
