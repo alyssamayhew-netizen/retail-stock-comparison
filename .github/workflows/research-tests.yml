@@ -34,6 +34,8 @@ jobs:
         run: python research/historical_price_endpoints.py
       - name: Retrieve July 2023 six-stock universe and SPY adjusted-price endpoints
         run: python research/historical_price_endpoints_2023.py
+      - name: Retrieve July 2024 six-stock universe and SPY adjusted-price endpoints
+        run: python research/historical_price_endpoints_2024.py
       - name: Run offline research tests
         run: python -m unittest discover -s research/tests -v
       - name: Generate EBIT mapping sensitivity outputs
@@ -45,6 +47,13 @@ jobs:
           path: |
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv
             research/PILOT_2025_EBIT_MAPPING_SENSITIVITY.md
+      - name: Upload July 2024 historical adjusted-price data
+        uses: actions/upload-artifact@v4
+        with:
+          name: july-2024-historical-adjusted-prices
+          path: |
+            research/PILOT_2024_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv
+            research/PILOT_2024_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv
       - name: Upload July 2023 historical adjusted-price data
         uses: actions/upload-artifact@v4
         with:
