@@ -63,7 +63,8 @@ The FinanceCharts weekly observations retained in `GIFT_PRICE_OBSERVATIONS.csv` 
 
 The automated Company Facts scan checks standard US-GAAP and IFRS tags. It does not prove that the tag represents the intended economic measure, that the period is comparable, or that the value is usable in a formula. It can also miss values presented in filing-specific HTML statements or issuer extensions.
 
-Twelve companies have now received manual review for the July 2022 snapshot:
+Thirteen companies have now received manual review for the July 2022 snapshot:
+- **AOUT, July 2022:** automated standard-tag coverage is 14/19; manual review of the fiscal-2021 10-K supports zero current and long-term funded debt because no borrowings were outstanding under the revolving credit facility, and zero preferred stock because none was issued or outstanding. Short-term investments and minority interest remain not separately reported.
 - **GIFT, July 2022:** the eligible report is Form 1-K filed March 11, 2022. Automated standard-tag coverage is 0/19, but manual review of the audited statement document recovered 16/19 candidate groups. The financial statements are in a separate document, not the short primary cover document.
 - **GROV, July 2022:** automated standard-tag coverage is 11/19; manual review of Legacy Grove's audited 2021 statements recovered 17/19 candidate groups.
 - **HVT, July 2022:** automated standard-tag coverage is 13/19; manual review of the 2021 10-K recovered 17/19 candidate groups. The filing's EBIT line is labelled “income before interest and income taxes”; it explicitly reports no funded debt and no preferred stock issued. Short-term investments and minority interest remain not separately reported.
