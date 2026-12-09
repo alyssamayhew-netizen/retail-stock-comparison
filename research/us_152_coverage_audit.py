@@ -40,7 +40,7 @@ GROUPS={**DURATION,**INSTANT}
 
 def decode_json_response(raw):
     # SEC endpoints may return gzip-compressed bytes when compression is requested.
-    if raw[:2] == b"\\x1f\\x8b":
+    if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     return json.loads(raw.decode("utf-8"))
 
