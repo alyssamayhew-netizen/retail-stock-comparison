@@ -69,23 +69,26 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertTrue(coverage['current_assets']['present'])
         self.assertEqual(coverage['revenue']['units'], ['EUR'])
 
-    def test_historical_ticker_alias_and_listing_metadata_are_available(self):
-        price_data = {'date_symbols': {date(2024, 8, 1): 'RSTN', date(2024, 10, 1): 'GIFT'}}
-        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 8, 1), price_data), 'RSTN')
-        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 1), price_data), 'GIFT')
-        self.assertEqual(LISTING_START['MSS'][0], date(2023, 10, 5))
-        self.assertEqual(LISTING_START['SN'][0], date(2023, 7, 31))
-
-    def test_giftify_ticker_change_is_effective_october_28_2024(self):
+    def test_giftify_current_symbol_is_tried_before_historical_alias(self):
         history = PRICE_TICKER_HISTORY['GIFT']
-        self.assertEqual(history[0][2], date(2024, 10, 27))
-        self.assertEqual(history[1][1], date(2024, 10, 28))
+        self.assertEqual(history[0], ('GIFT', date.min, date.max))
+        self.assertEqual(history[1], ('RSTN', date.min, date(2024, 10, 27)))
+        # Keep the first (current-symbol) observation when both symbols overlap.
         price_data = {'date_symbols': {
-            date(2024, 9, 30): 'RSTN',
+            date(2022, 7, 5): 'GIFT',
+            date(2024, 9, 30): 'GIFT',
             date(2024, 10, 28): 'GIFT',
         }}
-        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 9, 30), price_data), 'RSTN')
+        self.assertEqual(price_ticker_for_date('GIFT', date(2022, 7, 5), price_data), 'GIFT')
+        self.assertEqual(price_ticker_for_date('GIFT', date(2024, 9, 30), price_data), 'GIFT')
         self.assertEqual(price_ticker_for_date('GIFT', date(2024, 10, 28), price_data), 'GIFT')
+
+    def test_historical_alias_is_fallback_for_uncovered_dates(self):
+        # The date map can identify RSTN when the current symbol did not return it.
+        price_data = {'date_symbols': {date(2022, 7, 5): 'RSTN'}}
+        self.assertEqual(price_ticker_for_date('GIFT', date(2022, 7, 5), price_data), 'RSTN')
+        self.assertEqual(LISTING_START['MSS'][0], date(2023, 10, 5))
+        self.assertEqual(LISTING_START['SN'][0], date(2023, 7, 31))
 
     def test_eligible_filing_uses_latest_filing_available_at_snapshot(self):
         rows = [
