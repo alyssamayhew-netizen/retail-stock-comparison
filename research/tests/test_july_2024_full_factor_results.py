@@ -34,6 +34,9 @@ class July2024FullFactorTests(unittest.TestCase):
             selected = result["selected_tickers"].split(";")
             self.assertEqual(len(selected), 3, name)
             self.assertEqual(len(set(selected)), 3, name)
+        self.assertEqual(by_name["Overall"]["selected_tickers"], "COST;TGT;WMT")
+        self.assertAlmostEqual(by_name["Overall"]["portfolio_return_pct"], 12.6851291204, places=8)
+        self.assertAlmostEqual(by_name["Overall"]["difference_vs_spy_pp"], -1.9851750924, places=8)
             expected = sum(next(r["forward_return_pct"] for r in rows if r["ticker"] == t) for t in selected) / 3
             self.assertAlmostEqual(result["portfolio_return_pct"], expected, places=10)
 
