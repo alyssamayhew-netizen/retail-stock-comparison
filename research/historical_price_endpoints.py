@@ -1,4 +1,4 @@
-"""Fetch the July 2022–July 2023 WMT/SPY adjusted-price endpoints from Yahoo Finance.
+"""Fetch the July 2022–July 2023 six-stock universe/SPY adjusted-price endpoints from Yahoo Finance.
 
 This uses the free, unofficial yfinance interface. Yahoo may revise historical data. This script records the retrieval date and exact requested trading sessions.
 The downloaded Adj Close series is used for total-return comparisons; no separate
@@ -9,9 +9,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-DAILY_OUTPUT = ROOT / "PILOT_2022_DAILY_ADJUSTED_PRICES_WMT_SPY.csv"
-ENDPOINT_OUTPUT = ROOT / "PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv"
-TICKERS = ("WMT", "SPY")
+DAILY_OUTPUT = ROOT / "PILOT_2022_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv"
+ENDPOINT_OUTPUT = ROOT / "PILOT_2022_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv"
+TICKERS = ("WMT", "TGT", "HD", "LOW", "COST", "AZO", "SPY")
 START_DATE = "2022-07-01"
 END_DATE = "2023-07-03"
 DOWNLOAD_START = "2022-07-01"
