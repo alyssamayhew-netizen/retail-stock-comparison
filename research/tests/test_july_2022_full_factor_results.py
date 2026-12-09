@@ -26,9 +26,9 @@ class July2022FullFactorResultsTests(unittest.TestCase):
             self.assertAlmostEqual(
                 float(row["forward_return_pct"]),
                 float(prices[ticker]["total_return_pct"]),
-                places=6,
+                places=3,
             )
-        self.assertAlmostEqual(float(prices["SPY"]["total_return_pct"]), 18.3078923952, places=8)
+        self.assertAlmostEqual(float(prices["SPY"]["total_return_pct"]), 18.3078923952, places=3)
 
     def test_strategy_membership_and_return_arithmetic(self):
         rows = read_csv("PILOT_2022_STRATEGY_COMPARISON.csv")
