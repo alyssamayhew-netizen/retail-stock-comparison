@@ -1,4 +1,4 @@
-# Manual historical coverage review: AOUT, BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, ROST, RVLV, and SGU
+# Manual historical coverage review: AOUT, BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, RENT, ROST, RVLV, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,10 +6,11 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS, RVLV and RENT that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
+| RENT | 14 / 19 (2022 snapshot) | 16 / 19 | The 2022 10-K separately reports $3.5 million of short-term financing within current liabilities and confirms no preferred shares remained outstanding after the IPO. |
 | AOUT | 14 / 19 | 17 / 19 | The 2021 10-K explicitly reports no borrowings under its revolving credit facility and no preferred shares issued or outstanding. |
 | GIFT | 0 / 19 | 16 / 19 | 2021 audited Form 1-K is a Regulation A filing; financial statements are in a separate HTML exhibit, not Company Facts. |
 | GROV | 11 / 19 | 17 / 19 | 2021 audited Legacy Grove statements are in the S-4/A filed April 18, 2022; the automatic scan selected the SPAC-era 10-K context rather than the operating predecessor's statements. |
@@ -24,7 +25,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
 | ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
 
-AOUT's current and long-term funded-debt zeroes are supported by the explicit no-borrowings disclosure and the absence of other funded-debt lines on its balance sheet; preferred stock is explicitly none issued or outstanding. Current and noncurrent operating lease liabilities are excluded from funded debt. Short-term investments and minority interest remain blank because they are not separately reported.
+RENT's $3.5 million current debt is the separately disclosed short-term financing included in accrued expenses; its preferred-stock zero reflects that the IPO converted all outstanding redeemable preferred shares into common stock and none remained outstanding at January 31, 2022. AOUT's current and long-term funded-debt zeroes are supported by the explicit no-borrowings disclosure and the absence of other funded-debt lines on its balance sheet; preferred stock is explicitly none issued or outstanding. Current and noncurrent operating lease liabilities are excluded from funded debt. Short-term investments and minority interest remain blank because they are not separately reported.
 
 Values entered in `GIFT_GROV_MANUAL_FACTS.csv` are reported values or explicitly labelled calculations/proxies. GIFT's debt fields are transparent sums of separately reported note lines; its gross profit is revenue less cost of revenue. HVT's EBIT proxy is the reported “income before interest and income taxes” line, and its debt/preferred-stock zeroes are explicit. BURL's gross profit follows the company's stated definition; its operating-income proxy is medium confidence because it is derived rather than reported. CATO's gross-profit calculation follows the company's retail-sales-less-cost-of-goods-sold definition, and the filing explicitly states there were no credit-facility borrowings. BBW's operating-income proxy is medium confidence; its zero funded debt is explicit. DG's current debt remains blank because a current carrying-value split is not separately reported. FLXS's $3.5 million line of credit is reported within long-term liabilities. Derived total-liability amounts are reconciled to the balance-sheet totals and include lease liabilities. Blank fields remain blank where a separate value is not disclosed.
 
@@ -221,3 +222,13 @@ American Outdoor Brands' fiscal-2021 Form 10-K covers the year ended April 30, 2
 - **Minority interest:** not separately reported as a separate balance-sheet line; left blank.
 
 The filing reports the line-of-credit availability and zero outstanding borrowings in the liquidity discussion and repeats the no-borrowings status in its market-risk disclosure. The audited balance sheet separately identifies lease liabilities and explicitly identifies the preferred-stock status.
+
+
+## RENT — Rent the Runway
+
+Rent the Runway's fiscal-2021 Form 10-K (year ended January 31, 2022) was filed April 14, 2022, before the July 1, 2022 snapshot. The audited financial statements report amounts in millions. Manual review adds two clearly supported groups:
+
+- **Current debt:** $3.5 million. Note 9 separately lists $3.5 million of short-term financing within accrued expenses and other current liabilities. This is included as current funded debt rather than being hidden inside the general accrued-liability total. Operating lease liabilities are excluded.
+- **Preferred stock:** $0. No preferred shares were issued or outstanding at January 31, 2022. The IPO converted the previously outstanding redeemable preferred shares into Class A common shares.
+
+The filing also states that none of the $260.8 million of debt was payable within the next 12 months; the balance sheet and debt note present the $260.8 million as noncurrent debt. Short-term investments and minority interest remain blank where no separate value is reported.
