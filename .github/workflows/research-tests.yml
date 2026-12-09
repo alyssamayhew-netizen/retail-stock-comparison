@@ -26,3 +26,12 @@ jobs:
         run: python -m pip install --upgrade pandas pyarrow
       - name: Run offline research tests
         run: python -m unittest discover -s research/tests -v
+      - name: Generate EBIT mapping sensitivity outputs
+        run: python research/yahoo_ebit_mapping_sensitivity.py
+      - name: Upload EBIT mapping sensitivity outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebit-mapping-sensitivity
+          path: |
+            research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv
+            research/PILOT_2025_EBIT_MAPPING_SENSITIVITY.md
