@@ -38,22 +38,29 @@ This is a research extension only. It does not change the Store or Fitting Room,
 
 ## Current status
 
+### Filing register
+
 - Created `research/HISTORICAL_10K_AVAILABILITY_REGISTER.csv` with 24 company/snapshot rows covering all six tickers at all four proposed snapshot dates.
 - Identified the latest annual 10-K fiscal period and filing date available before each snapshot. The selected filing dates are all well before July 1, so none of these annual filings is a same-day-after-close edge case.
-- Added SEC filing document URLs and accession identifiers to the register. The 2022–2024 SEC filing document URLs were opened and checked for availability; the 2025 rows reuse the filing references from the existing pilot.
-- The register establishes filing availability only. It does not yet contain reconstructed historical factor inputs, point-in-time shares/market capitalizations, or historical price endpoints.
+- Added SEC filing document URLs and accession identifiers. The 2022–2024 SEC filing URLs were opened and checked for availability; the 2025 rows reuse the existing pilot references.
 
-- Began the July 1, 2022 snapshot with Walmart (WMT) as the first company-level reconstruction.
-- Added a source-backed point-in-time snapshot input row and four-year annual history for WMT. The FY2022 10-K and FY2021 10-K provide the annual balance-sheet, income-statement, cash-flow and gross-margin history; a June 3, 2022 10-Q provides the latest located pre-snapshot share count of 2,741,150,050 as of June 1, 2022.
-- Reconstructed the four annual FCF values (FY2022–FY2019), totaling $68,844 million, and the four Yahoo-equivalent gross margins needed for MS/MG. The preliminary CFOA is 28.1157%, MS is 122.1494 and MG is approximately +0.0013% per year.
-- Recorded preliminary point-in-time calculations for NWC/TA, BM, EY, ROC, Altman Z and SNOA, but marked valuation/capital-structure-dependent values provisional. STA remains uncalculated pending confirmation of its exact current-app definition and required lagged inputs.
-- Recorded the separately presented finance-lease obligations rather than silently folding them into debt. Exact mapping to Yahoo's debt fields still needs validation.
-- Identified the 2022 WMT share count and a split-adjusted July 1, 2022 close. The market-cap calculation uses the official 3-for-1 split factor to put historical shares and price on matching units. This is a provisional close for market-cap purposes, not an adjusted-close return series.
-- No strategy score, stock selection, or holding-period return has been calculated from the WMT-only record. The adjusted WMT/SPY endpoint series and remaining five companies still need to be reconstructed.
-- Revisited the three open Walmart items. STA is now reconstructed as (consolidated net income − operating cash flow) / total assets; this exactly reproduces the stored July 2025 WMT STA value and matches the scaled-total-accruals definition. The July 2022 WMT value is −4.1824%.
-- Reconciled debt fields to the original SNOA function: it explicitly requests Yahoo's Current Debt And Capital Lease Obligation and Long Term Debt And Capital Lease Obligation. For WMT, the filing-based mapping is $3,724m current and $39,107m long-term, totaling $42,831m. Finance leases are included; operating leases are excluded. EY's separate Total Debt field is provisionally mapped to the same sum pending archived Yahoo parity.
-- Corrected a material split-unit error in the first WMT snapshot. The July 1, 2022 $38.84 close is pre-split, so it must be paired with the pre-split 2,741,150,050 shares. Corrected market capitalization is approximately $106.466B, not $319.399B. BM, EY and Altman Z preliminary calculations were updated accordingly.
-- Found the raw WMT close on July 3, 2023 ($50.92), but did not accept a total-return calculation. A consistent split- and dividend-adjusted daily series for WMT and SPY at both endpoints remains to be captured and reconciled; search snippets from different providers are not a sufficient substitute.
-- Updated the WMT reconstruction notes, structured snapshot CSV and automated tests to reflect the STA, debt and market-cap corrections. GitHub Actions passed the full offline suite: 121 tests passed, including eight WMT-specific checks.
+### Walmart — July 1, 2022
 
-Next steps: finish validating WMT's STA, debt/lease mapping and adjusted price endpoints; then use the same audited schema for the other five companies at the July 2022 snapshot. Only after all six companies at a snapshot have comparable inputs should we calculate percentiles and strategy selections. No multi-period performance result should be displayed until the point-in-time inputs, price endpoints, calculations and automated tests pass.
+- Added the point-in-time snapshot row and four-year annual history for WMT. FY2022 and FY2021 10-K filings provide the annual balance-sheet, income-statement, cash-flow and gross-margin history. A June 3, 2022 10-Q provides the latest located pre-snapshot share count: 2,741,150,050 as of June 1, 2022.
+- Reconstructed four annual FCF values (FY2022–FY2019), totaling $68,844 million; preliminary CFOA is 28.1157%. The four Yahoo-equivalent gross margins give MS 122.1494 and MG approximately +0.0013% per year.
+- STA is reconstructed as (consolidated net income − operating cash flow) / total assets. This exactly reproduces the stored July 2025 WMT STA value and matches the scaled-total-accruals definition. July 2022 WMT STA is −4.1824%.
+- Debt mapping follows the original SNOA code's Yahoo field names: $3,724m current debt and capital leases plus $39,107m long-term debt and capital leases = $42,831m. Finance leases are included; operating leases are excluded. EY's separate Yahoo `Total Debt` field is provisionally mapped to this sum pending archived Yahoo response parity.
+- Corrected market-cap units using Yahoo's split-adjusted `Close` (not dividend-adjusted `Adj Close`) and split-adjusted shares. July 1, 2022 Close = $40.876667; shares = 8,223,450,150 after the 3-for-1 split adjustment; market cap = approximately **$336.147B**. Earlier drafts mixed price/share bases and have been corrected.
+- Preliminary individual WMT ratios after these corrections: NWC/TA −2.5766%; STA −4.1824%; CFOA 28.1157%; SNOA 48.9921%; BM 24.7668%; EY 6.8419%; ROC 29.4107%; Altman Z 2.3581%; MS 122.1494; MG +0.0013%. These are not peer percentiles or strategy ranks. EBIT and some Yahoo-field mappings remain filing-based proxies.
+- Automated Yahoo Finance/yfinance retrieval now captures exact daily WMT and SPY prices for July 1, 2022 to July 3, 2023. It uses split- and dividend-adjusted `Adj Close` for total return and does not add dividends separately:
+  - WMT total return: **+31.0854%**; price-only return: +29.0060%.
+  - SPY total return: **+18.3079%**; price-only return: +16.4070%.
+- The endpoint summary is committed as `research/PILOT_2022_PRICE_ENDPOINTS_WMT_SPY.csv`. The full daily price series is generated and retained as the GitHub Actions artifact `july-2022-historical-adjusted-prices`. Yahoo data is unofficial and may be revised.
+- Added automated checks for filing cutoffs, four-year FCF and margin calculations, STA, debt/lease mapping, market-cap share/price units, and adjusted return endpoint calculations. GitHub Actions passed **124 tests**; the full workflow also successfully retrieved and uploaded the adjusted-price series.
+
+### Remaining work
+
+- The three Walmart issues raised for investigation are now addressed for the July 2022 example. Exact historical Yahoo parity remains a caveat for debt and EBIT field mappings; STA is supported by the stored 2025 values and standard definition.
+- No cross-sectional percentiles, strategy selections or portfolio results have been calculated from the WMT-only data.
+- Next, reconstruct the same July 2022 point-in-time financial and share inputs for TGT, HD, LOW, COST and AZO, then retrieve their daily adjusted prices using the same Yahoo method. Only after all six companies have comparable inputs should we calculate factor percentiles, strategy selections and portfolio returns.
+- After the July 2022 snapshot is complete, repeat the same process for July 2023, July 2024 and July 2025. Keep the existing Store and Fitting Room untouched until the multi-period results are validated.
