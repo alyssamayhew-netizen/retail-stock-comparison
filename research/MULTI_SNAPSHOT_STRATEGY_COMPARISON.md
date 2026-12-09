@@ -42,7 +42,7 @@ The harmonized Overall strategy averaged **+18.23%**, versus **+19.91%** for SPY
 - Debt for SNOA and enterprise value uses short-term borrowings + current maturities + long-term debt. Finance and operating lease liabilities are excluded from the debt measure.
 - EBIT for Earnings Yield, ROC and Altman Z uses filed operating income, or AutoZone's filed operating profit. This is a consistent filing proxy, not authenticated parity with the historical Yahoo EBIT field.
 - Existing NWC/TA, STA, CFOA, BM, MS, MG, share counts, market capitalizations, liabilities and Yahoo adjusted-close returns are retained. The normalized source file flags missing lease capture and inherited preferred-stock assumptions.
-- Percentiles are within the same six current-universe companies. The fixed six-company current-universe sample has survivorship/current-universe bias; four periods are far too few to establish predictive power.
+- Percentiles are within the same six current-universe companies. The fixed six-company current-universe sample has survivorship/current-universe bias; four periods are far too few to establish predictive power. This is not evidence that the factors predict future returns.
 - No transaction costs, slippage, taxes or rebalancing are included. This is research, not investment advice.
 
 See [HARMONIZED_FACTOR_RESULTS.csv](HARMONIZED_FACTOR_RESULTS.csv) for the 24 company/snapshot rows and [HARMONIZED_STRATEGY_COMPARISON.csv](HARMONIZED_STRATEGY_COMPARISON.csv) for exact strategy-period returns.
