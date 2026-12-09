@@ -114,7 +114,8 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - Standardized EBIT for EY, ROC and Altman Z to filed operating income (AutoZone operating profit) across all snapshots. 2025 TGT, HD and COST were changed from mixed EBIT constructions to filed operating income candidates.
 - Recalculated all affected ratios, six-company percentiles, category scores, overall scores and top-three strategy outcomes. Source inputs and the prior values are retained for audit.
 - Added `HARMONIZED_POINT_IN_TIME_INPUTS.csv`, `HARMONIZED_FACTOR_RESULTS.csv`, `HARMONIZED_STRATEGY_COMPARISON.csv`, `HISTORICAL_INPUT_HARMONIZATION.md`, `harmonize_historical_inputs.py` and automated tests.
-- Remaining qualifications: historical Yahoo EBIT parity is not authenticated; finance-lease amounts are not captured for every year; preferred-stock zero is inherited for 2022–2024; other filing and price inputs have not been fully re-audited.
+- Completed filing verification of finance lease current/noncurrent balances and preferred-stock evidence for all 24 selected 10-Ks. See `PREFERRED_STOCK_LEASE_VERIFICATION.md` and `PREFERRED_STOCK_LEASE_VERIFICATION_REGISTER.csv`. All finance lease amounts are captured separately and excluded from ordinary debt; preferred stock remains zero, with presentation-based evidence explicitly flagged for Walmart FY2022 and Home Depot.
+- Remaining qualifications: historical Yahoo EBIT parity is not authenticated; other filing and price inputs have not been fully re-audited.
 - The updated `MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv` and `.md` now show harmonized results; the original pre-harmonization strategy CSV is preserved separately.
 - Back Office, Store and Fitting Room remain unchanged.
 
@@ -125,5 +126,5 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - July 2025 strategy results: Risk LOW/COST/WMT +1.6591%; Valuation TGT/WMT/HD +13.0549%; Quality AZO/HD/LOW -5.9898%; Overall LOW/HD/AZO -5.9898%; SPY +22.0794%.
 - The research validation workflow completed successfully after the July 2024 test correction; its offline test suite includes the 2025 full-factor pilot test.
 - Created `research/MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv` and `.md` to consolidate all four snapshot periods. Added a test for period/strategy coverage and return arithmetic.
-- The four-period summary is descriptive only. Cross-snapshot debt/lease mappings are not fully harmonized, and the 2025 issuer-level EBIT mappings are not uniform. These limitations must be resolved before presenting the four-period comparison as a clean apples-to-apples model validation.
+- The four-period summary is descriptive only. Debt/finance-lease mapping and the preferred-stock evidence have now been harmonized across all four snapshots. The 2025 issuer-level EBIT mappings were standardized to filed operating income/profit. Historical Yahoo EBIT parity and other data limitations remain, so this is not predictive validation.
 - Store, Fitting Room, and Back Office UI remain unchanged; all changes are confined to the research branch.
