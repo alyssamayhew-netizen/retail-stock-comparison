@@ -1,0 +1,7 @@
+ticker,current_pilot_ebit_usd_millions,operating_income_candidate_usd_millions,source_note
+WMT,29348,29348,Filed operating income
+TGT,5672,5566,Filed operating income; current pilot uses explicitly reported EBIT reconciliation
+HD,21727,21526,Filed operating income; current pilot uses reconstructed net earnings plus tax plus interest expense
+LOW,10466,10466,Filed operating income; same as current pilot input
+COST,9909,9285,Filed operating income; current pilot uses pretax income plus gross interest expense
+AZO,3788.708,3788.708,Filed operating profit; same as current pilot input
