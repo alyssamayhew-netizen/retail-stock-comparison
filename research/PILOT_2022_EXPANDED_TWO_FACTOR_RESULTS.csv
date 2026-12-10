@@ -15,7 +15,7 @@ rank,ticker,nwc_to_assets_pct,sta_pct,nwc_percentile,sta_percentile,two_factor_s
 14,AOUT,42.046457,-4.370529,87.857143,59.285714,73.571429,FALSE,-6.813413000,reported annual financial statements
 15,GOLF,24.236877,-6.475205,70.714286,73.571429,72.142857,FALSE,33.746106309,reported annual financial statements
 16,HOUR,13.621620,-15.838260,50.714286,93.571429,72.142857,FALSE,-34.645669624,reported annual financial statements; filing-date screened
-17,TLF,52.325375,-3.231853,94.285714,50.000000,72.142857,FALSE,-9.853244146,reported annual financial statements; historical return from existing adjusted-close panel
+17,TLF,52.325375,-3.231853,94.285714,50.000000,72.142857,FALSE,,reported annual financial statements; historical security traded as TLFA on OTC Link at snapshot after Nasdaq delisting; return-panel mapping under current TLF symbol requires identity verification
 18,GCO,17.801048,-8.003334,62.142857,81.428571,71.785714,FALSE,-46.295172548,reported annual financial statements
 19,BKE,18.269679,-7.290968,63.571429,79.285714,71.428571,FALSE,41.503674642,reported annual financial statements
 20,VRA,38.883693,-3.795411,85.000000,54.285714,69.642857,FALSE,48.858443164,reported annual financial statements
