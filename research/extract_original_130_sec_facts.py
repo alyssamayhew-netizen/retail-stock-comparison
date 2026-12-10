@@ -48,7 +48,7 @@ def get_json(url: str, user_agent: str) -> dict:
     req = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"})
     with urlopen(req, timeout=60) as response:
         raw = response.read()
-        if raw[:2] == b"\\x1f\\x8b":
+        if raw[:2] == bytes((31, 139)):
             raw = gzip.decompress(raw)
         return json.loads(raw.decode("utf-8"))
 
