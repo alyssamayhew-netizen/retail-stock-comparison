@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import date
 
-from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START, PRICE_TICKER_HISTORY)
+from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START, PRICE_TICKER_HISTORY, adjusted_total_return_pct)
 
 
 class US152CoverageAuditTests(unittest.TestCase):
@@ -113,6 +113,16 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertTrue(coverage['total_assets']['present'])
         self.assertEqual(coverage['total_assets']['periods'], 1)
         self.assertTrue(coverage['operating_income']['present'])
+
+    def test_adjusted_total_return_uses_endpoint_ratio(self):
+        self.assertAlmostEqual(adjusted_total_return_pct(100.0, 125.0), 25.0)
+        self.assertAlmostEqual(adjusted_total_return_pct(100.0, 80.0), -20.0)
+
+    def test_adjusted_total_return_rejects_missing_or_nonpositive_prices(self):
+        self.assertIsNone(adjusted_total_return_pct(None, 100.0))
+        self.assertIsNone(adjusted_total_return_pct(100.0, None))
+        self.assertIsNone(adjusted_total_return_pct(0.0, 100.0))
+        self.assertIsNone(adjusted_total_return_pct(100.0, -1.0))
 
     def test_price_session_picker_uses_first_session_on_or_after_date(self):
         dates = [date(2022, 7, 5), date(2022, 7, 6)]
