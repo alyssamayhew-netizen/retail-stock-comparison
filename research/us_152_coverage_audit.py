@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preliminary SEC/XBRL and Yahoo price coverage audit for 152 additional US tickers."""
+"""SEC/XBRL coverage and company-level historical return backtest for 152 additional US tickers."""
 from __future__ import annotations
 import argparse, csv, gzip, json, os, time
 from collections import defaultdict
