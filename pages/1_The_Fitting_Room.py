@@ -110,42 +110,36 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 
-/* FULL-BLEED VELVET DRAPES: hang from the actual viewport edges. */
-.fitting-curtain-valance {
-    width: 100vw;
-    height: 82px;
-    position: relative;
-    margin: 0 0 10px calc(50% - 50vw);
-    overflow: visible;
-    pointer-events: none;
-    z-index: 3;
+/* DRESSING ROOM SIGN + MIRROR: simple, unmistakable fitting-room details. */
+.fitting-room-sign {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: #E5EDE1;
+    border: 1px solid #CBD8C8;
+    border-radius: 18px 18px 0 0;
+    padding: 13px 22px;
+    margin-bottom: -1px;
+    color: #344D3B;
 }
-.fitting-curtain-valance::before,
-.fitting-curtain-valance::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: clamp(175px, 19vw, 285px);
-    height: 132px;
-    background:
-        repeating-linear-gradient(90deg,
-            rgba(255,255,255,0.22) 0px,
-            rgba(255,255,255,0.06) 9px,
-            rgba(20,39,27,0.22) 18px,
-            rgba(255,255,255,0.08) 29px,
-            rgba(20,39,27,0.10) 38px),
-        linear-gradient(180deg, #263F2E 0%, #405B45 48%, #61765D 100%);
-    box-shadow: 0 7px 13px rgba(34,49,37,0.18);
+.fitting-room-sign .sign-copy {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
-.fitting-curtain-valance::before {
-    left: 0;
-    clip-path: polygon(0 0, 100% 0, 100% 72%, 91% 84%, 79% 77%, 67% 91%, 53% 82%, 39% 100%, 25% 85%, 12% 94%, 0 80%);
-    border-radius: 0 0 22% 0;
-}
-.fitting-curtain-valance::after {
-    right: 0;
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 88% 94%, 75% 85%, 61% 100%, 47% 82%, 33% 91%, 21% 77%, 9% 84%, 0 72%);
-    border-radius: 0 0 0 22%;
+.fitting-room-sign .mirror-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 4px solid #526B55;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFFFFF 0%, #DCE9E2 55%, #F8F1E5 100%);
+    box-shadow: inset 0 0 0 2px #F8F6EF, 0 2px 5px rgba(52,77,59,0.12);
+    font-size: 20px;
 }
 .fitting-room-note { color: #526052; }
 
@@ -157,13 +151,12 @@ div[data-testid="stMetric"] {
 # HEADER AND DISCLAIMER
 # ==========================================
 
-st.markdown('<div class="fitting-curtain-valance" aria-hidden="true"></div>', unsafe_allow_html=True)
-
 st.markdown("""
+<div class="fitting-room-sign" aria-hidden="true">
+    <span class="sign-copy">✦ Dressing Room ✦</span>
+    <span class="mirror-mark">🪞</span>
+</div>
 <div class="store-header">
-    <div style="color:#526052;font-size:13px;font-weight:700;letter-spacing:1px;">
-        THE RETAIL STOCK SHOP
-    </div>
     <h1>🪞 The Fitting Room</h1>
     <p>Try before you invest. Explore historical performance and hypothetical outcomes.</p>
 </div>
