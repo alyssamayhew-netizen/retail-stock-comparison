@@ -110,36 +110,83 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 
-/* DRESSING ROOM SIGN + MIRROR: simple, unmistakable fitting-room details. */
-.fitting-room-sign {
+/* LARGE DRESSING-ROOM MIRROR SET INTO THE HEADER. */
+.fitting-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    background: #E5EDE1;
-    border: 1px solid #CBD8C8;
-    border-radius: 18px 18px 0 0;
-    padding: 13px 22px;
-    margin-bottom: -1px;
-    color: #344D3B;
+    gap: 22px;
 }
-.fitting-room-sign .sign-copy {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+.fitting-header-copy { flex: 1; min-width: 0; }
+.fitting-mirror-frame {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 148px;
+    padding: 8px;
+    border: 5px solid #A88768;
+    border-radius: 58px 58px 18px 18px;
+    background: linear-gradient(135deg, #E7D5BE, #B99572);
+    box-shadow: inset 0 0 0 2px #F7EBDD, 0 5px 12px rgba(52,77,59,0.15);
 }
-.fitting-room-sign .mirror-mark {
+.fitting-mirror-glass {
+    width: 100%;
+    height: 100%;
+    border-radius: 44px 44px 10px 10px;
+    border: 2px solid #FFFFFF;
+    background:
+        linear-gradient(115deg, rgba(255,255,255,.82) 0 18%, transparent 19% 57%, rgba(255,255,255,.36) 58% 66%, transparent 67%),
+        linear-gradient(145deg, #F8F3EA, #D8E6DE 58%, #F2DCDD);
+    box-shadow: inset 0 0 14px rgba(68,91,74,.12);
+}
+@media (max-width: 520px) {
+    .fitting-mirror-frame { flex-basis: 76px; width: 76px; height: 108px; }
+}
+/* A little boutique clothing rail used between major sections. */
+.clothing-rail {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border: 4px solid #526B55;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #FFFFFF 0%, #DCE9E2 55%, #F8F1E5 100%);
-    box-shadow: inset 0 0 0 2px #F8F6EF, 0 2px 5px rgba(52,77,59,0.12);
-    font-size: 20px;
+    gap: 7px;
+    padding: 13px 16px 15px;
+    margin: 4px 0 18px;
+    background: linear-gradient(90deg, #F7EFE7, #F8F4EC, #F3E9E8);
+    border: 1px solid #E8DCD1;
+    border-radius: 13px;
+}
+.clothing-rail .rail-rod {
+    height: 4px;
+    flex: 1;
+    background: #A88768;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 rgba(90,66,48,.12);
+}
+.clothing-rail .hanger {
+    position: relative;
+    width: 22px;
+    height: 15px;
+    border-top: 2px solid #526B55;
+    border-left: 2px solid #526B55;
+    border-right: 2px solid #526B55;
+    border-radius: 9px 9px 2px 2px;
+    transform: translateY(5px);
+}
+.clothing-rail .hanger:before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 7px;
+    border: 2px solid #526B55;
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    left: 6px;
+    top: -10px;
+}
+.clothing-rail .rail-label {
+    color: #806B58;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    white-space: nowrap;
+    margin-left: 5px;
 }
 .fitting-room-note { color: #526052; }
 
@@ -152,13 +199,20 @@ div[data-testid="stMetric"] {
 # ==========================================
 
 st.markdown("""
-<div class="fitting-room-sign" aria-hidden="true">
-    <span class="sign-copy">✦ Dressing Room ✦</span>
-    <span class="mirror-mark">🪞</span>
+<div class="store-header fitting-header">
+    <div class="fitting-header-copy">
+        <h1>🪞 The Fitting Room</h1>
+        <p>Try before you invest. Explore historical performance and hypothetical outcomes.</p>
+    </div>
+    <div class="fitting-mirror-frame" aria-hidden="true"><div class="fitting-mirror-glass"></div></div>
 </div>
-<div class="store-header">
-    <h1>🪞 The Fitting Room</h1>
-    <p>Try before you invest. Explore historical performance and hypothetical outcomes.</p>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="clothing-rail" aria-hidden="true">
+    <span class="rail-label">THE LOOK</span>
+    <span class="rail-rod"></span><span class="hanger"></span><span class="hanger"></span><span class="hanger"></span>
+    <span class="rail-rod"></span>
 </div>
 """, unsafe_allow_html=True)
 
