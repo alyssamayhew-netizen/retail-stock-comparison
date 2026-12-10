@@ -122,7 +122,7 @@ All figures below are USD millions (rounded to three decimals); source records p
 | 73 | PTON | 35.11% | 1.13% | 48.57 | -10.30% |
 | 74 | ROST | 23.89% | -0.12% | 48.57 | 57.66% |
 | 75 | IMKTA | 13.34% | -2.80% | 47.14 | -4.22% |
-| 76 | GAP | 8.53% | -4.33% | 46.79 | 13.49% |
+| 76 | GAP | 8.53% | -4.33% | 46.79 | Not validated (historical ticker mapping) |
 | 77 | AZO | -6.58% | -9.29% | 46.79 | 14.99% |
 | 78 | CHWY | -15.40% | -12.73% | 46.79 | 3.25% |
 | 79 | TSCO | 15.26% | -1.82% | 46.79 | 14.64% |
