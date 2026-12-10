@@ -347,6 +347,17 @@ with full_model_tab:
         "by Risk, Valuation, Quality and Overall scores. Each strategy selects its top three. "
         "This is the completed full-model sample currently available here—not yet the full Store universe."
     )
+    with st.expander("A quick guide to the numbers"):
+        st.markdown(
+            """
+            - **Score:** how highly the model rates a company. Higher scores rank better.
+            - **Rank:** the company's position compared with the other companies in this section.
+            - **Top three:** the three highest-ranked companies selected by that strategy.
+            - **One-year return:** how much an investment gained or lost over the following year.
+            - **SPY:** an exchange-traded fund that tracks the S&P 500; used here as a market comparison.
+            - **pp:** percentage points—the difference between two percentage returns.
+            """
+        )
 
     control_one, control_two = st.columns([1, 2])
     with control_one:
@@ -706,7 +717,7 @@ with full_model_tab:
             """
             - Only six companies from the current app universe are included, creating
               survivorship/current-universe bias.
-            - Percentile scores are relative to these six pilot companies, not the full
+            - Percentile scores are relative to these six companies in this historical sample, not the full
               category peer universe used by the live Store.
             - Four annual snapshots are a very small sample and do not establish predictive
               power or statistical significance.
@@ -734,6 +745,13 @@ with two_factor_tab:
         "available by June 2022, then measured the following year's stock returns. "
         "It is not the full ten-factor model shown in the first folder."
     )
+    with st.expander("What makes this strategy different?"):
+        st.markdown(
+            "The first folder uses ten financial measurements grouped into Risk, Valuation "
+            "and Quality. This folder uses only **two** measurements, so it is a separate, "
+            "simpler approach. Its results should not be treated as the performance of the "
+            "full investment model."
+        )
 
     @st.cache_data
     def load_expanded_2022_results():
@@ -832,6 +850,13 @@ with history_tab:
         "the S&P 500. These are historical stock returns—not results from applying the "
         "full ten-factor selection model to every company."
     )
+    with st.expander("What am I looking at?"):
+        st.markdown(
+            "This is a record of what each stock actually returned over a year. It helps "
+            "answer **'What happened to this company's share price?'** It does not answer "
+            "**'Would our full model have chosen this company?'** because historical scores "
+            "from the full model are only available for the smaller sample in the first folder."
+        )
 
     @st.cache_data
     def load_original_130_backtest():
@@ -854,7 +879,7 @@ with history_tab:
     try:
         original_returns, original_audit = load_original_130_backtest()
     except Exception as error:
-        st.error("The original 130-company research files could not be loaded.")
+        st.error("The historical stock-return research files could not be loaded.")
         st.caption(str(error))
         st.stop()
 
@@ -881,7 +906,7 @@ with history_tab:
         {"Workstream": "Historical company and ticker review", "Coverage": "130 / 130", "Status": "Completed"},
         {"Workstream": "Annual stock return records (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
         {"Workstream": "Usable stock return records", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
-        {"Workstream": "Full ten-factor historical scoring", "Coverage": "6 / 130 companies", "Status": "Available for the six-company sample only"},
+        {"Workstream": "Full ten-factor historical scoring", "Coverage": "6 companies", "Status": "Completed for this sample; wider historical scoring is not yet available"},
         {"Workstream": "Separate two-factor strategy", "Coverage": "140-company result set", "Status": "Completed separately"},
     ])
     st.dataframe(progress_table, hide_index=True, use_container_width=True)
