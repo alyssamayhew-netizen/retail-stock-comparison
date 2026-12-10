@@ -116,7 +116,7 @@ All figures below are USD millions (rounded to three decimals); source records p
 | 68 | DBGI | -82.97% | -49.72% | 49.64 | -96.74% |
 | 69 | ESCA | 48.79% | 9.32% | 49.64 | 13.02% |
 | 70 | BARK | 59.79% | 23.97% | 49.64 | 2.22% |
-| 71 | SHOE | 35.50% | 0.86% | 49.64 | 15.69% |
+| 71 | SHOE | 35.50% | 0.86% | 49.64 | Not validated (historical ticker mapping) |
 | 72 | CRI | 36.93% | 2.23% | 49.29 | 10.22% |
 | 73 | PTON | 35.11% | 1.13% | 48.57 | -10.30% |
 | 74 | ROST | 23.89% | -0.12% | 48.57 | 57.66% |
