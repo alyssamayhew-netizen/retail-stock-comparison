@@ -433,6 +433,86 @@ with st.expander("See four-period averages and medians"):
 
 
 # ==========================================
+# COMPANY HISTORY ACROSS ALL FOUR SNAPSHOTS
+# ==========================================
+
+st.divider()
+st.subheader(f"🔎 {COMPANY_LABELS.get(selected_ticker, selected_ticker)} across all four snapshots")
+st.caption(
+    "This view follows the selected company through every historical snapshot. "
+    "Each strategy row shows its score, rank within the six-company pilot, whether "
+    "it would have selected the company, and the subsequent realized return."
+)
+
+company_history_rows = []
+for history_date in sorted(all_results["snapshot_date"].unique()):
+    history_results = all_results.loc[
+        all_results["snapshot_date"] == history_date
+    ].copy()
+    history_company_rows = history_results.loc[
+        history_results["ticker"] == selected_ticker
+    ]
+    if history_company_rows.empty:
+        continue
+    history_company = history_company_rows.iloc[0]
+    history_strategies = all_strategies.loc[
+        all_strategies["snapshot_date"] == history_date
+    ]
+
+    for history_strategy in STRATEGY_OPTIONS:
+        score_column = STRATEGY_SCORE_COLUMNS[history_strategy]
+        ranked_history = history_results.sort_values(
+            [score_column, "ticker"],
+            ascending=[False, True],
+            na_position="last"
+        ).reset_index(drop=True)
+        rank_matches = ranked_history.index[
+            ranked_history["ticker"] == selected_ticker
+        ].tolist()
+        history_rank = rank_matches[0] + 1 if rank_matches else None
+
+        strategy_history_rows = history_strategies.loc[
+            history_strategies["strategy"] == history_strategy
+        ]
+        if strategy_history_rows.empty:
+            continue
+        selected_history_tickers = str(
+            strategy_history_rows.iloc[0]["selected_tickers"]
+        ).split(";")
+        was_selected = selected_ticker in selected_history_tickers
+
+        company_history_rows.append({
+            "Snapshot": history_date[:4],
+            "Strategy": history_strategy,
+            "Score": (
+                f"{float(history_company[score_column]):.2f}/100"
+                if pd.notna(history_company[score_column]) else "—"
+            ),
+            "Rank (of 6)": (
+                f"{history_rank} of 6" if history_rank is not None else "Unranked"
+            ),
+            "Selected in top 3": "Yes" if was_selected else "No",
+            "Actual one-year return": f"{float(history_company['forward_return_pct']):+.2f}%",
+            "SPY return": (
+                f"{float(strategy_history_rows.iloc[0]['spy_return_pct']):+.2f}%"
+            ),
+            "Company vs. SPY": (
+                f"{float(history_company['forward_return_pct']) - float(strategy_history_rows.iloc[0]['spy_return_pct']):+.2f} pp"
+            ),
+        })
+
+company_history = pd.DataFrame(company_history_rows)
+if not company_history.empty:
+    st.dataframe(
+        company_history,
+        hide_index=True,
+        use_container_width=True
+    )
+else:
+    st.warning("No historical company observations were available for this selection.")
+
+
+# ==========================================
 # METHODOLOGY AND LIMITATIONS
 # ==========================================
 
