@@ -1,0 +1,5 @@
+strategy,selected_tickers,portfolio_return_pct,benchmark_ticker,benchmark_return_pct,difference_vs_spy_pp,weight_per_stock_pct
+Risk,TGT;AZO;HD,12.35326818,SPY,24.60125106,-12.24798288,33.33333333
+Valuation,COST;AZO;LOW,24.01933741,SPY,24.60125106,-0.58191365,33.33333333
+Quality,TGT;COST;WMT,34.14471737,SPY,24.60125106,9.54346631,33.33333333
+Overall,TGT;COST;WMT,34.14471737,SPY,24.60125106,9.54346631,33.33333333

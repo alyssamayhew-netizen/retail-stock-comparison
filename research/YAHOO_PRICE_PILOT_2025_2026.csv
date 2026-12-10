@@ -1,0 +1,8 @@
+ticker,requested_start_date,observed_start_date,start_close,start_adjusted_close,requested_end_date,observed_end_date,end_close,end_adjusted_close,adjusted_return_pct,daily_rows,dividend_events,dividend_amount_sum_usd_per_share,split_events,return_convention,source
+WMT,2025-07-01,2025-07-01,98.239998,97.192757,2026-07-01,2026-07-01,108.82,108.560104,11.6957,259,4,0.966,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+TGT,2025-07-01,2025-07-01,103.849998,98.047218,2026-07-01,2026-07-01,130.289993,128.393494,30.9507,259,4,4.56,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+HD,2025-07-01,2025-07-01,373.160004,358.476990,2026-07-01,2026-07-01,350.839996,345.996185,-3.4816,259,4,9.26,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+LOW,2025-07-01,2025-07-01,228.639999,221.449112,2026-07-01,2026-07-01,221.919998,219.168243,-1.0300,259,4,4.8,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+COST,2025-07-01,2025-07-01,985.960022,950.731873,2026-07-01,2026-07-01,924.669983,896.650757,-5.6884,259,4,5.37,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+AZO,2025-07-01,2025-07-01,3718.590088,3718.590088,2026-07-01,2026-07-01,3218.149902,3218.149902,-13.4578,259,0,0.0,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0
+SPY,2025-07-01,2025-07-01,617.650024,609.368164,2026-07-01,2026-07-01,745.760010,743.912720,22.0794,259,4,7.525,0,Yahoo Adj Close ratio (split- and dividend-adjusted),Yahoo Finance via yfinance 1.8.0

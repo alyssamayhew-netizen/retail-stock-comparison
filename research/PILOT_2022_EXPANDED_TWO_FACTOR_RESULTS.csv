@@ -1,0 +1,141 @@
+rank,ticker,nwc_to_assets_pct,sta_pct,nwc_percentile,sta_percentile,two_factor_score,selected_top_three,forward_return_pct,input_basis
+1,FIGS,74.080276,-24.376185,99.285714,96.428571,97.857143,TRUE,-14.179103000,reported annual financial statements
+2,RENT,43.776536,-37.877095,90.000000,97.857143,93.928571,TRUE,-34.405147000,reported annual financial statements
+3,DIBS,74.732385,-8.614645,100.000000,84.285714,92.142857,TRUE,-33.101044124,reported annual financial statements; historical return from existing adjusted-close panel
+4,BRLT,51.966877,-9.103894,93.571429,86.428571,90.000000,FALSE,-11.946905961,reported annual financial statements; filing-date screened
+5,SONO,42.271014,-8.309683,88.571429,82.857143,85.714286,FALSE,-9.375001663,reported annual financial statements
+6,RMCF,36.034077,-11.903871,80.714286,90.000000,85.357143,FALSE,-22.962965789,reported annual financial statements
+7,TDUP,38.522723,-7.808750,84.285714,80.000000,82.142857,FALSE,-1.960782480,reported annual financial statements
+8,MOV,52.869042,-5.025882,95.714286,65.000000,80.357143,FALSE,-3.645045656,reported annual financial statements
+9,DLTH,20.662399,-12.109592,67.142857,90.714286,78.928571,FALSE,-34.850050248,reported annual financial statements; historical return from existing adjusted-close panel
+10,UAA,37.787485,-6.105887,83.571429,72.142857,77.857143,FALSE,-13.529412887,reported annual financial statements
+11,W,17.396061,-11.838074,60.714286,89.285714,75.000000,FALSE,50.728150968,reported annual financial statements
+12,GROV,39.303897,-4.826467,85.714286,62.857143,74.285714,FALSE,-91.720930000,reported annual financial statements
+13,ATER,13.117326,-61.885703,48.571429,99.285714,73.928571,FALSE,-76.880734350,reported annual financial statements; historical return from existing adjusted-close panel
+14,AOUT,42.046457,-4.370529,87.857143,59.285714,73.571429,FALSE,-6.813413000,reported annual financial statements
+15,GOLF,24.236877,-6.475205,70.714286,73.571429,72.142857,FALSE,33.746106309,reported annual financial statements
+16,HOUR,13.621620,-15.838260,50.714286,93.571429,72.142857,FALSE,-34.645669624,reported annual financial statements; filing-date screened
+17,TLF,52.325375,-3.231853,94.285714,50.000000,72.142857,FALSE,,reported annual financial statements; historical security traded as TLFA on OTC Link at snapshot after Nasdaq delisting; return-panel mapping under current TLF symbol requires identity verification
+18,GCO,17.801048,-8.003334,62.142857,81.428571,71.785714,FALSE,-46.295172548,reported annual financial statements
+19,BKE,18.269679,-7.290968,63.571429,79.285714,71.428571,FALSE,41.503674642,reported annual financial statements
+20,VRA,38.883693,-3.795411,85.000000,54.285714,69.642857,FALSE,48.858443164,reported annual financial statements
+21,TPR,23.257062,-5.839616,68.571429,69.285714,68.928571,FALSE,45.667266495,reported annual financial statements
+22,SBH,25.242735,-4.987545,72.142857,64.285714,68.214286,FALSE,3.297606057,reported annual financial statements
+23,GIFT,8.935038,-148.719275,35.714286,100.000000,67.857143,FALSE,,reported annual financial statements; historical security traded as RSTN on OTCQB at snapshot; price-panel mapping under current GIFT symbol requires identity verification
+24,CPNG,10.327877,-13.099210,41.428571,92.857143,67.142857,FALSE,15.292554000,reported annual financial statements
+25,HOFT,45.594152,-1.999952,91.428571,41.428571,66.428571,FALSE,28.032862809,reported annual financial statements
+26,ETD,10.446765,-10.231615,42.142857,88.571429,65.357143,FALSE,49.791221193,reported annual financial statements
+27,WMK,17.087949,-6.221489,57.857143,72.857143,65.357143,FALSE,-10.816601218,reported annual financial statements
+28,KSS,11.538462,-8.854789,45.000000,85.000000,65.000000,FALSE,-7.371348000,reported annual financial statements
+29,TTC,18.805847,-4.958517,64.285714,63.571429,63.928571,FALSE,32.304415708,reported annual financial statements
+30,EZPW,35.975140,-2.985687,80.000000,46.428571,63.214286,FALSE,9.424081188,reported annual financial statements
+31,HNST,60.645935,-0.192592,97.857143,28.571429,63.214286,FALSE,-42.295081378,reported annual financial statements
+32,LVLU,5.226937,-21.842041,27.857143,95.000000,61.428571,FALSE,-76.181818644,reported annual financial statements; filing-date screened
+33,ETSY,18.944394,-4.124527,65.714286,56.428571,61.071429,FALSE,7.004140000,reported annual financial statements
+34,BBWI,28.526386,-2.638566,73.571429,44.285714,58.928571,FALSE,38.921321000,reported annual financial statements
+35,BNED,10.945049,-6.534254,43.571429,74.285714,58.928571,FALSE,-45.084745709,reported annual financial statements; filing-date screened
+36,COLM,46.742327,-0.009716,92.142857,25.714286,58.928571,FALSE,9.365855000,reported annual financial statements
+37,PETS,66.809589,1.475734,98.571429,18.571429,58.571429,FALSE,-25.407499189,reported annual financial statements
+38,LE,18.860755,-3.588538,65.000000,51.428571,58.214286,FALSE,-31.968638901,reported annual financial statements
+39,LAD,10.141833,-6.589276,39.285714,75.714286,57.500000,FALSE,9.682306610,reported annual financial statements
+40,ZUMZ,30.534378,-1.816796,76.428571,38.571429,57.500000,FALSE,-31.884630048,reported annual financial statements
+41,CATO,17.598451,-3.620264,61.428571,52.142857,56.785714,FALSE,-22.854170000,reported annual financial statements
+42,WSM,11.938032,-5.292480,45.714286,67.142857,56.428571,FALSE,15.593820132,reported annual financial statements
+43,FLWS,12.456916,-5.074679,47.142857,65.714286,56.428571,FALSE,-16.579771922,reported annual financial statements
+44,GPI,2.132396,-12.305632,20.714286,91.428571,56.071429,FALSE,50.784703000,reported annual financial statements
+45,PRTS,30.512969,-1.423922,75.714286,35.714286,55.714286,FALSE,-42.011020167,reported annual financial statements
+46,FCFS,19.214394,-2.564740,66.428571,43.571429,55.000000,FALSE,35.619563674,reported annual financial statements
+47,M,7.629335,-7.288232,31.428571,78.571429,55.000000,FALSE,-4.961391000,reported annual financial statements
+48,RUSHA,10.286935,-5.799113,40.357143,68.214286,54.285714,FALSE,27.306827368,reported annual financial statements; historical return from existing adjusted-close panel
+49,RUSHB,10.286935,-5.799113,40.357143,68.214286,54.285714,FALSE,33.982627961,reported annual financial statements
+50,JOUT,52.454519,3.716963,95.000000,13.571429,54.285714,FALSE,1.096653571,reported annual financial statements
+51,DKS,26.477127,-1.072821,72.857143,33.571429,53.214286,FALSE,75.536709000,reported annual financial statements
+52,ABG,4.141154,-7.888686,25.000000,80.714286,52.857143,FALSE,37.978992000,reported annual financial statements
+53,RH,36.597689,0.477071,81.428571,24.285714,52.857143,FALSE,50.335302733,reported annual financial statements
+54,MUSA,2.284966,-8.411146,22.142857,83.571429,52.857143,FALSE,31.757117000,reported annual financial statements
+55,BURL,8.463162,-5.985178,34.285714,70.714286,52.500000,FALSE,15.231887000,reported annual financial statements
+56,RVLV,58.204087,7.811404,96.428571,7.857143,52.142857,FALSE,-36.532628000,reported annual financial statements
+57,JILL,-3.429686,-22.826652,7.857143,95.714286,51.785714,FALSE,16.995609203,reported annual financial statements
+58,FNKO,17.321600,-2.016324,60.000000,42.142857,51.071429,FALSE,-52.908935921,reported annual financial statements
+59,SGC,40.010420,2.628417,86.428571,15.714286,51.071429,FALSE,-44.509614807,reported annual financial statements
+60,WEYS,44.178458,5.100714,90.714286,11.428571,51.071429,FALSE,9.922073367,reported annual financial statements; historical return from existing adjusted-close panel
+61,SFIX,35.828769,0.830008,79.285714,22.142857,50.714286,FALSE,-13.673470679,reported annual financial statements
+62,GRWG,36.969073,1.660433,82.857143,17.857143,50.357143,FALSE,-5.277046166,reported annual financial statements; historical return from existing adjusted-close panel
+63,ONEW,7.397580,-5.968521,30.714286,70.000000,50.357143,FALSE,9.054997132,reported annual financial statements
+64,ARHS,-5.666184,-18.636263,6.428571,94.285714,50.357143,FALSE,133.780775864,reported annual financial statements
+65,CURV,-13.152441,-26.130292,2.857143,97.142857,50.000000,FALSE,-33.096928819,reported annual financial statements; historical return from existing adjusted-close panel
+66,LEVI,14.241918,-3.114608,51.428571,48.571429,50.000000,FALSE,-7.361222354,reported annual financial statements
+67,DXLG,3.763779,-6.725295,23.571429,76.428571,50.000000,FALSE,47.953211401,reported annual financial statements
+68,DBGI,-82.967647,-49.717656,0.714286,98.571429,49.642857,FALSE,-96.737623762,reported annual financial statements; filing-date screened
+69,ESCA,48.793874,9.319375,92.857143,6.428571,49.642857,FALSE,13.020284683,reported annual financial statements; filing-date screened
+70,BARK,59.791366,23.968751,97.142857,2.142857,49.642857,FALSE,2.222224000,reported annual financial statements
+71,SHOE,35.496341,0.860311,78.571429,20.714286,49.642857,FALSE,,reported annual financial statements; historical security traded as SCVL on Nasdaq at snapshot; return-panel mapping under current SHOE symbol requires identity verification
+72,CRI,36.932104,2.232809,82.142857,16.428571,49.285714,FALSE,10.222679000,reported annual financial statements
+73,PTON,35.114589,1.130284,77.857143,19.285714,48.571429,FALSE,-10.295734000,reported annual financial statements
+74,ROST,23.886993,-0.119206,70.000000,27.142857,48.571429,FALSE,57.659746000,reported annual financial statements
+75,IMKTA,13.344756,-2.802557,49.285714,45.000000,47.142857,FALSE,-4.219672840,reported annual financial statements
+76,GAP,8.525978,-4.333516,35.000000,58.571429,46.785714,FALSE,,reported annual financial statements; historical security traded as GPS on NYSE at snapshot; return-panel mapping under current GAP symbol requires identity verification
+77,AZO,-6.575075,-9.287755,5.714286,87.857143,46.785714,FALSE,14.986036000,reported annual financial statements
+78,CHWY,-15.402863,-12.728678,1.428571,92.142857,46.785714,FALSE,3.253571000,reported annual financial statements
+79,TSCO,15.263637,-1.822808,54.285714,39.285714,46.785714,FALSE,14.642153000,reported annual financial statements
+80,FLXS,43.395591,18.781652,89.285714,2.857143,46.071429,FALSE,11.083613000,reported annual financial statements
+81,AAP,8.981058,-4.068767,36.428571,55.714286,46.071429,FALSE,-57.818926000,reported annual financial statements
+82,ELA,41.456089,12.222271,87.142857,5.000000,46.071429,FALSE,0.283687665,reported annual financial statements; filing-date screened
+83,KR,-8.452512,-9.216477,5.000000,87.142857,46.071429,FALSE,0.755258000,reported annual financial statements
+84,ACI,0.063649,-6.733990,14.285714,77.142857,45.714286,FALSE,8.215859854,reported annual financial statements
+85,CASY,-3.262837,-8.154250,9.285714,82.142857,45.714286,FALSE,31.250479000,reported annual financial statements
+86,COST,0.107984,-6.544847,15.000000,75.000000,45.000000,FALSE,12.201860000,reported annual financial statements
+87,DRVN,5.129948,-4.682836,27.142857,62.142857,44.642857,FALSE,-4.183053647,reported annual financial statements
+88,LOVE,28.628905,3.197705,75.000000,14.285714,44.642857,FALSE,-8.014061953,reported annual financial statements; filing-date screened
+89,ORLY,-11.693722,-8.897099,3.571429,85.714286,44.642857,FALSE,48.893220000,reported annual financial statements
+90,ARKO,9.352933,-3.390710,37.142857,50.714286,43.928571,FALSE,-1.159057881,reported annual financial statements
+91,TLYS,18.186770,0.167782,62.857143,25.000000,43.928571,FALSE,-0.702243184,reported annual financial statements
+92,GO,7.672424,-3.868331,32.142857,55.000000,43.571429,FALSE,-30.206895000,reported annual financial statements
+93,YETI,33.424483,6.027378,77.142857,9.285714,43.214286,FALSE,-12.872845164,reported annual financial statements
+94,ANF,16.755248,-0.262494,56.428571,29.285714,42.857143,FALSE,117.054716000,reported annual financial statements
+95,HVT,14.378761,-0.938233,52.857143,32.857143,42.857143,FALSE,36.212817000,reported annual financial statements
+96,CLAR,24.367905,4.177884,71.428571,12.142857,41.785714,FALSE,-53.096621456,reported annual financial statements; historical return from existing adjusted-close panel
+97,NGVC,0.283172,-5.083204,16.428571,66.428571,41.428571,FALSE,-22.221376693,reported annual financial statements
+98,BJ,-8.562958,-7.144304,4.285714,77.857143,41.071429,FALSE,-1.241554000,reported annual financial statements
+99,FIVE,11.034279,-1.704658,44.285714,37.142857,40.714286,FALSE,72.997615000,reported annual financial statements
+100,PLBY,2.255061,-4.376063,21.428571,60.000000,40.714286,FALSE,-71.019108413,reported annual financial statements
+101,VLGEA,4.951946,-3.678049,26.428571,52.857143,39.642857,FALSE,4.187930360,reported annual financial statements
+102,OLLI,23.505049,5.700416,69.285714,10.000000,39.642857,FALSE,-1.565307000,reported annual financial statements
+103,MNRO,-4.085792,-5.994992,7.142857,71.428571,39.285714,FALSE,-3.576121283,reported annual financial statements
+104,SFM,1.855657,-4.127173,20.000000,57.142857,38.571429,FALSE,42.651631000,reported annual financial statements
+105,CVNA,28.538845,32.886671,74.285714,1.428571,37.857143,FALSE,17.969816000,reported annual financial statements
+106,LIVE,15.977293,0.863803,55.714286,20.000000,37.857143,FALSE,3.391161996,reported annual financial statements; filing-date screened
+107,ASO,12.838489,-0.041091,47.857143,26.428571,37.142857,FALSE,54.700709000,reported annual financial statements
+108,BBY,-0.771252,-4.558958,12.857143,61.428571,37.142857,FALSE,28.969481000,reported annual financial statements
+109,PSMT,9.593912,-1.700502,37.857143,36.428571,37.142857,FALSE,3.051789895,reported annual financial statements
+110,AMZN,4.592568,-3.082399,25.714286,47.857143,36.785714,FALSE,18.857251000,reported annual financial statements
+111,LOW,0.878136,-3.743280,17.857143,53.571429,35.714286,FALSE,29.344241000,reported annual financial statements
+112,SPWH,21.778270,15.476914,67.857143,3.571429,35.714286,FALSE,-43.027890319,reported annual financial statements; filing-date screened
+113,WMT,-2.576574,-4.182390,11.428571,57.857143,34.642857,FALSE,31.085371000,reported annual financial statements
+114,CVS,-3.347225,-4.449375,8.571429,60.714286,34.642857,FALSE,-23.705362000,reported annual financial statements
+115,AEO,14.631773,3.062290,53.571429,15.000000,34.285714,FALSE,9.215313000,reported annual financial statements
+116,WHR,5.841755,-1.824008,28.571429,40.000000,34.285714,FALSE,-0.620985000,reported annual financial statements
+117,URBN,8.025485,-1.284583,33.571429,34.285714,33.928571,FALSE,76.915017000,reported annual financial statements
+118,BOOT,17.115651,8.633210,59.285714,7.142857,33.214286,FALSE,24.441851000,reported annual financial statements
+119,BSET,10.924679,0.825072,42.857143,22.857143,32.857143,FALSE,-15.541782065,reported annual financial statements
+120,DBI,7.708547,-0.841245,32.857143,32.142857,32.500000,FALSE,-16.797383195,reported annual financial statements
+121,LZB,14.289559,3.795063,52.142857,12.857143,32.500000,FALSE,19.728835561,reported annual financial statements
+122,KMX,17.092368,14.050839,58.571429,4.285714,31.428571,FALSE,-11.341313000,reported annual financial statements
+123,TGT,-0.323354,-3.120180,13.571429,49.285714,31.428571,FALSE,-2.835208000,reported annual financial statements
+124,WOOF,0.271440,-3.053429,15.714286,47.142857,31.428571,FALSE,-41.363336479,reported annual financial statements
+125,TJX,9.804336,0.793406,38.571429,23.571429,31.071429,FALSE,52.867604000,reported annual financial statements
+126,CTRN,1.082854,-2.548178,18.571429,42.857143,30.714286,FALSE,-22.140061780,reported annual financial statements
+127,CWH,15.677227,11.161192,55.000000,5.714286,30.357143,FALSE,49.263234000,reported annual financial statements
+128,PRPL,13.617445,5.412548,50.000000,10.714286,30.357143,FALSE,-10.066054549,reported annual financial statements; historical return from existing adjusted-close panel
+129,DLTR,6.595218,-0.476940,30.000000,30.000000,30.000000,FALSE,-5.631281000,reported annual financial statements
+130,FND,6.468768,-0.485486,29.285714,30.714286,30.000000,FALSE,60.104656000,reported annual financial statements
+131,GT,3.359499,-1.317634,22.857143,35.000000,28.928571,FALSE,26.919516507,reported annual financial statements
+132,EBAY,16.859461,41.128972,57.142857,0.714286,28.928571,FALSE,7.738264989,reported annual financial statements
+133,DG,1.232504,-1.772220,19.285714,37.857143,28.571429,FALSE,-30.254043000,reported annual financial statements
+134,AN,-2.774051,-2.847847,10.714286,45.714286,28.214286,FALSE,45.030919000,reported annual financial statements
+135,BBW,12.246737,7.204758,46.428571,8.571429,27.500000,FALSE,45.772298000,reported annual financial statements
+136,SHW,-3.221608,-1.839674,10.000000,40.714286,25.357143,FALSE,13.443937721,reported annual financial statements
+137,SAH,3.867259,0.856264,24.285714,21.428571,22.857143,FALSE,32.837423707,reported annual financial statements
+138,HD,0.503645,-0.191997,17.142857,27.857143,22.500000,FALSE,14.117978000,reported annual financial statements
+139,PAG,-1.479435,-0.737489,12.142857,31.428571,21.785714,FALSE,59.418275000,reported annual financial statements
+140,SGU,-14.405707,2.208785,2.142857,17.142857,9.642857,FALSE,48.753450000,reported annual financial statements

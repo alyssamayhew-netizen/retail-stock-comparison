@@ -1,0 +1,5 @@
+ticker,fiscal_year,period_end,source_10k_filing_date,source_10k_url,total_revenue_usd_millions,cost_of_revenue_usd_millions,yahoo_equivalent_gross_profit_usd_millions,operating_cash_flow_usd_millions,capital_expenditures_usd_millions,free_cash_flow_usd_millions,gross_margin,notes
+LOW,2021,2022-01-28,2022-03-21,https://www.sec.gov/Archives/edgar/data/60667/000006066722000038/low-20220128.htm,96250,64194,32056,10113,1853,8260,0.333049350649,"FY2021 10-K; reported values in USD millions."
+LOW,2020,2021-01-29,2022-03-21,https://www.sec.gov/Archives/edgar/data/60667/000006066722000038/low-20220128.htm,89597,60025,29572,11049,1791,9258,0.330055693829,"FY2020 comparative in FY2021 10-K."
+LOW,2019,2020-01-31,2022-03-21,https://www.sec.gov/Archives/edgar/data/60667/000006066722000038/low-20220128.htm,72148,49205,22943,4296,1484,2812,0.317999112935,"FY2019 comparative in FY2021 10-K."
+LOW,2018,2019-02-01,2021-03-22,https://www.sec.gov/Archives/edgar/data/60667/000006066721000026/low-20210129.htm,71309,48401,22908,6193,1174,5019,0.321249772119,"FY2018 comparative in FY2020 10-K; cash flow history sourced from prior annual filing."

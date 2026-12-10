@@ -1,0 +1,70 @@
+name: Research data validation
+
+on:
+  push:
+    branches:
+      - research/sec-pit-diagnostics
+    paths:
+      - "research/**"
+      - "pages/**"
+      - "app.py"
+      - ".github/workflows/research-tests.yml"
+  pull_request:
+    paths:
+      - "research/**"
+      - "pages/**"
+      - "app.py"
+      - ".github/workflows/research-tests.yml"
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependency
+        run: python -m pip install --upgrade pandas pyarrow yfinance
+      - name: Check Streamlit page syntax
+        run: python -m py_compile app.py pages/0_The_Store.py pages/1_The_Fitting_Room.py pages/2_The_Back_Office.py
+      - name: Retrieve July 2022 six-stock universe and SPY adjusted-price endpoints
+        run: python research/historical_price_endpoints.py
+      - name: Retrieve July 2023 six-stock universe and SPY adjusted-price endpoints
+        run: python research/historical_price_endpoints_2023.py
+      - name: Retrieve July 2024 six-stock universe and SPY adjusted-price endpoints
+        run: python research/historical_price_endpoints_2024.py
+      - name: Run offline research tests
+        run: python -m unittest discover -s research/tests -v
+      - name: Generate EBIT mapping sensitivity outputs
+        run: python research/yahoo_ebit_mapping_sensitivity.py
+      - name: Upload EBIT mapping sensitivity outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebit-mapping-sensitivity
+          path: |
+            research/PILOT_2025_EBIT_MAPPING_SENSITIVITY_RESULTS.csv
+            research/PILOT_2025_EBIT_MAPPING_SENSITIVITY.md
+      - name: Upload July 2024 historical adjusted-price data
+        uses: actions/upload-artifact@v4
+        with:
+          name: july-2024-historical-adjusted-prices
+          path: |
+            research/PILOT_2024_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv
+            research/PILOT_2024_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv
+      - name: Upload July 2023 historical adjusted-price data
+        uses: actions/upload-artifact@v4
+        with:
+          name: july-2023-historical-adjusted-prices
+          path: |
+            research/PILOT_2023_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv
+            research/PILOT_2023_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv
+      - name: Upload historical adjusted-price data
+        uses: actions/upload-artifact@v4
+        with:
+          name: july-2022-historical-adjusted-prices
+          path: |
+            research/PILOT_2022_DAILY_ADJUSTED_PRICES_SIX_STOCKS_SPY.csv
+            research/PILOT_2022_PRICE_ENDPOINTS_SIX_STOCKS_SPY.csv

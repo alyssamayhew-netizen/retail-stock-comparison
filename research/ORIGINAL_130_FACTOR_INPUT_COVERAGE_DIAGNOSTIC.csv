@@ -1,0 +1,20 @@
+input_group,candidate_tag_coverage_rows,original_130_snapshot_rows,coverage_pct,interpretation
+net_income,495,496,99.8,Candidate tag presence only; values and period selection not yet validated.
+operating_cash_flow,492,496,99.2,Candidate tag presence only; values and period selection not yet validated.
+capex,488,496,98.4,Candidate tag presence only; capex concept mapping still requires review.
+gross_profit,427,496,86.1,Candidate tag presence only; gross profit/revenue period matching still requires review.
+revenue,494,496,99.6,Candidate tag presence only; values and period selection not yet validated.
+operating_income,461,496,92.9,Candidate EBIT proxy only; not automatically equivalent to EBIT.
+current_assets,495,496,99.8,Candidate tag presence only; balance-sheet classification requires review.
+current_liabilities,495,496,99.8,Candidate tag presence only; balance-sheet classification requires review.
+total_assets,495,496,99.8,Candidate tag presence only; instant-period selection requires review.
+cash,493,496,99.4,Candidate tag presence only; cash/restricted-cash definition requires review.
+short_term_investments,162,496,32.7,Frequently absent; may affect cash-like asset and enterprise-value reconstruction.
+retained_earnings,491,496,99.0,Candidate tag presence only; definition is not a substitute for total equity.
+equity,491,496,99.0,Candidate tag presence only; minority interest/preferred stock treatment requires review.
+minority_interest,143,496,28.8,"Frequently absent; absence may mean zero, a different presentation, or no standard tag."
+preferred_stock,282,496,56.9,Presence is not proof of a positive balance; inspect values and context.
+net_ppe,486,496,98.0,"Candidate tag presence only; net property, plant and equipment mapping requires review."
+current_debt,352,496,71.0,Candidate tag presence only; debt tag alternatives and current maturities require review.
+long_term_debt,400,496,80.6,Candidate tag presence only; debt tag alternatives and leases require review.
+total_liabilities,355,496,71.6,Candidate tag presence only; use only if formula definition calls for total liabilities.

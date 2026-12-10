@@ -1,0 +1,20 @@
+ticker,company,category_universe,country,pilot_role
+AZO,AutoZone Inc. Common Stock,Automotive & Auto Parts,United States,Established auto-parts retailer
+AAP,Advance Auto Parts Inc.,Automotive & Auto Parts,United States,Established auto-parts retailer
+ANF,Abercrombie & Fitch Company Common Stock,Clothing & Apparel,United States,Apparel retailer
+AEO,American Eagle Outfitters Inc. Common Stock,Clothing & Apparel,United States,Apparel retailer
+BBY,Best Buy Co. Inc. Common Stock,Electronics & Appliances,United States,Electronics retailer
+WHR,Whirlpool Corporation Common Stock,Electronics & Appliances,United States,Appliance retailer
+WMT,Walmart Inc. Common Stock,General Merchandise & Discount,United States,Large general merchandise retailer
+TGT,Target Corporation Common Stock,General Merchandise & Discount,United States,Large general merchandise retailer
+COST,Costco Wholesale Corporation Common Stock,General Merchandise & Discount,United States,Membership warehouse retailer
+KR,Kroger Company (The) Common Stock,Grocery & Convenience,United States,Grocery retailer
+ACI,Albertsons Companies Inc. Class A Common Stock,Grocery & Convenience,United States,Grocery retailer; shorter public trading history
+HD,Home Depot Inc. (The) Common Stock,"Home, Furniture & Building",United States,Home improvement retailer
+LOW,Lowe's Companies Inc. Common Stock,"Home, Furniture & Building",United States,Home improvement retailer
+AMZN,Amazon.com Inc. Common Stock,Online & Other Retail,United States,Large online and marketplace retailer
+ETSY,Etsy,Online & Other Retail,United States,Online marketplace; shorter public trading history
+CVS,CVS Health Corporation Common Stock,Pharmacy & Drugstores,United States,Pharmacy retailer
+PETS,PetMed Express Inc. Common Stock,Pharmacy & Drugstores,United States,Online pet pharmacy; small-cap contrast
+ASO,Academy Sports and Outdoors Inc. Common Stock,Specialty Retail,United States,Sporting goods retailer; shorter public trading history
+FLWS,1-800-FLOWERS.COM Inc. Common Stock,Specialty Retail,United States,Specialty ecommerce retailer

@@ -1,0 +1,57 @@
+name: Original 130 SEC point-in-time input extraction
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/sec-pit-diagnostics
+    paths:
+      - "research/extract_original_130_sec_facts.py"
+      - "research/review_original_130_sec_facts.py"
+      - "research/sec_fact_selection.py"
+      - "research/POINT_IN_TIME_FILING_DATE_AUDIT.csv"
+      - "research/us_152_coverage_audit/US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv"
+      - ".github/workflows/original-130-sec-input-extraction.yml"
+
+concurrency:
+  group: original-130-sec-input-extraction
+  cancel-in-progress: true
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check SEC contact secret
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "Missing repository Actions secret SEC_USER_AGENT."
+            exit 1
+          fi
+      - name: Extract point-in-time facts
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python research/extract_original_130_sec_facts.py
+      - name: Install review dependency
+        run: python -m pip install pandas
+      - name: Select annual candidates and flag quality issues
+        run: python research/review_original_130_sec_facts.py
+      - name: Upload extracted and reviewed facts
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-130-sec-point-in-time-facts
+          path: |
+            research/ORIGINAL_130_SEC_POINT_IN_TIME_FACTS.csv
+            research/ORIGINAL_130_SEC_SELECTED_ANNUAL_INPUT_CANDIDATES.csv
+            research/ORIGINAL_130_SEC_SELECTED_INPUT_COVERAGE.csv
+          if-no-files-found: error
+          retention-days: 30

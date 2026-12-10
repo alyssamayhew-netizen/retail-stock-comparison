@@ -1,0 +1,5 @@
+ticker,fiscal_year,period_end,source_10k_filing_date,source_10k_url,total_revenue_usd_millions,cost_of_revenue_usd_millions,yahoo_equivalent_gross_profit_usd_millions,operating_cash_flow_usd_millions,capital_expenditures_usd_millions,free_cash_flow_usd_millions,gross_margin,notes
+HD,2022,2023-01-29,2023-03-15,https://www.sec.gov/Archives/edgar/data/354950/000035495023000059/hd-20230129.htm,157403,104625,52778,14615,3119,11496,0.3353049179494673,FY2022 10-K; gross profit is reported directly and FCF equals operating cash flow less capital expenditures
+HD,2021,2022-01-30,2023-03-15,https://www.sec.gov/Archives/edgar/data/354950/000035495023000059/hd-20230129.htm,151157,100325,50832,16571,2566,14005,0.336286113114,FY2021 comparative in FY2022 10-K
+HD,2020,2021-01-31,2023-03-15,https://www.sec.gov/Archives/edgar/data/354950/000035495023000059/hd-20230129.htm,132110,87257,44853,18839,2463,16376,0.339512527439,FY2020 comparative in FY2022 10-K
+HD,2019,2020-02-02,2022-03-23,https://www.sec.gov/Archives/edgar/data/354950/000035495022000070/hd-20220130.htm,110225,72653,37572,13687,2678,11009,0.340866409617,FY2019 comparative in FY2021 10-K

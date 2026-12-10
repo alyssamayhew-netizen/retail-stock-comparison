@@ -1,0 +1,7 @@
+ticker,snapshot_date,shares_as_of_date,shares_outstanding,share_source_10q_url,price_date,close_usd,common_stock_equity_usd_millions,equity_source_10k_url
+WMT,2025-07-01,2025-06-04,7980418164,https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/wmt-20250430.htm,2025-07-01,98.239998,91013,https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm
+TGT,2025-07-01,2025-05-23,454365901,https://www.sec.gov/Archives/edgar/data/27419/000002741925000101/tgt-20250503.htm,2025-07-01,103.849998,14666,https://www.sec.gov/Archives/edgar/data/27419/000002741925000018/tgt-20250201.htm
+HD,2025-07-01,2025-05-20,994927985,https://www.sec.gov/Archives/edgar/data/354950/000035495025000165/hd-20250504.htm,2025-07-01,373.160004,6640,https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm
+LOW,2025-07-01,2025-05-27,560437659,https://www.sec.gov/Archives/edgar/data/60667/000006066725000104/low-20250502.htm,2025-07-01,228.639999,-14231,https://www.sec.gov/Archives/edgar/data/60667/000006066725000049/low-20250131.htm
+COST,2025-07-01,2025-05-28,443477086,https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm,2025-07-01,985.960022,23622,https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm
+AZO,2025-07-01,2025-06-06,16728714,https://www.sec.gov/Archives/edgar/data/866787/000155837025008618/azo-20250510x10q.htm,2025-07-01,3718.590088,-4749.614,https://www.sec.gov/Archives/edgar/data/866787/000155837024013758/azo-20240831x10k.htm
