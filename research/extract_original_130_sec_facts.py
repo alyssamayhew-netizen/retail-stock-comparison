@@ -98,8 +98,18 @@ def main() -> int:
                 for tag in tags:
                     source_facts = facts_root.get("dei", {}) if kind == "dei_instant" else facts
                     concept = source_facts.get(tag, {})
-                    usd_rows = concept.get("units", {}).get("USD", [])
-                    eligible = select_asof_facts(usd_rows, snapshot, duration=(kind == "duration"))
+                    # DEI shares-outstanding facts use a "shares" unit, not USD.
+                    # Preserve their native unit while applying the same filing-date
+                    # and instant-period point-in-time filters.
+                    if kind == "dei_instant":
+                        fact_rows = [
+                            fact
+                            for unit_rows in concept.get("units", {}).values()
+                            for fact in unit_rows
+                        ]
+                    else:
+                        fact_rows = concept.get("units", {}).get("USD", [])
+                    eligible = select_asof_facts(fact_rows, snapshot, duration=(kind == "duration"))
                     if eligible:
                         chosen_tag, selected_rows = tag, eligible
                         break
