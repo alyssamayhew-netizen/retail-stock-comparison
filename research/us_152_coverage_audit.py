@@ -380,6 +380,47 @@ def main():
     with universe_summary_path.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(universe_period_summary[0])); w.writeheader(); w.writerows(universe_period_summary)
 
+    valid_observations=sum(r["company_total_return_pct"]!="" for r in backtest_rows)
+    complete_companies=sum(r["periods_with_return"]==len(SNAPSHOTS) for r in company_backtest_summary)
+    backtest_report=[
+      "# 152-company company-level historical return backtest","",
+      "**Universe:** 152 additional US-listed companies from the current app universe; the six-company factor-strategy pilot is reported separately.",
+      "**Periods:** four approximately one-year holding periods beginning July 1, 2022, 2023, 2024 and 2025.",
+      "**Price convention:** Yahoo Finance adjusted close, which incorporates split and dividend adjustments; dividends are not added separately.",
+      "**Benchmark:** SPY using adjusted close over the same annual windows.","",
+      "## Coverage","",
+      f"- **{valid_observations} of {len(backtest_rows)}** company-period return observations are available.",
+      f"- **{complete_companies} of {len(companies)}** companies have all four annual return observations.",
+      f"- The remaining companies have partial or no observations because of listing/price-history limits; missing periods are left blank, not filled with zero.",
+      "- Entry and exit use the first available trading session on or after the snapshot and its one-year anniversary, within seven calendar days.","",
+      "## Equal-weight current-universe results","",
+      "| Snapshot | Companies with returns | Equal-weight return | SPY return | Difference | Companies beating SPY |",
+      "|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in universe_period_summary:
+        equal=row["equal_weight_universe_return_pct"]
+        spy=row["spy_total_return_pct"]
+        diff=row["equal_weight_excess_vs_spy_pp"]
+        backtest_report.append(
+          f'| {row["snapshot_date"]} | {row["companies_with_returns"]}/{row["companies_in_universe"]} | '
+          f'{equal:+.2f}% | {spy:+.2f}% | {diff:+.2f} pp | {row["companies_beating_spy"]} |'
+        )
+    backtest_report += [
+      "","The equal-weight result is the arithmetic average of the available company returns for each year. It is a broad-universe reference portfolio, not a factor-ranked stock-selection strategy. The number of included companies is shown because it varies by period.",
+      "","## Important limitations","",
+      "- The 152-company universe is drawn from companies in today's app, so current-universe selection and survivorship bias remain.",
+      "- The broad panel measures realized company returns; it does not claim to reconstruct historical factor scores or rankings for all 152 companies.",
+      "- The four-period factor-strategy comparison for Risk, Valuation, Quality and Overall remains the separate six-company pilot.",
+      "- Yahoo adjusted prices are unofficial and may be revised; delisting proceeds may be incomplete.",
+      "- No transaction costs, taxes, slippage or cash drag are modelled.",
+      "- These results are exploratory and do not establish predictive power or investment merit.","",
+      "## Data files","",
+      "- US_152_COMPANY_BACKTEST_RETURNS.csv — one row per company and snapshot.",
+      "- US_152_COMPANY_BACKTEST_SUMMARY.csv — four-period summary for each company.",
+      "- US_152_UNIVERSE_BACKTEST_SUMMARY.csv — equal-weight universe and SPY comparison by year.",
+    ]
+    (a.output_dir/"US_152_COMPANY_BACKTEST_RESULTS.md").write_text("\n".join(backtest_report)+"\n",encoding="utf-8")
+
     counts=defaultdict(int)
     for r in summary: counts[r["sec_mapping_status"]]+=1
     report=["# US 152-company historical coverage audit","",
