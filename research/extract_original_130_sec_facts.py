@@ -42,6 +42,7 @@ CANDIDATES = {
     "total_liabilities": ("instant", ["Liabilities"]),
     "current_debt": ("instant", ["ShortTermBorrowings", "LongTermDebtCurrent"]),
     "long_term_debt": ("instant", ["LongTermDebtNoncurrent", "LongTermDebt"]),
+    "shares_outstanding": ("dei_instant", ["EntityCommonStockSharesOutstanding"]),
 }
 
 def read_csv(path: Path) -> list[dict]:
@@ -88,13 +89,15 @@ def main() -> int:
         if cik not in cache:
             cache[cik] = get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", args.user_agent)
             time.sleep(max(0.0, args.delay))
-        facts = cache[cik].get("facts", {}).get("us-gaap", {})
+        facts_root = cache[cik].get("facts", {})
+        facts = facts_root.get("us-gaap", {})
         for snapshot in SNAPSHOTS:
             for group, (kind, tags) in CANDIDATES.items():
                 chosen_tag = ""
                 selected_rows = []
                 for tag in tags:
-                    concept = facts.get(tag, {})
+                    source_facts = facts_root.get("dei", {}) if kind == "dei_instant" else facts
+                    concept = source_facts.get(tag, {})
                     usd_rows = concept.get("units", {}).get("USD", [])
                     eligible = select_asof_facts(usd_rows, snapshot, duration=(kind == "duration"))
                     if eligible:
