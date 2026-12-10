@@ -69,10 +69,10 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.info(
-    "**Four-snapshot research example:** Explore the same six companies at four "
-    "historical dates, then compare each strategy's hypothetical top-three basket "
-    "with its subsequent one-year return and SPY. This is exploratory research, "
-    "not a validated backtest or evidence of predictive power."
+    "**Two complementary research views:** The six-company pilot compares historical "
+    "factor strategies; the broader sample reports realized one-year returns for 152 "
+    "additional US stocks. Both are exploratory and subject to current-universe "
+    "survivorship bias. The 152-stock panel is not factor-ranked."
 )
 
 
@@ -481,3 +481,166 @@ with st.expander("Important limitations"):
 st.caption(
     "The Retail Stock Shop · The Back Office | Four-snapshot exploratory historical research only"
 )
+
+# ==========================================
+# BROADER US COMPANY-LEVEL RETURN SAMPLE
+# ==========================================
+
+st.divider()
+st.subheader("🌎 Broader US company results")
+st.caption(
+    "This section adds 152 additional US companies to the six-stock factor-strategy "
+    "pilot above. It shows each company's realized one-year adjusted total return "
+    "and an equal-weight broad-universe reference; it does not reconstruct factor "
+    "scores or historical rankings for these 152 companies."
+)
+
+
+@st.cache_data
+def load_broad_company_backtest():
+    returns = pd.read_csv(
+        "research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RETURNS.csv"
+    )
+    universe_summary = pd.read_csv(
+        "research/us_152_coverage_audit/US_152_UNIVERSE_BACKTEST_SUMMARY.csv"
+    )
+    numeric_columns = [
+        "company_total_return_pct",
+        "spy_total_return_pct",
+        "excess_return_vs_spy_pp",
+    ]
+    for column in numeric_columns:
+        returns[column] = pd.to_numeric(returns[column], errors="coerce")
+    for column in [
+        "equal_weight_universe_return_pct",
+        "median_company_return_pct",
+        "spy_total_return_pct",
+        "equal_weight_excess_vs_spy_pp",
+    ]:
+        universe_summary[column] = pd.to_numeric(
+            universe_summary[column], errors="coerce"
+        )
+    returns["snapshot_date"] = returns["snapshot_date"].astype(str)
+    universe_summary["snapshot_date"] = universe_summary["snapshot_date"].astype(str)
+    returns["ticker"] = returns["ticker"].astype(str).str.upper().str.strip()
+    return returns, universe_summary
+
+
+try:
+    broad_returns, broad_universe_summary = load_broad_company_backtest()
+except Exception as error:
+    st.warning(
+        "The broader 152-company return files are not available yet. "
+        "The six-company factor-strategy pilot above remains available."
+    )
+    st.caption(str(error))
+else:
+    broad_snapshots = sorted(broad_returns["snapshot_date"].unique())
+    broad_year = st.selectbox(
+        "Choose a broader-sample snapshot",
+        broad_snapshots,
+        format_func=lambda value: f"July {value[:4]}",
+        key="broad_company_snapshot",
+    )
+    broad_period = broad_returns.loc[
+        broad_returns["snapshot_date"] == broad_year
+    ].copy()
+    broad_valid = broad_period.dropna(
+        subset=["company_total_return_pct"]
+    ).copy()
+    broad_summary_row = broad_universe_summary.loc[
+        broad_universe_summary["snapshot_date"] == broad_year
+    ].iloc[0]
+
+    broad_metric_columns = st.columns(4)
+    with broad_metric_columns[0]:
+        st.metric(
+            "Companies with returns",
+            f"{int(broad_summary_row['companies_with_returns'])} / "
+            f"{int(broad_summary_row['companies_in_universe'])}",
+        )
+    with broad_metric_columns[1]:
+        st.metric(
+            "Equal-weight sample return",
+            f"{broad_summary_row['equal_weight_universe_return_pct']:+.2f}%",
+        )
+    with broad_metric_columns[2]:
+        st.metric(
+            "SPY return",
+            f"{broad_summary_row['spy_total_return_pct']:+.2f}%",
+        )
+    with broad_metric_columns[3]:
+        st.metric(
+            "Difference vs. SPY",
+            f"{broad_summary_row['equal_weight_excess_vs_spy_pp']:+.2f} pp",
+        )
+
+    broad_ticker = st.selectbox(
+        "Choose a company to inspect",
+        sorted(broad_valid["ticker"].unique()),
+        format_func=lambda ticker: (
+            f"{broad_valid.loc[broad_valid['ticker'] == ticker, 'company'].iloc[0]} ({ticker})"
+        ),
+        key="broad_company_ticker",
+    )
+    broad_company = broad_valid.loc[
+        broad_valid["ticker"] == broad_ticker
+    ].iloc[0]
+    company_metric_columns = st.columns(3)
+    with company_metric_columns[0]:
+        st.metric(
+            "Company one-year return",
+            f"{broad_company['company_total_return_pct']:+.2f}%",
+        )
+    with company_metric_columns[1]:
+        st.metric(
+            "SPY over the period",
+            f"{broad_company['spy_total_return_pct']:+.2f}%",
+        )
+    with company_metric_columns[2]:
+        st.metric(
+            "Difference vs. SPY",
+            f"{broad_company['excess_return_vs_spy_pp']:+.2f} pp",
+        )
+
+    st.caption(
+        f"Observed price window: {broad_company['entry_date']} to "
+        f"{broad_company['exit_date']}. Returns use Yahoo adjusted close, including "
+        "split and dividend adjustments; dividends are not added separately."
+    )
+
+    broad_table = broad_valid.sort_values(
+        "company_total_return_pct", ascending=False
+    ).copy()
+    broad_table = broad_table[
+        [
+            "ticker",
+            "company",
+            "category",
+            "company_total_return_pct",
+            "spy_total_return_pct",
+            "excess_return_vs_spy_pp",
+        ]
+    ].rename(
+        columns={
+            "ticker": "Ticker",
+            "company": "Company",
+            "category": "Retail category",
+            "company_total_return_pct": "Company return (%)",
+            "spy_total_return_pct": "SPY return (%)",
+            "excess_return_vs_spy_pp": "Difference vs. SPY (pp)",
+        }
+    )
+    st.dataframe(
+        broad_table,
+        hide_index=True,
+        use_container_width=True,
+    )
+
+    st.caption(
+        "The equal-weight sample return is the average of companies with complete "
+        "price endpoints in that period. The available company count varies by year. "
+        "This fixed current-universe sample has survivorship bias and excludes "
+        "transaction costs, taxes and slippage."
+    )
+
