@@ -265,6 +265,23 @@ div[data-testid="stExpander"] {
     .aisle-guide { grid-template-columns: 1fr; }
 }
 
+
+/* SUBTLE SHOP-FLOOR BACKDROP: decorative texture stays behind the content. */
+.stApp {
+    background-color: #FAF8F2;
+    background-image:
+        radial-gradient(ellipse at 8% 12%, rgba(229, 237, 225, 0.72) 0, rgba(229, 237, 225, 0) 28%),
+        radial-gradient(ellipse at 94% 34%, rgba(244, 226, 227, 0.48) 0, rgba(244, 226, 227, 0) 25%),
+        repeating-linear-gradient(90deg, rgba(82, 107, 85, 0.025) 0, rgba(82, 107, 85, 0.025) 1px, transparent 1px, transparent 118px);
+    background-attachment: fixed;
+}
+.main .block-container { position: relative; }
+.store-header, .aisle-guide, div[data-testid="stDataFrame"],
+div[data-testid="stMetric"], div[data-testid="stExpander"] {
+    position: relative;
+    z-index: 1;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
