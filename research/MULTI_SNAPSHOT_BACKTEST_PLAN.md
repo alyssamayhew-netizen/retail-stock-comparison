@@ -149,3 +149,8 @@ A consolidated return panel has now been created at `research/ORIGINAL_130_COMPA
 - SPY benchmark returns and excess returns are included where the company return is valid. The return source is adjusted-close data from Yahoo Finance and is unofficial/revisable.
 
 Important distinction: this file completes the **individual-company return layer**, not the full-factor calculation layer. The 124-company SEC coverage file records annual filing eligibility and which of 19 input groups are present, but it is a coverage/availability register rather than a ready-made set of all ten factor values. Existing full-factor calculations for all four snapshots remain the six-company pilot (WMT, TGT, HD, LOW, COST, AZO). The 2022 expanded two-factor results remain a separate 140-company cross-sectional analysis. The next required work is to reconstruct/validate the full factor inputs and calculate the ten factor values and scores for the remaining original-cohort companies at each annual snapshot, using the existing filing/coverage data and preserving missing-input flags. Do not redo the July 2022 filing/tradability audit.
+
+
+## Sample Back Office progress display
+
+The research-branch Streamlit Back Office page now includes an "Original 130-company backtest progress" section. It displays the four-period company-return panel, usable-return count, unresolved identity-review rows, and a per-ticker four-year history. It explicitly distinguishes the six-company full-factor pilot from the broader individual-company return panel; the UI does not imply that all 130 have full factor scores yet. This is a research-branch-only sample-app update and does not modify the live Store or main branch.
