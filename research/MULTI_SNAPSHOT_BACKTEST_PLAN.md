@@ -128,3 +128,11 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - Created `research/MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv` and `.md` to consolidate all four snapshot periods. Added a test for period/strategy coverage and return arithmetic.
 - The four-period summary is descriptive only. Debt/finance-lease mapping and the preferred-stock evidence have now been harmonized across all four snapshots. The 2025 issuer-level EBIT mappings were standardized to filed operating income/profit. Historical Yahoo EBIT parity and other data limitations remain, so this is not predictive validation.
 - Store, Fitting Room, and Back Office UI remain unchanged; all changes are confined to the research branch.
+
+### Reuse of completed 130-company point-in-time audit and 2022 expanded results
+
+- **Do not repeat the July 1, 2022 filing-date/tradability audit.** The completed `POINT_IN_TIME_FILING_DATE_AUDIT.csv` contains 130 rows in the `original_130` cohort (plus 2 separately identified `new_10` entries in the audit file).
+- Cross-checked the 130 original-cohort tickers against `PILOT_2022_EXPANDED_TWO_FACTOR_RESULTS.csv`: **all 130 of 130 are already present**. That results file contains 140 companies total: the 130 original cohort plus BRLT, HOUR, LVLU, BNED, DBGI, ESCA, ELA, LOVE, LIVE and SPWH.
+- Therefore, the July 1, 2022 reduced two-factor calculation and its one-year forward-return panel already include the entire original 130-company cohort. Reuse those records as-is; do not rebuild or re-audit them.
+- Remaining work, if time permits, is to improve/extend from this existing base (for example, additional annual snapshots or the full multi-factor strategy reconstruction). Clearly label that as additional work: the 140-company file is a July 2022 two-factor cross-sectional test, not a 130-company multi-year full-model backtest.
+- Keep the completed audit, 2022 results, and identity-review flags intact. Do not overwrite verified work or merge the research branch into `main`.
