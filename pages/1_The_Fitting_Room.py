@@ -29,6 +29,28 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid #405744;
 }
 section[data-testid="stSidebar"] * { color: #FFFDF7; }
+
+/* SIDEBAR EXPANDERS: dark text on the light panel, while labels outside
+   expanders remain white on the sage-green sidebar. */
+section[data-testid="stSidebar"] div[data-testid="stExpander"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D7E0D2 !important;
+    border-radius: 10px !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stExpander"] summary,
+section[data-testid="stSidebar"] div[data-testid="stExpander"] summary * {
+    color: #344D3B !important;
+    background-color: #F1F4EC !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stExpander"] [data-testid="stExpanderDetails"],
+section[data-testid="stSidebar"] div[data-testid="stExpander"] .streamlit-expanderContent {
+    background-color: #FFFFFF !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stExpander"] [data-testid="stExpanderDetails"] *,
+section[data-testid="stSidebar"] div[data-testid="stExpander"] .streamlit-expanderContent * {
+    color: #343B35 !important;
+}
+
 section[data-testid="stSidebar"] [data-baseweb="select"] input,
 section[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {
     color: #343B35 !important;
