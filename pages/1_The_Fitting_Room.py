@@ -110,39 +110,42 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 
-/* VISIBLE VELVET CORNERS: decorative valance sits in normal page flow. */
+/* FULL-BLEED VELVET DRAPES: hang from the actual viewport edges. */
 .fitting-curtain-valance {
-    height: 62px;
+    width: 100vw;
+    height: 82px;
     position: relative;
-    margin: 0 0 10px 0;
-    overflow: hidden;
+    margin: 0 0 10px calc(50% - 50vw);
+    overflow: visible;
     pointer-events: none;
+    z-index: 3;
 }
 .fitting-curtain-valance::before,
 .fitting-curtain-valance::after {
     content: "";
     position: absolute;
     top: 0;
-    width: min(190px, 34vw);
-    height: 62px;
+    width: clamp(175px, 19vw, 285px);
+    height: 132px;
     background:
         repeating-linear-gradient(90deg,
-            rgba(255,255,255,0.18) 0px,
-            rgba(255,255,255,0.03) 10px,
-            rgba(28,47,33,0.15) 19px,
-            rgba(255,255,255,0.06) 28px),
-        linear-gradient(180deg, #344D3B 0%, #526B55 62%, #6B8069 100%);
-    box-shadow: 0 5px 10px rgba(34,49,37,0.13);
+            rgba(255,255,255,0.22) 0px,
+            rgba(255,255,255,0.06) 9px,
+            rgba(20,39,27,0.22) 18px,
+            rgba(255,255,255,0.08) 29px,
+            rgba(20,39,27,0.10) 38px),
+        linear-gradient(180deg, #263F2E 0%, #405B45 48%, #61765D 100%);
+    box-shadow: 0 7px 13px rgba(34,49,37,0.18);
 }
 .fitting-curtain-valance::before {
     left: 0;
-    border-radius: 0 0 78% 0;
-    clip-path: polygon(0 0, 100% 0, 100% 72%, 82% 88%, 62% 76%, 42% 94%, 20% 78%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 72%, 91% 84%, 79% 77%, 67% 91%, 53% 82%, 39% 100%, 25% 85%, 12% 94%, 0 80%);
+    border-radius: 0 0 22% 0;
 }
 .fitting-curtain-valance::after {
     right: 0;
-    border-radius: 0 0 0 78%;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 78%, 60% 94%, 40% 76%, 18% 88%, 0 72%);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 88% 94%, 75% 85%, 61% 100%, 47% 82%, 33% 91%, 21% 77%, 9% 84%, 0 72%);
+    border-radius: 0 0 0 22%;
 }
 .fitting-room-note { color: #526052; }
 
