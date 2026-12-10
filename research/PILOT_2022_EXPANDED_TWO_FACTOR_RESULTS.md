@@ -6,7 +6,7 @@
 
 - Universe: 140 current-app US companies — the original six-company pilot plus 134 additional retailers.
 - Snapshot: July 1, 2022. **Point-in-time eligibility rule:** use the latest annual financial statements actually filed or publicly released no later than June 30, 2022. Fiscal year-end alone is not sufficient. When a newer fiscal-year report was not yet public by the cutoff, use the latest older report that was public. Never use a later filing to backfill a historical snapshot.
-- Filing-date and tradability audit is underway for the original 130 issuers. The current audit log records 39 of 130 original issuers and one additional new-batch issuer (HOUR); all audited securities were tradable by the snapshot date.
+- Filing-date and tradability audit is underway for the original 130 issuers. The current audit log records 49 of 130 original issuers and two additional new-batch issuers (BRLT and HOUR); all audited securities were tradable by the snapshot date.
 - Important ticker correction: the issuer currently identified as GIFT traded as RSTN on OTCQB on July 1, 2022. GIFT became its Nasdaq ticker in October 2024. Its historical price-panel return is excluded from the results pending verification of the RSTN-to-GIFT security mapping.
 - Factors: NWC / Total Assets = (Current Assets − Current Liabilities) / Total Assets (higher is better); STA = (Net Income − Operating Cash Flow) / Total Assets (lower is better).
 - Each factor is converted to a cross-sectional percentile across the 140-company sample. Ties receive average ranks; factor percentiles are averaged equally. Score ties are ordered alphabetically by ticker.
@@ -192,6 +192,7 @@ All figures below are USD millions (rounded to three decimals); source records p
 - Point-in-time screening is based on filing/publication date, not fiscal period end. BNED's FY2022 report filed June 29, 2022 qualifies; Scholastic's later FY2022 filing on July 21, 2022 would not.
 - This is a reduced two-factor variant only. It does not calculate the full Risk, Valuation, Quality or Overall scores.
 - The 140-company group is a selected subset of today's universe, not a complete point-in-time retail universe. Survivorship and selection bias remain.
+- RUSHA and RUSHB are separate publicly traded share classes of the same issuer. Their issuer-level financial data are identical, so treating both as independent companies duplicates one issuer in the cross-sectional ranking.
 - The portfolio is concentrated in only three names and can be highly sensitive to individual observations.
 - STA as defined can give unusual results when a company has negative earnings or operating cash flow; it should be reviewed before using it as a risk measure.
 - Yahoo adjusted prices are unofficial and revisable. Historical rows for the issuer currently called Giftify (GIFT) before its October 2024 ticker change are marked for identity review; they are not treated as verified returns. No transaction costs, taxes, slippage or cash drag are included.
