@@ -89,7 +89,7 @@ Those manual facts remain in `GIFT_GROV_MANUAL_FACTS.csv`, with source, treatmen
 ## Decision and next steps
 
 1. Keep `retail_company_scores.csv` on `main` unchanged. The live app is a current-period comparison tool, not a historical snapshot engine.
-2. Preserve the 152-company audit outputs and manual historical facts for AOUT, GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS, RVLV, RENT, BARK, CPNG, PTON TGT, and WMT on this research branch.
+2. Preserve the 152-company audit outputs and manual historical facts for AOUT, GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS, RVLV, RENT, BARK, CPNG, PTON, TGT, and WMT on this research branch.
 3. Treat SN, MSS, SVV, PTRN, and BOBS gaps as point-in-time listing/report-availability constraints; do not fill them with later information.
 4. The GIFT ticker-history issue is resolved for this audit's price endpoints by querying the current `GIFT` symbol first. Keep the SEC-supported ticker continuity note and the source-selection logic in the research code. If this becomes a formal backtest, independently validate the adjusted-close series and corporate-action treatment before calculating returns.
 5. If historical scoring is added later, build a separate point-in-time dataset with filing date, fiscal period, currency, ticker identity, price source, and manual treatment metadata. Reconcile factor definitions before calculating scores.
