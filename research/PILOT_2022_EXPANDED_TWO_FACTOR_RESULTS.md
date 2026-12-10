@@ -15,7 +15,7 @@
 
 - Top three by two-factor score: **FIGS, RENT, BKE**
 - Equal-weight top-three return: **-2.36%**
-- Median return among the three selected companies: **-34.41%**
+- Median return among the three selected companies: **-14.18%**
 - SPY return: **+18.31%**
 - Difference versus SPY: **-20.67 percentage points**
 
