@@ -35,21 +35,27 @@ h1, h2, h3, h4 {
 
 /* STORE HEADER */
 .store-header {
-    background: linear-gradient(120deg, #E5EDE1, #F5EBDD);
-    padding: 30px;
-    border-radius: 18px;
-    margin-bottom: 20px;
+    background: linear-gradient(120deg, #E5EDE1 0%, #F5EBDD 58%, #F4E2E3 100%);
+    padding: 30px 32px;
+    border: 1px solid #D9E2D4;
+    border-radius: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 18px rgba(52, 77, 59, 0.06);
 }
 
 .store-header h1 {
     color: #344D3B !important;
-    font-size: 38px;
-    margin-bottom: 5px;
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 750;
+    margin: 5px 0 7px 0;
+    letter-spacing: -0.8px;
 }
 
 .store-header p {
     color: #526052 !important;
     font-size: 16px;
+    margin-bottom: 0;
+    line-height: 1.55;
 }
 
 .section-label {
@@ -80,15 +86,25 @@ div[data-testid="stMetricValue"] {
 
 /* SIDEBAR */
 section[data-testid="stSidebar"] {
-    background-color: #E5EDE1;
+    background: linear-gradient(180deg, #526B55 0%, #435B49 100%);
+    border-right: 1px solid #405744;
+}
+section[data-testid="stSidebar"] * {
+    color: #FFFDF7;
+}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #F1F2E9 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #F7F6EF !important;
 }
 
 /* Sidebar text colours are applied to labels and captions only.
    Avoid a blanket rule that can override selected-filter chip text. */
 
 section[data-testid="stSidebar"] label {
-    color: #344D3B !important;
-    font-weight: 600;
+    color: #FFFDF7 !important;
+    font-weight: 650;
 }
 
 /* SIDEBAR INPUT BOXES */
@@ -178,6 +194,48 @@ div[data-testid="stExpander"] {
     color: #657064 !important;
 }
 
+
+/* FRIENDLY STORE DETAILS */
+.aisle-guide {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 8px 0 22px 0;
+}
+.aisle-card {
+    background: #FFFFFF;
+    border: 1px solid #E4E0D4;
+    border-radius: 15px;
+    padding: 14px 16px;
+    min-height: 92px;
+    box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
+}
+.aisle-card .aisle-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+.aisle-card strong {
+    display: block;
+    color: #344D3B;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+.aisle-card span {
+    color: #657064;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.section-label {
+    color: #526052 !important;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+@media (max-width: 700px) {
+    .aisle-guide { grid-template-columns: 1fr; }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -191,6 +249,14 @@ st.markdown("""
     <h1>🛍️ Welcome to the Stock Shop</h1>
     <p>Browse, compare and discover retail companies
     through financial analysis.</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="aisle-guide">
+  <div class="aisle-card"><div class="aisle-icon">🛍️</div><strong>1. Browse the aisles</strong><span>Search or filter companies by country, retail category and rating.</span></div>
+  <div class="aisle-card"><div class="aisle-icon">🔎</div><strong>2. Compare the shelves</strong><span>Sort the list and select a company to explore its scores.</span></div>
+  <div class="aisle-card"><div class="aisle-icon">🪞</div><strong>3. Try the Fitting Room</strong><span>Explore a hypothetical investment using historical prices.</span></div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -686,7 +752,7 @@ recommendation_df.loc[
 st.subheader("🛍️ Stock Shop Picks")
 st.caption(
     "Model-generated signals based on the current Risk, Valuation and Quality scores. "
-    "These update when you change your analysis settings or filters."
+    "These update when you change your analysis settings or filters. They are screening labels from this model, not personal investment advice."
 )
 
 buy_count = int((recommendation_df["Recommendation"] == "BUY").sum())
@@ -794,7 +860,8 @@ filtered = filtered.sort_values(
     ascending=ascending
 )
 
-st.write(f"Showing **{len(filtered)} companies**")
+st.write(f"🛍️ Showing **{len(filtered)} companies**")
+st.caption("Tip: Select any row to open its company details. Higher scores indicate stronger relative results within this model.")
 
 leaderboard_columns = [
     "Overall Rank",

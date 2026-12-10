@@ -20,13 +20,17 @@ p, label, .stMarkdown, .stCaption {
     color: #465247;
 }
 section[data-testid="stSidebar"] {
-    background-color: #E5EDE1;
+    background: linear-gradient(180deg, #526B55 0%, #435B49 100%);
+    border-right: 1px solid #405744;
 }
+section[data-testid="stSidebar"] * { color: #FFFDF7; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: #F1F2E9 !important; }
 div[data-testid="stMetric"] {
     background-color: #FFFFFF;
-    border: 1px solid #DEDCCF;
-    border-radius: 14px;
+    border: 1px solid #E4E0D4;
+    border-radius: 15px;
     padding: 16px;
+    box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 div[data-testid="stMetricLabel"] {
     color: #526052 !important;
@@ -51,10 +55,12 @@ hr {
 
 st.markdown("""
 <div style="
-    background: linear-gradient(120deg, #E5EDE1, #F5EBDD);
-    padding: 28px;
-    border-radius: 18px;
+    background: linear-gradient(120deg, #E5EDE1 0%, #F5EBDD 58%, #F4E2E3 100%);
+    padding: 28px 32px;
+    border: 1px solid #D9E2D4;
+    border-radius: 22px;
     margin-bottom: 18px;
+    box-shadow: 0 5px 18px rgba(52, 77, 59, 0.06);
 ">
     <div style="color:#526052;font-size:13px;font-weight:700;letter-spacing:1px;">
         THE RETAIL STOCK SHOP · HISTORICAL RESEARCH
