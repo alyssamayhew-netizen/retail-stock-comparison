@@ -1,4 +1,4 @@
-# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, and SGU
+# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HD? no, HVT, PTON, RENT, ROST, RVLV, SGU, and TGT
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV and SGU that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, SGU and TGT that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
@@ -27,6 +27,7 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | BARK | 14 / 19 | Filing-level review | The fiscal-2022 10-K supports the reviewed operating, cash-flow, balance-sheet, debt, PPE, and preferred-stock facts; cash capex is distinguished from non-cash PPE additions. |
 | CPNG | 14 / 19 | Filing-level review | The 2021 10-K supports current and long-term funded debt, preferred units, and the operating/cash-flow/balance-sheet facts; gross profit is derived from revenue less cost of sales. |
 | PTON | 14 / 19 | Filing-level review | The fiscal-2021 10-K supports marketable securities, convertible notes, preferred-stock conversion, and the cash-versus-accrued PPE capex distinction. |
+| TGT | Not separately stated | Filing-level review | The eligible 2021 10-K reports $4.985 billion of short-term investments, $171 million of current debt, $13.549 billion of long-term debt, and no preferred stock outstanding. Current and long-term debt include finance leases; operating leases are excluded. |
 
 RENT's $3.5 million current debt is the separately disclosed short-term financing included in accrued expenses; its preferred-stock zero reflects that the IPO converted all outstanding redeemable preferred shares into common stock and none remained outstanding at January 31, 2022. AOUT's current and long-term funded-debt zeroes are supported by the explicit no-borrowings disclosure and the absence of other funded-debt lines on its balance sheet; preferred stock is explicitly none issued or outstanding. Current and noncurrent operating lease liabilities are excluded from funded debt. Short-term investments and minority interest remain blank because they are not separately reported.
 
@@ -277,3 +278,17 @@ Peloton's fiscal-2021 Form 10-K was filed August 27, 2021, well before the July 
 - **Minority interest:** no separate balance-sheet amount is reported; left blank.
 
 Source: [Peloton fiscal-2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1639825/000163982521000256/pton-20210630.htm), filed August 27, 2021; audited balance sheet p. 69, operations and cash flows p. 70, equity roll-forward p. 71, and debt/investment notes.
+
+
+## TGT — Target Corporation
+
+Target's fiscal-2021 Form 10-K covers the year ended January 29, 2022 and was filed March 9, 2022, before the July 1, 2022 snapshot. The audited statements present amounts in millions of U.S. dollars; the manual facts file converts them to USD.
+
+- **Operating performance:** total revenue $106.005 billion, operating income $8.946 billion, and net earnings $6.946 billion. Gross profit is derived as sales of $104.611 billion less cost of sales of $74.963 billion ($29.648 billion). This follows Target's stated gross-margin-on-sales basis and excludes other revenue from the gross-profit calculation.
+- **Cash flow and investment:** operating cash flow was $8.625 billion; cash expenditures for property and equipment were $3.544 billion (recorded as a negative cash outflow).
+- **Balance sheet:** current assets $21.573 billion, current liabilities $21.747 billion, total assets $53.811 billion, cash and cash equivalents $5.911 billion, net PPE $28.181 billion, retained earnings $6.920 billion, shareholders' investment $12.827 billion, and derived total liabilities $40.984 billion. The cash-and-equivalents line includes $4.985 billion of short-term investments and $577 million of card-settlement receivables; cash alone was $349 million.
+- **Debt:** current debt is $171 million and long-term debt is $13.549 billion. These balance-sheet debt-and-borrowings lines include finance-lease liabilities ($108 million current and $1.967 billion noncurrent); operating lease liabilities are excluded from funded debt. The company reports no balances under its revolving credit facilities during 2021.
+- **Preferred stock:** $0; the balance-sheet footnote explicitly states that no preferred shares were issued or outstanding.
+- **Minority interest:** no separate noncontrolling-interest balance is presented; left blank rather than assumed zero.
+
+Source: [Target fiscal-2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/27419/000002741922000007/tgt-20220129.htm), filed March 9, 2022; audited statements pp. 38–41, short-term investments Note 2, and debt Note 16.
