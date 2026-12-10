@@ -104,6 +104,51 @@ div[data-testid="stMetric"] {
     padding: 15px;
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
+
+/* FITTING-ROOM CURTAINS: velvet panels slide apart on page entry. */
+.stApp { position: relative; overflow-x: hidden; }
+.stApp::before, .stApp::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 50.5vw;
+    z-index: 99999;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(90deg,
+            rgba(255,255,255,0.13) 0px,
+            rgba(255,255,255,0.02) 13px,
+            rgba(30,48,36,0.13) 25px,
+            rgba(255,255,255,0.06) 39px),
+        linear-gradient(90deg, #344D3B 0%, #526B55 18%, #6B8069 48%, #435B49 78%, #2F4736 100%);
+    box-shadow: 0 0 28px rgba(34,49,37,0.24);
+    will-change: transform;
+}
+.stApp::before {
+    left: 0;
+    transform: translateX(-101%);
+    animation: fitting-curtain-left 1.35s cubic-bezier(.72,0,.22,1) both;
+}
+.stApp::after {
+    right: 0;
+    transform: translateX(101%);
+    animation: fitting-curtain-right 1.35s cubic-bezier(.72,0,.22,1) both;
+}
+@keyframes fitting-curtain-left {
+    0% { transform: translateX(0); }
+    78% { transform: translateX(0); }
+    100% { transform: translateX(-101%); }
+}
+@keyframes fitting-curtain-right {
+    0% { transform: translateX(0); }
+    78% { transform: translateX(0); }
+    100% { transform: translateX(101%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before, .stApp::after { animation: none; display: none; }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
