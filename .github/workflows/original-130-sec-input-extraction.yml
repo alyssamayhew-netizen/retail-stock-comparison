@@ -9,6 +9,7 @@ on:
       - "research/sec_fact_selection.py"
       - "research/POINT_IN_TIME_FILING_DATE_AUDIT.csv"
       - "research/us_152_coverage_audit/US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv"
+      - ".github/workflows/original-130-sec-input-extraction.yml"
 
 concurrency:
   group: original-130-sec-input-extraction
