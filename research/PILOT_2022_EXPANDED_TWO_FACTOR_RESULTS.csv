@@ -74,7 +74,7 @@ rank,ticker,nwc_to_assets_pct,sta_pct,nwc_percentile,sta_percentile,two_factor_s
 73,PTON,35.114589,1.130284,77.857143,19.285714,48.571429,FALSE,-10.295734000,reported annual financial statements
 74,ROST,23.886993,-0.119206,70.000000,27.142857,48.571429,FALSE,57.659746000,reported annual financial statements
 75,IMKTA,13.344756,-2.802557,49.285714,45.000000,47.142857,FALSE,-4.219672840,reported annual financial statements
-76,GAP,8.525978,-4.333516,35.000000,58.571429,46.785714,FALSE,13.489161000,reported annual financial statements
+76,GAP,8.525978,-4.333516,35.000000,58.571429,46.785714,FALSE,,reported annual financial statements; historical security traded as GPS on NYSE at snapshot; return-panel mapping under current GAP symbol requires identity verification
 77,AZO,-6.575075,-9.287755,5.714286,87.857143,46.785714,FALSE,14.986036000,reported annual financial statements
 78,CHWY,-15.402863,-12.728678,1.428571,92.142857,46.785714,FALSE,3.253571000,reported annual financial statements
 79,TSCO,15.263637,-1.822808,54.285714,39.285714,46.785714,FALSE,14.642153000,reported annual financial statements
