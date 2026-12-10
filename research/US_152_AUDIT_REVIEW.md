@@ -63,7 +63,8 @@ The FinanceCharts weekly observations retained in `GIFT_PRICE_OBSERVATIONS.csv` 
 
 The automated Company Facts scan checks standard US-GAAP and IFRS tags. It does not prove that the tag represents the intended economic measure, that the period is comparable, or that the value is usable in a formula. It can also miss values presented in filing-specific HTML statements or issuer extensions.
 
-Fourteen companies have now received manual review for the July 2022 snapshot:
+Fifteen companies have now received manual review for the July 2022 snapshot:
+- **BARK, July 2022:** automated standard-tag coverage is 14/19. Manual review of the fiscal-2022 10-K adds directly reported statement values, including net PPE, accumulated deficit (as a labelled retained-earnings proxy), and explicit debt/preferred-stock context. Long-term debt is $76.190 million net of financing fees; no current funded-debt balance is separately presented. Short-term investments and minority interest remain not separately reported.
 - **RENT, July 2022:** automated standard-tag coverage is 14/19 for the snapshot; manual review of the fiscal-2021 10-K adds $3.5 million of short-term financing as current debt and confirms zero preferred stock outstanding after the IPO conversion. The filing states none of the $260.8 million long-term debt was due within 12 months.
 - **AOUT, July 2022:** automated standard-tag coverage is 14/19; manual review of the fiscal-2021 10-K supports zero current and long-term funded debt because no borrowings were outstanding under the revolving credit facility, and zero preferred stock because none was issued or outstanding. Short-term investments and minority interest remain not separately reported.
 - **GIFT, July 2022:** the eligible report is Form 1-K filed March 11, 2022. Automated standard-tag coverage is 0/19, but manual review of the audited statement document recovered 16/19 candidate groups. The financial statements are in a separate document, not the short primary cover document.
@@ -84,7 +85,7 @@ Those manual facts remain in `GIFT_GROV_MANUAL_FACTS.csv`, with source, treatmen
 ## Decision and next steps
 
 1. Keep `retail_company_scores.csv` on `main` unchanged. The live app is a current-period comparison tool, not a historical snapshot engine.
-2. Preserve the 152-company audit outputs and manual historical facts for GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS and RVLV on this research branch.
+2. Preserve the 152-company audit outputs and manual historical facts for GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS, RVLV, RENT and BARK on this research branch.
 3. Treat SN, MSS, SVV, PTRN, and BOBS gaps as point-in-time listing/report-availability constraints; do not fill them with later information.
 4. The GIFT ticker-history issue is resolved for this audit's price endpoints by querying the current `GIFT` symbol first. Keep the SEC-supported ticker continuity note and the source-selection logic in the research code. If this becomes a formal backtest, independently validate the adjusted-close series and corporate-action treatment before calculating returns.
 5. If historical scoring is added later, build a separate point-in-time dataset with filing date, fiscal period, currency, ticker identity, price source, and manual treatment metadata. Reconcile factor definitions before calculating scores.
