@@ -495,32 +495,45 @@ with full_model_tab:
         chart_data,
         pd.DataFrame([{"strategy": "SPY benchmark", "portfolio_return_pct": spy_return}])
     ], ignore_index=True)
+    chart_data["result_type"] = chart_data["strategy"].map(
+        lambda name: "Market benchmark" if name == "SPY benchmark" else "Strategy"
+    )
     chart = px.bar(
         chart_data,
-        x="strategy",
-        y="portfolio_return_pct",
+        x="portfolio_return_pct",
+        y="strategy",
+        orientation="h",
         text="portfolio_return_pct",
-        category_orders={"strategy": STRATEGY_OPTIONS + ["SPY benchmark"]}
+        color="result_type",
+        color_discrete_map={
+            "Strategy": "#789477",
+            "Market benchmark": "#B58B68"
+        },
+        category_orders={"strategy": ["SPY benchmark"] + STRATEGY_OPTIONS}
     )
     chart.update_traces(
         texttemplate="%{text:+.2f}%",
         textposition="outside",
-        marker_color="#789477",
         cliponaxis=False
     )
     chart.update_layout(
         paper_bgcolor="#FAF8F2",
         plot_bgcolor="#FFFFFF",
         font=dict(color="#465247"),
-        xaxis_title="",
-        yaxis_title="One-year adjusted total return",
-        yaxis_ticksuffix="%",
+        xaxis_title="One-year adjusted total return",
+        xaxis_ticksuffix="%",
+        yaxis_title="",
         showlegend=False,
-        margin=dict(l=10, r=10, t=25, b=10)
+        margin=dict(l=10, r=45, t=20, b=10),
+        bargap=0.32
     )
-    chart.update_yaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#B9B7AC")
-    chart.update_xaxes(showgrid=False)
+    chart.update_xaxes(gridcolor="#E8E5DC", zeroline=True, zerolinecolor="#8C8B80")
+    chart.update_yaxes(showgrid=False, autorange="reversed")
     st.plotly_chart(chart, use_container_width=True)
+    st.caption(
+        "Bars extending right show gains; bars extending left show losses. "
+        "The S&P 500 benchmark is shown separately for comparison."
+    )
 
     selected_strategy = st.selectbox(
         "See which companies this strategy selected",
