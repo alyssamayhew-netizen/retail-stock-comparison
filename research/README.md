@@ -2,6 +2,30 @@
 
 This folder is intentionally separate from the live Streamlit app. The current research branch is validating whether a small, fixed-universe retrospective test can be built from defensible point-in-time data. No research code here is connected to the live Store or Fitting Room.
 
+## Latest backtesting deliverables (December 10, 2026)
+
+The Back Office now presents two complementary research views:
+
+1. **Six-company factor-strategy pilot:** WMT, TGT, HD, LOW, COST and AZO, ranked at four July 1 snapshots (2022–2025) using the reconstructed Risk, Valuation, Quality and Overall scores. The top-three baskets are compared with SPY over the following year. See [MULTI_SNAPSHOT_STRATEGY_COMPARISON.md](MULTI_SNAPSHOT_STRATEGY_COMPARISON.md) and [MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv](MULTI_SNAPSHOT_STRATEGY_COMPARISON.csv).
+2. **Broader 152-company return panel:** 152 additional US companies, with 595 of 608 possible company-period returns across the same four one-year windows. 147 of 152 companies have all four annual observations. This is a company-by-company realized-return backtest plus an equal-weight broad-universe reference; it does **not** reconstruct historical factor rankings for all 152 names.
+
+The broad sample's equal-weight average return versus SPY was:
+
+| Holding period | 152-company sample | SPY |
+|---|---:|---:|
+| July 2022–July 2023 | +4.47% | +18.31% |
+| July 2023–July 2024 | +6.71% | +24.60% |
+| July 2024–July 2025 | +4.01% | +14.67% |
+| July 2025–July 2026 | +22.67% | +22.08% |
+
+The company-level files and methodology report are in `research/us_152_coverage_audit/`:
+- `US_152_COMPANY_BACKTEST_RETURNS.csv` — one row per company and snapshot.
+- `US_152_COMPANY_BACKTEST_SUMMARY.csv` — each company's four-period return summary.
+- `US_152_UNIVERSE_BACKTEST_SUMMARY.csv` — equal-weight sample and SPY comparison by year.
+- `US_152_COMPANY_BACKTEST_RESULTS.md` — coverage, assumptions and limitations.
+
+**Interpretation:** the broad panel is not a factor-ranked strategy. The six-company factor-strategy pilot remains small and exploratory. Both use the current app universe, so survivorship/current-universe bias remains; Yahoo adjusted-close history is unofficial and revisable. Neither analysis establishes predictive power. The research data is displayed in The Back Office only; the live Store and Fitting Room remain unchanged.
+
 ## Current pilot
 
 - 19 US companies already present in the live app's current universe.
@@ -32,12 +56,12 @@ See [HISTORICAL_FORMULA_INPUT_AUDIT.md](HISTORICAL_FORMULA_INPUT_AUDIT.md) for f
 
 ## Important limits
 
-- This is a **tag-coverage diagnostic**, not a completed or validated backtest.
+- The SEC/XBRL portion is a **tag-coverage diagnostic**. The separate 152-company Yahoo panel is a company-level return backtest, not a factor-ranked strategy backtest.
 - Candidate XBRL tags are not silently treated as interchangeable. In particular, operating income is only a possible EBIT proxy; Yahoo Finance's EBIT and Invested Capital definitions have not yet been reconciled to SEC facts.
 - The SEC Company Facts API includes standard-taxonomy facts, not every company-specific extension or dimensional disclosure. Missing tags do not prove a company failed to report the item.
 - Filing date is used as the availability date in this first diagnostic. For an actual trading simulation, filings accepted after market close should only become tradable on the next session.
 - A current-issuer sample does not solve survivorship bias. A defensible full backtest still needs historical universe membership and usable delisted-security return data.
-- Do not connect this diagnostic to the live Store or Fitting Room until its output has been reviewed and the data definitions have been validated.
+- The Back Office displays the research outputs separately. Do not feed historical research values into the live Store or Fitting Room.
 
 Official API documentation: https://www.sec.gov/search-filings/edgar-application-programming-interfaces-apis
 
