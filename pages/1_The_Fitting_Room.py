@@ -29,6 +29,13 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid #405744;
 }
 section[data-testid="stSidebar"] * { color: #FFFDF7; }
+section[data-testid="stSidebar"] [data-baseweb="select"] input,
+section[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {
+    color: #343B35 !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] * {
+    color: #FFFFFF !important;
+}
 section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: #F1F2E9 !important; }
 div[data-baseweb="select"] > div,
 div[data-testid="stNumberInput"] input {

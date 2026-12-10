@@ -92,6 +92,13 @@ section[data-testid="stSidebar"] {
 section[data-testid="stSidebar"] * {
     color: #FFFDF7;
 }
+section[data-testid="stSidebar"] [data-baseweb="select"] input,
+section[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {
+    color: #343B35 !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] * {
+    color: #FFFFFF !important;
+}
 section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: #F1F2E9 !important;
 }
