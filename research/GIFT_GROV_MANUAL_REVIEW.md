@@ -260,3 +260,17 @@ Coupang's 2021 Form 10-K was filed before the July 1, 2022 snapshot and contains
 - **Short-term investments and minority interest:** not separately reported; left blank. Cash equivalents are not reclassified as short-term investments.
 
 Source: [Coupang 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1834584/000183458422000015/cpng-20211231.htm), audited balance sheet p. 70, operations p. 71, and cash flows p. 74.
+
+## PTON — Peloton Interactive, Inc.
+
+Peloton's fiscal-2021 Form 10-K was filed August 27, 2021, well before the July 1, 2022 snapshot. It reports audited statements for the year ended June 30, 2021. Amounts are presented in millions of U.S. dollars; the facts file converts them to USD.
+
+- **Operating performance:** revenue $4.0218 billion, gross profit $1.452 billion, operating loss $187.8 million, and net loss $189.0 million.
+- **Cash flow and investment:** operating cash flow was negative $239.7 million; cash purchases of property and equipment were negative $241.0 million. The filing separately reports $46.1 million of property and equipment accrued but unpaid, so the capex field is explicitly cash purchases only.
+- **Balance sheet:** current assets $2.8181 billion, current liabilities $1.243 billion, total assets $4.4856 billion, cash and cash equivalents $1.1348 billion, current marketable securities $472.0 million, net PPE $591.9 million, total liabilities $2.7315 billion, and stockholders' equity $1.7541 billion. Reported liabilities include operating lease obligations.
+- **Debt:** current funded debt is recorded as $0 because no current funded-debt line is presented; current operating lease liabilities are excluded. Long-term debt is $829.8 million, the net carrying amount of convertible senior notes. The filing also reports $0.8 million of finance-lease principal repayments during the year; this is not treated as a balance-sheet current funded-debt balance.
+- **Preferred stock:** $0 at June 30, 2021. All redeemable convertible preferred stock had converted to common stock in the fiscal-2020 IPO.
+- **Retained earnings:** accumulated deficit of $883.0 million is used as a clearly labelled proxy.
+- **Minority interest:** no separate balance-sheet amount is reported; left blank.
+
+Source: [Peloton fiscal-2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1639825/000163982521000256/pton-20210630.htm), filed August 27, 2021; audited balance sheet p. 69, operations and cash flows p. 70, equity roll-forward p. 71, and debt/investment notes.
