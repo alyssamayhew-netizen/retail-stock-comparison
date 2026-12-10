@@ -69,10 +69,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.info(
-    "**Two complementary research views:** The six-company pilot compares historical "
-    "factor strategies; the broader sample reports realized one-year returns for 152 "
-    "additional US stocks. Both are exploratory and subject to current-universe "
-    "survivorship bias. The 152-stock panel is not factor-ranked."
+    "**Research progress:** The six-company panel below contains the completed "
+    "full-factor strategy pilot. The expanded panel now covers all 130 companies in "
+    "the original research cohort across four annual return periods. Individual "
+    "company returns are not the same as historical factor scores; the broader cohort "
+    "is still being expanded through the full scoring model."
 )
 
 
@@ -566,226 +567,192 @@ with st.expander("Important limitations"):
     )
 
 # ==========================================
-# BROADER US COMPANY-LEVEL RETURN SAMPLE
+# ORIGINAL 130-COMPANY BACKTEST PROGRESS
 # ==========================================
 
 st.divider()
-st.subheader("🌎 Broader US company results")
+st.subheader("📚 Original 130-company backtest progress")
 st.caption(
-    "This section adds 152 additional US companies to the six-stock factor-strategy "
-    "pilot above. It shows each company's realized one-year adjusted total return "
-    "and an equal-weight broad-universe reference; it does not reconstruct factor "
-    "scores or historical rankings for these 152 companies."
+    "This expanded panel follows the original 130-company cohort through four "
+    "one-year holding periods. It combines the 124-company annual return panel "
+    "with the six-company full-factor pilot so the full cohort can be reviewed "
+    "company by company. The return panel does not imply that all 130 companies "
+    "have completed historical factor scoring."
 )
 
-
 @st.cache_data
-def load_broad_company_backtest():
+def load_original_130_backtest():
     returns = pd.read_csv(
-        "research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RETURNS.csv"
+        "research/ORIGINAL_130_COMPANY_ANNUAL_BACKTEST_RETURNS.csv"
     )
-    universe_summary = pd.read_csv(
-        "research/us_152_coverage_audit/US_152_UNIVERSE_BACKTEST_SUMMARY.csv"
-    )
-    numeric_columns = [
+    audit = pd.read_csv("research/POINT_IN_TIME_FILING_DATE_AUDIT.csv")
+    returns["snapshot_date"] = returns["snapshot_date"].astype(str)
+    returns["ticker"] = returns["ticker"].astype(str).str.upper().str.strip()
+    for column in [
         "company_total_return_pct",
         "spy_total_return_pct",
         "excess_return_vs_spy_pp",
-    ]
-    for column in numeric_columns:
-        returns[column] = pd.to_numeric(returns[column], errors="coerce")
-    for column in [
-        "equal_weight_universe_return_pct",
-        "median_company_return_pct",
-        "spy_total_return_pct",
-        "equal_weight_excess_vs_spy_pp",
     ]:
-        universe_summary[column] = pd.to_numeric(
-            universe_summary[column], errors="coerce"
-        )
-    returns["snapshot_date"] = returns["snapshot_date"].astype(str)
-    universe_summary["snapshot_date"] = universe_summary["snapshot_date"].astype(str)
-    returns["ticker"] = returns["ticker"].astype(str).str.upper().str.strip()
-    return returns, universe_summary
+        returns[column] = pd.to_numeric(returns[column], errors="coerce")
+    audit = audit.loc[audit["cohort"] == "original_130"].copy()
+    return returns, audit
 
 
 try:
-    broad_returns, broad_universe_summary = load_broad_company_backtest()
+    original_returns, original_audit = load_original_130_backtest()
 except Exception as error:
-    st.warning(
-        "The broader 152-company return files are not available yet. "
-        "The six-company factor-strategy pilot above remains available."
-    )
+    st.error("The original 130-company research files could not be loaded.")
     st.caption(str(error))
-else:
-    broad_snapshots = sorted(broad_returns["snapshot_date"].unique())
-    broad_year = st.selectbox(
-        "Choose a broader-sample snapshot",
-        broad_snapshots,
-        format_func=lambda value: f"July {value[:4]}",
-        key="broad_company_snapshot",
-    )
-    broad_period = broad_returns.loc[
-        broad_returns["snapshot_date"] == broad_year
-    ].copy()
-    broad_valid = broad_period.dropna(
-        subset=["company_total_return_pct"]
-    ).copy()
-    broad_summary_row = broad_universe_summary.loc[
-        broad_universe_summary["snapshot_date"] == broad_year
-    ].iloc[0]
+    st.stop()
 
-    broad_metric_columns = st.columns(4)
-    with broad_metric_columns[0]:
-        st.metric(
-            "Companies with returns",
-            f"{int(broad_summary_row['companies_with_returns'])} / "
-            f"{int(broad_summary_row['companies_in_universe'])}",
-        )
-    with broad_metric_columns[1]:
-        st.metric(
-            "Equal-weight sample return",
-            f"{broad_summary_row['equal_weight_universe_return_pct']:+.2f}%",
-        )
-    with broad_metric_columns[2]:
-        st.metric(
-            "SPY return",
-            f"{broad_summary_row['spy_total_return_pct']:+.2f}%",
-        )
-    with broad_metric_columns[3]:
-        st.metric(
-            "Difference vs. SPY",
-            f"{broad_summary_row['equal_weight_excess_vs_spy_pp']:+.2f} pp",
-        )
+expected_companies = int(original_audit["ticker"].nunique())
+expected_rows = expected_companies * 4
+usable_rows = int(original_returns["company_total_return_pct"].notna().sum())
+identity_review_rows = int(
+    original_returns["status"].astype(str).str.upper().eq("IDENTITY_REVIEW").sum()
+)
+full_factor_companies = 6
 
-    broad_ticker = st.selectbox(
-        "Choose a company to inspect across all years",
-        sorted(broad_returns["ticker"].unique()),
-        format_func=lambda ticker: (
-            f"{broad_returns.loc[broad_returns['ticker'] == ticker, 'company'].iloc[0]} ({ticker})"
-        ),
-        key="broad_company_ticker",
+progress_metrics = st.columns(4)
+with progress_metrics[0]:
+    st.metric("Companies in original cohort", f"{expected_companies}")
+with progress_metrics[1]:
+    st.metric("Company-year return rows", f"{len(original_returns)} / {expected_rows}")
+with progress_metrics[2]:
+    st.metric("Usable company returns", f"{usable_rows} / {expected_rows}")
+with progress_metrics[3]:
+    st.metric("Full-factor pilot", f"{full_factor_companies} / {expected_companies}")
+
+st.markdown("#### What is completed — and what is still in progress?")
+progress_table = pd.DataFrame([
+    {"Workstream": "July 2022 filing/tradability audit", "Coverage": "130 / 130", "Status": "Completed"},
+    {"Workstream": "Annual company return panel (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
+    {"Workstream": "Usable annual company returns", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
+    {"Workstream": "Full ten-factor scoring across all years", "Coverage": "6 / 130 companies", "Status": "Expansion in progress"},
+    {"Workstream": "2022 expanded two-factor analysis", "Coverage": "140-company result set", "Status": "Completed separately"},
+])
+st.dataframe(progress_table, hide_index=True, use_container_width=True)
+st.caption(
+    f"{identity_review_rows} return rows are intentionally withheld pending historical "
+    "security/ticker identity review. No current ticker price series is substituted "
+    "for an unresolved historical security."
+)
+
+st.markdown("#### Company-by-company annual returns")
+snapshot_options = sorted(original_returns["snapshot_date"].unique())
+selected_original_snapshot = st.selectbox(
+    "Choose a historical snapshot",
+    snapshot_options,
+    format_func=lambda value: f"July {value[:4]}",
+    key="original_130_snapshot",
+)
+period_returns = original_returns.loc[
+    original_returns["snapshot_date"] == selected_original_snapshot
+].copy()
+period_valid = period_returns.dropna(subset=["company_total_return_pct"]).copy()
+
+year_metrics = st.columns(3)
+with year_metrics[0]:
+    st.metric("Companies listed", f"{period_returns['ticker'].nunique()} / {expected_companies}")
+with year_metrics[1]:
+    st.metric("Usable returns", f"{len(period_valid)}")
+with year_metrics[2]:
+    year_identity_reviews = int(
+        period_returns["status"].astype(str).str.upper().eq("IDENTITY_REVIEW").sum()
     )
-    broad_company_history = broad_returns.loc[
-        broad_returns["ticker"] == broad_ticker
-    ].sort_values("snapshot_date").copy()
-    broad_company = broad_period.loc[
-        broad_period["ticker"] == broad_ticker
+    st.metric("Identity review", f"{year_identity_reviews}")
+
+ticker_choices = sorted(original_returns["ticker"].dropna().unique())
+selected_original_ticker = st.selectbox(
+    "Inspect one company's four-year return history",
+    ticker_choices,
+    key="original_130_ticker",
+)
+ticker_history = original_returns.loc[
+    original_returns["ticker"] == selected_original_ticker
+].sort_values("snapshot_date").copy()
+
+st.markdown(f"##### {selected_original_ticker}: annual return history")
+history_view = ticker_history[
+    [
+        "snapshot_date",
+        "entry_date",
+        "exit_date",
+        "company_total_return_pct",
+        "spy_total_return_pct",
+        "excess_return_vs_spy_pp",
+        "status",
     ]
-
-    if broad_company.empty or pd.isna(broad_company.iloc[0]["company_total_return_pct"]):
-        st.warning(
-            f"No valid company return is available for {broad_ticker} in the "
-            f"July {broad_year[:4]} period. The history table below shows its "
-            "available observations across all four periods."
-        )
-    else:
-        broad_company = broad_company.iloc[0]
-        company_metric_columns = st.columns(3)
-        with company_metric_columns[0]:
-            st.metric(
-                "Company one-year return",
-                f"{broad_company['company_total_return_pct']:+.2f}%",
-            )
-        with company_metric_columns[1]:
-            st.metric(
-                "SPY over the period",
-                f"{broad_company['spy_total_return_pct']:+.2f}%",
-            )
-        with company_metric_columns[2]:
-            st.metric(
-                "Difference vs. SPY",
-                f"{broad_company['excess_return_vs_spy_pp']:+.2f} pp",
-            )
-
-        st.caption(
-            f"Observed price window: {broad_company['entry_date']} to "
-            f"{broad_company['exit_date']}. Returns use Yahoo adjusted close, including "
-            "split and dividend adjustments; dividends are not added separately."
-        )
-
-    st.markdown(f"#### {broad_ticker}: four-period return history")
-    history_display = broad_company_history[
+].copy()
+history_view["Snapshot"] = history_view["snapshot_date"].str[:4]
+history_view["Company return"] = history_view["company_total_return_pct"].map(
+    lambda value: f"{value:+.2f}%" if pd.notna(value) else "Unavailable"
+)
+history_view["SPY return"] = history_view["spy_total_return_pct"].map(
+    lambda value: f"{value:+.2f}%" if pd.notna(value) else "—"
+)
+history_view["Excess vs. SPY"] = history_view["excess_return_vs_spy_pp"].map(
+    lambda value: f"{value:+.2f} pp" if pd.notna(value) else "—"
+)
+history_view = history_view.rename(
+    columns={
+        "entry_date": "Price start",
+        "exit_date": "Price end",
+        "status": "Data status",
+    }
+)
+st.dataframe(
+    history_view[
         [
-            "snapshot_date",
-            "entry_date",
-            "exit_date",
-            "company_total_return_pct",
-            "spy_total_return_pct",
-            "excess_return_vs_spy_pp",
-            "status",
+            "Snapshot",
+            "Price start",
+            "Price end",
+            "Company return",
+            "SPY return",
+            "Excess vs. SPY",
+            "Data status",
         ]
-    ].copy()
-    history_display["Snapshot"] = history_display["snapshot_date"].str.slice(0, 4)
-    history_display["Company return"] = history_display[
-        "company_total_return_pct"
-    ].map(lambda value: f"{value:+.2f}%" if pd.notna(value) else "Unavailable")
-    history_display["SPY return"] = history_display[
-        "spy_total_return_pct"
-    ].map(lambda value: f"{value:+.2f}%" if pd.notna(value) else "—")
-    history_display["Difference vs. SPY"] = history_display[
-        "excess_return_vs_spy_pp"
-    ].map(lambda value: f"{value:+.2f} pp" if pd.notna(value) else "—")
-    history_display = history_display.rename(
-        columns={
-            "entry_date": "Price start",
-            "exit_date": "Price end",
-            "status": "Data status",
-        }
-    )
-    st.dataframe(
-        history_display[
-            [
-                "Snapshot",
-                "Price start",
-                "Price end",
-                "Company return",
-                "SPY return",
-                "Difference vs. SPY",
-                "Data status",
-            ]
-        ],
-        hide_index=True,
-        use_container_width=True,
-    )
+    ],
+    hide_index=True,
+    use_container_width=True,
+)
 
-    broad_table = broad_valid.sort_values(
-        "company_total_return_pct", ascending=False
-    ).copy()
-    broad_table = broad_table[
-        [
-            "ticker",
-            "company",
-            "category",
-            "company_total_return_pct",
-            "spy_total_return_pct",
-            "excess_return_vs_spy_pp",
-        ]
-    ].rename(
-        columns={
-            "ticker": "Ticker",
-            "company": "Company",
-            "category": "Retail category",
-            "company_total_return_pct": "Company return (%)",
-            "spy_total_return_pct": "SPY return (%)",
-            "excess_return_vs_spy_pp": "Difference vs. SPY (pp)",
-        }
-    )
-    st.dataframe(
-        broad_table,
-        hide_index=True,
-        use_container_width=True,
-    )
+st.markdown(f"##### All companies — July {selected_original_snapshot[:4]}")
+display_returns = period_returns.sort_values(
+    "company_total_return_pct", ascending=False, na_position="last"
+).copy()
+display_returns = display_returns[
+    [
+        "ticker",
+        "company",
+        "category",
+        "company_total_return_pct",
+        "spy_total_return_pct",
+        "excess_return_vs_spy_pp",
+        "status",
+    ]
+].rename(
+    columns={
+        "ticker": "Ticker",
+        "company": "Company",
+        "category": "Retail category",
+        "company_total_return_pct": "Company return (%)",
+        "spy_total_return_pct": "SPY return (%)",
+        "excess_return_vs_spy_pp": "Excess vs. SPY (pp)",
+        "status": "Data status",
+    }
+)
+st.dataframe(display_returns, hide_index=True, use_container_width=True)
 
-    st.caption(
-        "The equal-weight sample return is the average of companies with complete "
-        "price endpoints in that period. The available company count varies by year. "
-        "This fixed current-universe sample has survivorship bias and excludes "
-        "transaction costs, taxes and slippage."
-    )
+st.caption(
+    "Returns use Yahoo Finance adjusted close, which reflects split/dividend "
+    "adjustments in the retrieved series; the source is unofficial and revisable. "
+    "The annual holding periods are July-to-July. These are realized individual "
+    "stock returns, not the returns of a factor-selected portfolio."
+)
 
 st.divider()
 st.caption(
     "The Retail Stock Shop · The Back Office | Exploratory historical research only · "
-    "Six-company factor pilot and 152-company return panel"
+    "Six-company full-factor pilot + original 130-company annual return panel"
 )
