@@ -95,23 +95,20 @@ def main() -> int:
             for group, (kind, tags) in CANDIDATES.items():
                 chosen_tag = ""
                 selected_rows = []
+                selected_unit = "USD"
                 for tag in tags:
                     source_facts = facts_root.get("dei", {}) if kind == "dei_instant" else facts
                     concept = source_facts.get(tag, {})
-                    # DEI shares-outstanding facts use a "shares" unit, not USD.
-                    # Preserve their native unit while applying the same filing-date
-                    # and instant-period point-in-time filters.
-                    if kind == "dei_instant":
-                        fact_rows = [
-                            fact
-                            for unit_rows in concept.get("units", {}).values()
-                            for fact in unit_rows
-                        ]
-                    else:
-                        fact_rows = concept.get("units", {}).get("USD", [])
-                    eligible = select_asof_facts(fact_rows, snapshot, duration=(kind == "duration"))
-                    if eligible:
-                        chosen_tag, selected_rows = tag, eligible
+                    # Keep the unit from the SEC CompanyFacts units dictionary.
+                    # DEI shares-outstanding facts are not USD-denominated.
+                    for fact_unit, unit_rows in concept.get("units", {}).items():
+                        if kind != "dei_instant" and fact_unit != "USD":
+                            continue
+                        eligible = select_asof_facts(unit_rows, snapshot, duration=(kind == "duration"))
+                        if eligible:
+                            chosen_tag, selected_rows, selected_unit = tag, eligible, fact_unit
+                            break
+                    if selected_rows:
                         break
                 # Keep four annual observations for duration inputs (needed by
                 # four-year CFOA and four-year gross-margin calculations), but
@@ -129,7 +126,7 @@ def main() -> int:
                     output.append({
                         "ticker": ticker, "cik": cik, "sec_name": issuers[ticker]["sec_name"],
                         "snapshot_date": snapshot, "input_group": group, "selected_tag": chosen_tag,
-                        "value": fact.get("val", ""), "unit": fact.get("unit", "USD"),
+                        "value": fact.get("val", ""), "unit": selected_unit,
                         "period_start": fact.get("start", ""), "period_end": fact.get("end", ""),
                         "filed": fact.get("filed", ""), "form": fact.get("form", ""),
                         "accession": fact.get("accn", ""), "status": "CANDIDATE_EXTRACTED_REVIEW_REQUIRED",
