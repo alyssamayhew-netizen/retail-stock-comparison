@@ -656,37 +656,94 @@ else:
         )
 
     broad_ticker = st.selectbox(
-        "Choose a company to inspect",
-        sorted(broad_valid["ticker"].unique()),
+        "Choose a company to inspect across all years",
+        sorted(broad_returns["ticker"].unique()),
         format_func=lambda ticker: (
-            f"{broad_valid.loc[broad_valid['ticker'] == ticker, 'company'].iloc[0]} ({ticker})"
+            f"{broad_returns.loc[broad_returns['ticker'] == ticker, 'company'].iloc[0]} ({ticker})"
         ),
         key="broad_company_ticker",
     )
-    broad_company = broad_valid.loc[
-        broad_valid["ticker"] == broad_ticker
-    ].iloc[0]
-    company_metric_columns = st.columns(3)
-    with company_metric_columns[0]:
-        st.metric(
-            "Company one-year return",
-            f"{broad_company['company_total_return_pct']:+.2f}%",
+    broad_company_history = broad_returns.loc[
+        broad_returns["ticker"] == broad_ticker
+    ].sort_values("snapshot_date").copy()
+    broad_company = broad_period.loc[
+        broad_period["ticker"] == broad_ticker
+    ]
+
+    if broad_company.empty or pd.isna(broad_company.iloc[0]["company_total_return_pct"]):
+        st.warning(
+            f"No valid company return is available for {broad_ticker} in the "
+            f"July {broad_year[:4]} period. The history table below shows its "
+            "available observations across all four periods."
         )
-    with company_metric_columns[1]:
-        st.metric(
-            "SPY over the period",
-            f"{broad_company['spy_total_return_pct']:+.2f}%",
-        )
-    with company_metric_columns[2]:
-        st.metric(
-            "Difference vs. SPY",
-            f"{broad_company['excess_return_vs_spy_pp']:+.2f} pp",
+    else:
+        broad_company = broad_company.iloc[0]
+        company_metric_columns = st.columns(3)
+        with company_metric_columns[0]:
+            st.metric(
+                "Company one-year return",
+                f"{broad_company['company_total_return_pct']:+.2f}%",
+            )
+        with company_metric_columns[1]:
+            st.metric(
+                "SPY over the period",
+                f"{broad_company['spy_total_return_pct']:+.2f}%",
+            )
+        with company_metric_columns[2]:
+            st.metric(
+                "Difference vs. SPY",
+                f"{broad_company['excess_return_vs_spy_pp']:+.2f} pp",
+            )
+
+        st.caption(
+            f"Observed price window: {broad_company['entry_date']} to "
+            f"{broad_company['exit_date']}. Returns use Yahoo adjusted close, including "
+            "split and dividend adjustments; dividends are not added separately."
         )
 
-    st.caption(
-        f"Observed price window: {broad_company['entry_date']} to "
-        f"{broad_company['exit_date']}. Returns use Yahoo adjusted close, including "
-        "split and dividend adjustments; dividends are not added separately."
+    st.markdown(f"#### {broad_ticker}: four-period return history")
+    history_display = broad_company_history[
+        [
+            "snapshot_date",
+            "entry_date",
+            "exit_date",
+            "company_total_return_pct",
+            "spy_total_return_pct",
+            "excess_return_vs_spy_pp",
+            "status",
+        ]
+    ].copy()
+    history_display["Snapshot"] = history_display["snapshot_date"].str.slice(0, 4)
+    history_display["Company return"] = history_display[
+        "company_total_return_pct"
+    ].map(lambda value: f"{value:+.2f}%" if pd.notna(value) else "Unavailable")
+    history_display["SPY return"] = history_display[
+        "spy_total_return_pct"
+    ].map(lambda value: f"{value:+.2f}%" if pd.notna(value) else "—")
+    history_display["Difference vs. SPY"] = history_display[
+        "excess_return_vs_spy_pp"
+    ].map(lambda value: f"{value:+.2f} pp" if pd.notna(value) else "—")
+    history_display = history_display.rename(
+        columns={
+            "entry_date": "Price start",
+            "exit_date": "Price end",
+            "status": "Data status",
+        }
+    )
+    st.dataframe(
+        history_display[
+            [
+                "Snapshot",
+                "Price start",
+                "Price end",
+                "Company return",
+                "SPY return",
+                "Difference vs. SPY",
+                "Data status",
+            ]
+        ],
+        hide_index=True,
+        use_container_width=True,
     )
 
     broad_table = broad_valid.sort_values(
