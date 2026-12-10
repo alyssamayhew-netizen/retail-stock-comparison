@@ -136,3 +136,16 @@ This is a research extension only. It does not change the Store or Fitting Room,
 - Therefore, the July 1, 2022 reduced two-factor calculation and its one-year forward-return panel already include the entire original 130-company cohort. Reuse those records as-is; do not rebuild or re-audit them.
 - Remaining work, if time permits, is to improve/extend from this existing base (for example, additional annual snapshots or the full multi-factor strategy reconstruction). Clearly label that as additional work: the 140-company file is a July 2022 two-factor cross-sectional test, not a 130-company multi-year full-model backtest.
 - Keep the completed audit, 2022 results, and identity-review flags intact. Do not overwrite verified work or merge the research branch into `main`.
+
+
+## Original 130 company-by-company annual return panel (December 10, 2026)
+
+A consolidated return panel has now been created at `research/ORIGINAL_130_COMPANY_ANNUAL_BACKTEST_RETURNS.csv`.
+
+- 130 original-cohort tickers × four annual holding periods = 520 unique company-year rows.
+- Holding periods begin July 1, 2022, July 1, 2023, July 1, 2024, and July 1, 2025; exits use the first available trading session on or after the one-year anniversary.
+- The 124-company coverage-audit return panel supplies 496 rows. The six-company full-factor pilot supplies the remaining 24 rows (six tickers × four periods).
+- 506 of 520 company-year rows have a usable return in the consolidated file; 14 are intentionally blank with `IDENTITY_REVIEW` status. These are GAP (2022–2024), GIFT (2022–2024), SHOE (2022–2025), and TLF (2022–2025). Do not substitute current ticker history for these without resolving historical security identity.
+- SPY benchmark returns and excess returns are included where the company return is valid. The return source is adjusted-close data from Yahoo Finance and is unofficial/revisable.
+
+Important distinction: this file completes the **individual-company return layer**, not the full-factor calculation layer. The 124-company SEC coverage file records annual filing eligibility and which of 19 input groups are present, but it is a coverage/availability register rather than a ready-made set of all ten factor values. Existing full-factor calculations for all four snapshots remain the six-company pilot (WMT, TGT, HD, LOW, COST, AZO). The 2022 expanded two-factor results remain a separate 140-company cross-sectional analysis. The next required work is to reconstruct/validate the full factor inputs and calculate the ten factor values and scores for the remaining original-cohort companies at each annual snapshot, using the existing filing/coverage data and preserving missing-input flags. Do not redo the July 2022 filing/tradability audit.
