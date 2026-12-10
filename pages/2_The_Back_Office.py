@@ -205,18 +205,18 @@ st.markdown("""
 
 st.markdown("""
 <div class="research-folder-tabs" aria-hidden="true">
-    <span>📁 Factor Pilot</span>
-    <span>📁 Strategy Results</span>
-    <span>📁 Company Records</span>
+    <span>📁 Full Model Results</span>
+    <span>📁 Two-Factor Results</span>
+    <span>📁 Historical Returns</span>
 </div>
 """, unsafe_allow_html=True)
 
 st.info(
-    "**Research progress:** The six-company panel below contains the completed "
-    "full-factor strategy pilot. The expanded panel now covers all 130 companies in "
-    "the original research cohort across four annual return periods. Individual "
-    "company returns are not the same as historical factor scores; the broader cohort "
-    "is still being expanded through the full scoring model."
+    "**How to use this page:** Each folder contains a different kind of historical information. "
+    "**Full Model Results** shows how the complete scoring model ranked a six-company sample. "
+    "**Two-Factor Results** shows a separate, simpler strategy using only two measurements. "
+    "**Historical Stock Returns** shows how individual company shares performed; it does not "
+    "show selections made by the full scoring model."
 )
 
 
@@ -328,23 +328,24 @@ except Exception as error:
 # RESEARCH FILES — ORGANIZED INTO THREE DESKS
 # ==========================================
 
-pilot_tab, two_factor_tab, cohort_tab = st.tabs([
-    "🧪 Factor Pilot",
-    "🧮 2022 Two-Factor Study",
-    "📚 Original 130 Companies",
+full_model_tab, two_factor_tab, history_tab = st.tabs([
+    "🧾 Full Model Results",
+    "🧮 Two-Factor Results",
+    "📈 Historical Stock Returns",
 ])
 
-with pilot_tab:
+with full_model_tab:
     # ==========================================
     # SNAPSHOT AND COMPANY CONTROLS
     # ==========================================
 
-    st.markdown('<span class="research-section-stamp">RESEARCH FILE · 01</span>', unsafe_allow_html=True)
-    st.subheader("🧪 Six-company factor-strategy pilot")
+    st.markdown('<span class="research-section-stamp">FULL MODEL · 01</span>', unsafe_allow_html=True)
+    st.subheader("🧾 Full investment model: historical results")
     st.caption(
-        "The first research panel follows six selected US retailers across four annual "
-        "snapshots. Risk, Valuation, Quality and Overall scores rank these six companies; "
-        "each strategy's hypothetical portfolio holds its top three."
+        "This section shows the complete ten-factor scoring model applied to six retailers "
+        "across four historical periods. For each period, companies are ranked separately "
+        "by Risk, Valuation, Quality and Overall scores. Each strategy selects its top three. "
+        "This is the completed full-model sample currently available here—not yet the full Store universe."
     )
 
     control_one, control_two = st.columns([1, 2])
@@ -603,7 +604,7 @@ with pilot_tab:
     st.subheader(f"🔎 {COMPANY_LABELS.get(selected_ticker, selected_ticker)} across all four snapshots")
     st.caption(
         "This view follows the selected company through every historical snapshot. "
-        "Each strategy row shows its score, rank within the six-company pilot, whether "
+        "Each strategy row shows its score, rank within this six-company sample, whether "
         "it would have selected the company, and the subsequent realized return."
     )
 
@@ -679,7 +680,7 @@ with pilot_tab:
     # METHODOLOGY AND LIMITATIONS
     # ==========================================
 
-    with st.expander("How this example works"):
+    with st.expander("How these historical results were calculated"):
         st.markdown(
             f"""
             - **Financial snapshot:** {snapshot_date}. The selected annual filing was available
@@ -700,7 +701,7 @@ with pilot_tab:
             """
         )
 
-    with st.expander("Important limitations"):
+    with st.expander("What to keep in mind"):
         st.markdown(
             """
             - Only six companies from the current app universe are included, creating
@@ -725,12 +726,13 @@ with two_factor_tab:
     # ==========================================
 
     st.divider()
-    st.markdown('<span class="research-section-stamp">RECORDS · 02</span>', unsafe_allow_html=True)
-    st.subheader("🧮 Expanded 2022 two-factor study")
+    st.markdown('<span class="research-section-stamp">TWO-FACTOR · 02</span>', unsafe_allow_html=True)
+    st.subheader("🧮 Two-factor strategy: 2022 results")
     st.caption(
-        "This is the completed 2022 cross-sectional study covering 140 companies "
-        "(the original 130-company cohort plus 10 additions). It uses NWC / Total Assets "
-        "and STA only. It is separate from the six-company, ten-factor pilot above."
+        "This is a separate, simpler strategy using only two financial measurements: "
+        "NWC / Total Assets and STA. It ranked a larger group of retailers using information "
+        "available by June 2022, then measured the following year's stock returns. "
+        "It is not the full ten-factor model shown in the first folder."
     )
 
     @st.cache_data
@@ -792,7 +794,7 @@ with two_factor_tab:
     })
     st.dataframe(top_three_display, hide_index=True, use_container_width=True)
 
-    with st.expander("View the complete 140-company ranking"):
+    with st.expander("View the complete company ranking"):
         ranked_display = expanded_2022[
             [
                 "rank", "ticker", "nwc_to_assets_pct", "sta_pct",
@@ -813,23 +815,22 @@ with two_factor_tab:
         st.dataframe(ranked_display, hide_index=True, use_container_width=True)
 
     st.caption(
-        "The 2022 study uses the annual financial statements available by the June 30, 2022 "
+        "This separate two-factor strategy uses the annual financial statements available by the June 30, 2022 "
         "cutoff and measures the following one-year adjusted-close return. It is a reduced "
         "two-factor model, not the full ten-factor app model. The top-three return is an "
         "equal-weight average; the benchmark is SPY over the same period. Historical price "
         "data is unofficial and revisable."
     )
 
-with cohort_tab:
+with history_tab:
     st.divider()
-    st.markdown('<span class="research-section-stamp">ARCHIVE FILE · 03</span>', unsafe_allow_html=True)
-    st.subheader("📚 Original 130-company backtest progress")
+    st.markdown('<span class="research-section-stamp">PRICE HISTORY · 03</span>', unsafe_allow_html=True)
+    st.subheader("📈 Historical stock return records")
     st.caption(
-        "This expanded panel follows the original 130-company cohort through four "
-        "one-year holding periods. It combines the 124-company annual return panel "
-        "with the six-company full-factor pilot so the full cohort can be reviewed "
-        "company by company. The return panel does not imply that all 130 companies "
-        "have completed historical factor scoring."
+        "This section shows how individual retailer stocks performed over four separate "
+        "one-year periods. It includes company-by-company returns and a comparison with "
+        "the S&P 500. These are historical stock returns—not results from applying the "
+        "full ten-factor selection model to every company."
     )
 
     @st.cache_data
@@ -867,21 +868,21 @@ with cohort_tab:
 
     progress_metrics = st.columns(4)
     with progress_metrics[0]:
-        st.metric("Companies in original cohort", f"{expected_companies}")
+        st.metric("Companies with return records", f"{expected_companies}")
     with progress_metrics[1]:
         st.metric("Company-year return rows", f"{len(original_returns)} / {expected_rows}")
     with progress_metrics[2]:
         st.metric("Usable company returns", f"{usable_rows} / {expected_rows}")
     with progress_metrics[3]:
-        st.metric("Full-factor pilot", f"{full_factor_companies} / {expected_companies}")
+        st.metric("Full-model sample", f"{full_factor_companies} / {expected_companies}")
 
-    st.markdown("#### What is completed — and what is still in progress?")
+    st.markdown("#### What information is included?")
     progress_table = pd.DataFrame([
-        {"Workstream": "July 2022 filing/tradability audit", "Coverage": "130 / 130", "Status": "Completed"},
-        {"Workstream": "Annual company return panel (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
-        {"Workstream": "Usable annual company returns", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
-        {"Workstream": "Full ten-factor scoring across all years", "Coverage": "6 / 130 companies", "Status": "Six-company pilot only; not completed for full cohort"},
-        {"Workstream": "2022 expanded two-factor analysis", "Coverage": "140-company result set", "Status": "Completed separately"},
+        {"Workstream": "Historical company and ticker review", "Coverage": "130 / 130", "Status": "Completed"},
+        {"Workstream": "Annual stock return records (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
+        {"Workstream": "Usable stock return records", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
+        {"Workstream": "Full ten-factor historical scoring", "Coverage": "6 / 130 companies", "Status": "Available for the six-company sample only"},
+        {"Workstream": "Separate two-factor strategy", "Coverage": "140-company result set", "Status": "Completed separately"},
     ])
     st.dataframe(progress_table, hide_index=True, use_container_width=True)
     st.caption(
@@ -890,7 +891,7 @@ with cohort_tab:
         "for an unresolved historical security."
     )
 
-    st.markdown("#### Company-by-company annual returns")
+    st.markdown("#### Company-by-company annual stock returns")
     snapshot_options = sorted(original_returns["snapshot_date"].unique())
     selected_original_snapshot = st.selectbox(
         "Choose a historical snapshot",
@@ -916,7 +917,7 @@ with cohort_tab:
 
     ticker_choices = sorted(original_returns["ticker"].dropna().unique())
     selected_original_ticker = st.selectbox(
-        "Inspect one company's four-year return history",
+        "Choose a company to see its four-year stock return history",
         ticker_choices,
         key="original_130_ticker",
     )
@@ -969,7 +970,7 @@ with cohort_tab:
         use_container_width=True,
     )
 
-    st.markdown(f"##### All companies — July {selected_original_snapshot[:4]}")
+    st.markdown(f"##### All recorded companies — July {selected_original_snapshot[:4]}")
     display_returns = period_returns.sort_values(
         "company_total_return_pct", ascending=False, na_position="last"
     ).copy()
@@ -1006,5 +1007,5 @@ with cohort_tab:
 st.divider()
 st.caption(
     "The Retail Stock Shop · The Back Office | Exploratory historical research only · "
-    "Six-company full-factor pilot + original 130-company annual return panel"
+    "Full-model results + separate two-factor results + historical stock return records"
 )
