@@ -245,7 +245,7 @@ div[data-testid="stExpander"] {
 }
 .store-awning span:last-child { border-right: 0; }
 .store-header {
-    border-radius: 0 0 22px 22px;
+    border-radius: 22px;
 }
 
 /* FRIENDLY STORE DETAILS */
