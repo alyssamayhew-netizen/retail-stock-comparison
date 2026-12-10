@@ -224,6 +224,30 @@ div[data-testid="stExpander"] {
 }
 
 
+/* STORE FRONT AWNING: a clear, simple shopfront sign above the welcome panel. */
+.store-awning {
+    display: flex;
+    height: 34px;
+    overflow: hidden;
+    border: 1px solid #D4DCCF;
+    border-radius: 14px 14px 0 0;
+    margin: 0 0 -1px 0;
+    box-shadow: 0 3px 8px rgba(52,77,59,0.07);
+}
+.store-awning span {
+    flex: 1;
+    background: repeating-linear-gradient(
+        90deg,
+        #526B55 0 34px,
+        #F8F4E9 34px 68px
+    );
+    border-right: 1px solid rgba(255,255,255,0.45);
+}
+.store-awning span:last-child { border-right: 0; }
+.store-header {
+    border-radius: 0 0 22px 22px;
+}
+
 /* FRIENDLY STORE DETAILS */
 .aisle-guide {
     display: grid;
@@ -313,6 +337,8 @@ div[data-testid="stMetric"], div[data-testid="stExpander"] {
 # ==========================================
 # STORE HEADER
 # ==========================================
+
+st.markdown('<div class="store-awning" aria-hidden="true">' + '<span></span>' * 8 + '</div>', unsafe_allow_html=True)
 
 st.markdown("""
 <div class="store-header">
