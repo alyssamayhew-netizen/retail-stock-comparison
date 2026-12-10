@@ -1,4 +1,4 @@
-# Decision: whether to import AOUT, GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, FIGS, RVLV, RENT, and BARK manual historical facts into the live app
+# Decision: whether to import AOUT, GIFT, GROV, HVT, BURL, CATO, DG, BBW, FLXS, ROST, SGU, FIGS, RVLV, RENT, BARK, and CPNG manual historical facts into the live app
 
 **Decision:** Do not import the July 2022 manual facts into `retail_company_scores.csv` or the live Streamlit app.
 
@@ -24,4 +24,4 @@ The live dataset already contains GIFT and GROV rows. GIFT has populated current
 
 ## Conclusion
 
-The manual recovery for all fifteen reviewed companies improves the research audit and documents what was knowable at the July 2022 snapshot. It does not justify changing the current scoring dataset. No changes to the main branch or live app are authorized by this research result.
+The manual recovery for all sixteen reviewed companies improves the research audit and documents what was knowable at the July 2022 snapshot. It does not justify changing the current scoring dataset. No changes to the main branch or live app are authorized by this research result.
