@@ -184,6 +184,13 @@ except Exception as error:
 # SNAPSHOT AND COMPANY CONTROLS
 # ==========================================
 
+st.subheader("🧪 Six-company factor-strategy pilot")
+st.caption(
+    "The first research panel follows six selected US retailers across four annual "
+    "snapshots. Risk, Valuation, Quality and Overall scores rank these six companies; "
+    "each strategy's hypothetical portfolio holds its top three."
+)
+
 control_one, control_two = st.columns([1, 2])
 with control_one:
     selected_year = st.selectbox(
