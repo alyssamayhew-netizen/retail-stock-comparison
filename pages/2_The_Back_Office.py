@@ -74,6 +74,52 @@ div[data-testid="stDataFrame"] {
 hr {
     border-color: #D8D3C5;
 }
+
+/* RECEIPT-PAPER BACK OFFICE */
+.stApp {
+    background-color: #F0EEE7;
+    background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(229,237,225,0.55), transparent 30%),
+        radial-gradient(ellipse at 90% 82%, rgba(244,226,227,0.36), transparent 28%);
+}
+.main .block-container {
+    background: #FFFEFA;
+    border-left: 1px dashed #D8D1C1;
+    border-right: 1px dashed #D8D1C1;
+    box-shadow: 0 8px 28px rgba(58,55,45,0.07);
+    position: relative;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+.main .block-container::before,
+.main .block-container::after {
+    content: "";
+    display: block;
+    height: 9px;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    background: radial-gradient(circle at 5px 0, transparent 5px, #FFFEFA 5.5px) 0 0 / 12px 10px repeat-x;
+}
+.main .block-container::before { margin-top: -2rem; margin-bottom: 1.2rem; }
+.main .block-container::after { margin-top: 2rem; margin-bottom: -2.2rem; }
+.receipt-header {
+    background: #FFFEFA;
+    border-top: 2px dashed #C9C2B3;
+    border-bottom: 2px dashed #C9C2B3;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.receipt-header h1 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 30px !important;
+}
+.receipt-header p { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.main .block-container hr { border-top: 1px dashed #C9C2B3; }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -83,14 +129,7 @@ hr {
 # ==========================================
 
 st.markdown("""
-<div style="
-    background: linear-gradient(120deg, #E5EDE1 0%, #F5EBDD 58%, #F4E2E3 100%);
-    padding: 28px 32px;
-    border: 1px solid #D9E2D4;
-    border-radius: 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 5px 18px rgba(52, 77, 59, 0.06);
-">
+<div class="receipt-header">
     <div style="color:#526052;font-size:13px;font-weight:700;letter-spacing:1px;">
         THE RETAIL STOCK SHOP · HISTORICAL RESEARCH
     </div>
