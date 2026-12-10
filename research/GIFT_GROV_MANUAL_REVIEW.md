@@ -1,4 +1,4 @@
-# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, SGU, and TGT
+# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, SGU, and TGT, and WMT
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-10  
@@ -292,3 +292,15 @@ Target's fiscal-2021 Form 10-K covers the year ended January 29, 2022 and was fi
 - **Minority interest:** no separate noncontrolling-interest balance is presented; left blank rather than assumed zero.
 
 Source: [Target fiscal-2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/27419/000002741922000007/tgt-20220129.htm), filed March 9, 2022; audited statements pp. 38–41, short-term investments Note 2, and debt Note 16.
+
+
+## WMT — Walmart Inc.
+
+Walmart's fiscal-2022 Form 10-K covers the year ended January 31, 2022 and was filed March 18, 2022, before the July 1, 2022 snapshot. The audited statements present amounts in millions of U.S. dollars; the manual facts file converts them to USD.
+
+- **Operating performance:** total revenue $572.754 billion, operating income $25.942 billion, and net income attributable to Walmart $13.673 billion. Gross profit is derived as net sales of $567.762 billion less cost of sales of $429.000 billion ($138.762 billion). Walmart notes that some distribution and occupancy costs are classified in operating expenses, so this gross-profit measure may not be directly comparable with retailers using different classifications.
+- **Cash flow and investment:** operating cash flow was $24.181 billion; cash payments for property and equipment were $13.106 billion (recorded as a negative cash outflow).
+- **Balance sheet:** current assets $81.070 billion, current liabilities $87.379 billion, total assets $244.860 billion, cash and cash equivalents $14.760 billion, net PPE $94.515 billion, retained earnings $86.904 billion, total equity $91.891 billion, and derived total liabilities $152.969 billion. Noncontrolling interest is separately reported at $8.638 billion. No separate short-term-investments or preferred-stock balance is presented; those fields remain blank.
+- **Debt:** current funded debt is $3.724 billion, comprising $410 million short-term borrowings, $2.803 billion long-term debt due within one year, and $511 million current finance-lease obligations. Long-term debt is $39.107 billion, comprising $34.864 billion long-term debt and $4.243 billion long-term finance-lease obligations. Operating lease obligations ($1.483 billion current and $13.009 billion long-term) are excluded from funded debt. Total liabilities includes both operating and finance lease liabilities.
+
+Source: [Walmart fiscal-2022 Form 10-K](https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/wmt-20220131.htm), filed March 18, 2022; audited statements pp. 53–57, MD&A debt rollforward, and Note 6.
