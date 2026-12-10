@@ -558,10 +558,6 @@ with st.expander("Important limitations"):
         """
     )
 
-st.caption(
-    "The Retail Stock Shop · The Back Office | Four-snapshot exploratory historical research only"
-)
-
 # ==========================================
 # BROADER US COMPANY-LEVEL RETURN SAMPLE
 # ==========================================
@@ -781,3 +777,8 @@ else:
         "transaction costs, taxes and slippage."
     )
 
+st.divider()
+st.caption(
+    "The Retail Stock Shop · The Back Office | Exploratory historical research only · "
+    "Six-company factor pilot and 152-company return panel"
+)
