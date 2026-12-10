@@ -6,7 +6,8 @@
 
 - Universe: 140 current-app US companies — the original six-company pilot plus 134 additional retailers.
 - Snapshot: July 1, 2022. **Point-in-time eligibility rule:** use the latest annual financial statements actually filed or publicly released no later than June 30, 2022. Fiscal year-end alone is not sufficient. When a newer fiscal-year report was not yet public by the cutoff, use the latest older report that was public. Never use a later filing to backfill a historical snapshot.
-- Each newly added issuer's 10-K filing date was checked against the cutoff. All ten issuers in the latest batch had qualifying filings by June 30, 2022.
+- Filing-date and tradability audit is underway for the original 130 issuers. The current audit log records 29 of 130 original issuers and one additional new-batch issuer (HOUR); all audited securities were tradable by the snapshot date.
+- Important ticker correction: the issuer currently identified as GIFT traded as RSTN on OTCQB on July 1, 2022. GIFT became its Nasdaq ticker in October 2024. Its historical price-panel return is excluded from the results pending verification of the RSTN-to-GIFT security mapping.
 - Factors: NWC / Total Assets = (Current Assets − Current Liabilities) / Total Assets (higher is better); STA = (Net Income − Operating Cash Flow) / Total Assets (lower is better).
 - Each factor is converted to a cross-sectional percentile across the 140-company sample. Ties receive average ranks; factor percentiles are averaged equally. Score ties are ordered alphabetically by ticker.
 - Portfolio: equal-weight the top three ranked companies, held from the July 1, 2022 price endpoint to the first available trading session on/after July 1, 2023.
@@ -66,7 +67,7 @@ All figures below are USD millions (rounded to three decimals); source records p
 | 20 | VRA | 38.88% | -3.80% | 69.64 | 48.86% |
 | 21 | TPR | 23.26% | -5.84% | 68.93 | 45.67% |
 | 22 | SBH | 25.24% | -4.99% | 68.21 | 3.30% |
-| 23 | GIFT | 8.94% | -148.72% | 67.86 | 233.33% |
+| 23 | GIFT | 8.94% | -148.72% | 67.86 | Not validated (historical ticker mapping) |
 | 24 | CPNG | 10.33% | -13.10% | 67.14 | 15.29% |
 | 25 | HOFT | 45.59% | -2.00% | 66.43 | 28.03% |
 | 26 | ETD | 10.45% | -10.23% | 65.36 | 49.79% |
@@ -193,5 +194,5 @@ All figures below are USD millions (rounded to three decimals); source records p
 - The 140-company group is a selected subset of today's universe, not a complete point-in-time retail universe. Survivorship and selection bias remain.
 - The portfolio is concentrated in only three names and can be highly sensitive to individual observations.
 - STA as defined can give unusual results when a company has negative earnings or operating cash flow; it should be reviewed before using it as a risk measure.
-- Yahoo adjusted prices are unofficial and revisable. No transaction costs, taxes, slippage or cash drag are included.
+- Yahoo adjusted prices are unofficial and revisable. Historical rows for the issuer currently called Giftify (GIFT) before its October 2024 ticker change are marked for identity review; they are not treated as verified returns. No transaction costs, taxes, slippage or cash drag are included.
 - This is a school-project research illustration, not an investment recommendation.
