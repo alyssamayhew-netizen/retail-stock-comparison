@@ -224,15 +224,15 @@ div[data-testid="stExpander"] {
 }
 
 
-/* STORE FRONT AWNING: a clear, simple shopfront sign above the welcome panel. */
+/* STRIPED AWNING BUILT INTO THE SHOP HEADER. */
 .store-awning {
     display: flex;
-    height: 34px;
+    height: 27px;
     overflow: hidden;
     border: 1px solid #D4DCCF;
-    border-radius: 14px 14px 0 0;
-    margin: 0 0 -1px 0;
-    box-shadow: 0 3px 8px rgba(52,77,59,0.07);
+    border-radius: 9px;
+    margin: -12px -12px 18px -12px;
+    box-shadow: 0 2px 5px rgba(52,77,59,0.06);
 }
 .store-awning span {
     flex: 1;
@@ -256,7 +256,7 @@ div[data-testid="stExpander"] {
     margin: 8px 0 22px 0;
 }
 .aisle-card {
-    background: #FFFFFF;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
     border: 1px solid #E4E0D4;
     border-radius: 15px;
     padding: 14px 16px;
@@ -264,6 +264,8 @@ div[data-testid="stExpander"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
     position: relative;
     overflow: hidden;
+    box-shadow: 0 4px 0 #E8E1D4, 0 6px 12px rgba(52,77,59,0.045);
+    position: relative;
 }
 .aisle-card::before {
     content: "";
@@ -273,9 +275,18 @@ div[data-testid="stExpander"] {
     background: linear-gradient(90deg, #A8B99F, #E7D8C5, #E8CFCF);
 }
 .aisle-card .aisle-icon {
-    font-size: 20px;
-    margin-bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 6px;
+    width: 36px;
+    height: 34px;
+    background: #F1F4EC;
+    border-radius: 10px;
 }
+.aisle-card:nth-child(2) .aisle-icon { background: #F8EFE7; }
+.aisle-card:nth-child(3) .aisle-icon { background: #F7EEEE; }
 .aisle-card strong {
     display: block;
     color: #344D3B;
@@ -286,6 +297,18 @@ div[data-testid="stExpander"] {
     color: #657064;
     font-size: 12px;
     line-height: 1.4;
+}
+.aisle-card strong .aisle-tag {
+    display: inline-block;
+    float: right;
+    color: #526B55;
+    background: #EAF0E6;
+    border: 1px solid #D9E2D4;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 9px;
+    letter-spacing: .8px;
+    font-weight: 800;
 }
 .section-label {
     color: #526052 !important;
@@ -338,10 +361,9 @@ div[data-testid="stMetric"], div[data-testid="stExpander"] {
 # STORE HEADER
 # ==========================================
 
-st.markdown('<div class="store-awning" aria-hidden="true">' + '<span></span>' * 8 + '</div>', unsafe_allow_html=True)
-
 st.markdown("""
 <div class="store-header">
+    <div class="store-awning" aria-hidden="true">''' + '<span></span>' * 8 + '''</div>
     <div class="section-label">THE RETAIL STOCK SHOP</div>
     <h1>🛍️ Welcome to the Stock Shop</h1>
     <p>Browse, compare and discover retail companies
@@ -351,9 +373,9 @@ st.markdown("""
 
 st.markdown("""
 <div class="aisle-guide">
-  <div class="aisle-card"><div class="aisle-icon">🛍️</div><strong>1. Browse the aisles</strong><span>Search or filter companies by country, retail category and rating.</span></div>
-  <div class="aisle-card"><div class="aisle-icon">🔎</div><strong>2. Compare the shelves</strong><span>Sort the list and select a company to explore its scores.</span></div>
-  <div class="aisle-card"><div class="aisle-icon">🪞</div><strong>3. Try the Fitting Room</strong><span>Explore a hypothetical investment using historical prices.</span></div>
+  <div class="aisle-card"><div class="aisle-icon">🛍️</div><strong>1. Browse the aisles <span class="aisle-tag">SHOP</span></strong><span>Search or filter companies by country, retail category and rating.</span></div>
+  <div class="aisle-card"><div class="aisle-icon">🏷️</div><strong>2. Compare the shelves <span class="aisle-tag">FINDS</span></strong><span>Sort the list and select a company to explore its scores.</span></div>
+  <div class="aisle-card"><div class="aisle-icon">🪞</div><strong>3. Try the Fitting Room <span class="aisle-tag">TRY ON</span></strong><span>Explore a hypothetical investment using historical prices.</span></div>
 </div>
 """, unsafe_allow_html=True)
 
