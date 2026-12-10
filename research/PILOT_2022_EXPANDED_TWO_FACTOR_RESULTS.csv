@@ -1,43 +1,47 @@
 rank,ticker,nwc_to_assets_pct,sta_pct,nwc_percentile,sta_percentile,two_factor_score,selected_top_three,forward_return_pct,input_basis
-1,FIGS,74.080276,-24.376185,100.000000,95.238095,97.619048,true,-14.179103,"Reported FY2021/22 SEC filing inputs"
-2,RENT,43.776536,-37.877095,92.857143,97.619048,95.238095,true,-34.405147,"Reported FY2021/22 SEC filing inputs"
-3,GROV,39.303897,-4.826467,85.714286,69.047619,77.380952,true,-91.720930,"Reported FY2021/22 SEC filing inputs"
-4,AOUT,42.046457,-4.370529,88.095238,64.285714,76.190476,false,-6.813413,"Reported FY2021/22 SEC filing inputs"
-5,CPNG,10.327877,-13.099210,52.380952,92.857143,72.619048,false,15.292554,"Reported FY2021/22 SEC filing inputs"
-6,GIFT,8.935038,-148.719275,45.238095,100.000000,72.619048,false,233.333342,"Reported FY2021/22 SEC filing inputs"
-7,KSS,11.538462,-8.854789,57.142857,83.333333,70.238095,false,-7.371348,"Reported FY2021/22 filing/release inputs"
-8,CATO,17.598451,-3.620264,76.190476,52.380952,64.285714,false,-22.854170,"Reported FY2021/22 SEC filing inputs"
-9,DKS,26.477127,-1.072821,80.952381,38.095238,59.523810,false,75.536709,"Reported FY2021 SEC filing/release inputs"
-10,M,7.629335,-7.288232,38.095238,78.571429,58.333333,false,-4.961391,"Reported FY2021 SEC filing/release inputs"
-11,BURL,8.463162,-5.985178,40.476190,71.428571,55.952381,false,15.231887,"Reported FY2021/22 SEC filing inputs"
-12,TSCO,15.263637,-1.822808,66.666667,45.238095,55.952381,false,14.642153,"Reported FY2021/22 SEC filing inputs"
-13,RVLV,58.204087,7.811404,95.238095,11.904762,53.571429,false,-36.532628,"Reported FY2021/22 SEC filing inputs"
-14,PTON,35.114589,1.130284,83.333333,21.428571,52.380952,false,-10.295734,"Reported FY2021/22 SEC filing inputs"
-15,AAP,8.981058,-4.068767,47.619048,57.142857,52.380952,false,-57.818926,"Reported FY2021 SEC filing inputs"
-16,GAP,8.525978,-4.333516,42.857143,61.904762,52.380952,false,13.489161,"Reported FY2021 SEC filing/release inputs"
-17,ROST,23.886993,-0.119206,78.571429,26.190476,52.380952,false,57.659746,"Reported FY2021/22 SEC filing inputs"
-18,ANF,16.755248,-0.262494,71.428571,30.952381,51.190476,false,117.054716,"Reported FY2021 SEC filing inputs"
-19,AZO,-6.575075,-9.287755,11.904762,90.476190,51.190476,false,14.986036,"Existing six-company point-in-time reconstruction"
-20,BARK,59.791366,23.968751,97.619048,2.380952,50.000000,false,2.222224,"Reported FY2021/22 SEC filing inputs"
-21,COST,0.107984,-6.544847,26.190476,73.809524,50.000000,false,12.201860,"Existing six-company point-in-time reconstruction"
-22,HVT,14.378761,-0.938233,61.904762,35.714286,48.809524,false,36.212817,"Reported FY2021 SEC filing inputs"
-23,KR,-8.452512,-9.216477,9.523810,88.095238,48.809524,false,0.755258,"Reported FY2021 SEC filing/release inputs"
-24,CASY,-3.262837,-8.154250,14.285714,80.952381,47.619048,false,31.250479,"Reported FY2022 SEC filing inputs"
-25,FIVE,11.034279,-1.704658,54.761905,40.476190,47.619048,false,72.997615,"Reported FY2021/22 SEC filing inputs"
-26,FLXS,43.395591,18.781652,90.476190,4.761905,47.619048,false,11.083613,"Reported FY2021/22 SEC filing inputs"
-27,ORLY,-11.693722,-8.897099,4.761905,85.714286,45.238095,false,48.893220,"Reported FY2021 SEC filing inputs"
-28,BBY,-0.771252,-4.558958,21.428571,66.666667,44.047619,false,28.969481,"Reported FY2021/22 SEC filing inputs"
-29,LOW,0.878136,-3.743280,30.952381,54.761905,42.857143,false,29.344241,"Existing six-company point-in-time reconstruction"
-30,BJ,-8.562958,-7.144304,7.142857,76.190476,41.666667,false,-1.241554,"Reported FY2021/22 filing/release inputs"
-31,AEO,14.631773,3.062290,64.285714,16.666667,40.476190,false,9.215313,"Reported FY2021 SEC filing inputs"
-32,KMX,17.092368,14.050839,73.809524,7.142857,40.476190,false,-11.341313,"Reported FY2021/22 filing/release inputs"
-33,CWH,15.677227,11.161192,69.047619,9.523810,39.285714,false,49.263234,"Reported FY2021 SEC filing inputs"
-34,WMT,-2.576574,-4.182390,19.047619,59.523810,39.285714,false,31.085371,"Existing six-company point-in-time reconstruction"
-35,DG,1.232504,-1.772220,33.333333,42.857143,38.095238,false,-30.254043,"Reported FY2021 SEC filing inputs"
-36,BBW,12.246737,7.204758,59.523810,14.285714,36.904762,false,45.772298,"Reported FY2021/22 SEC filing inputs"
-37,TGT,-0.323354,-3.120180,23.809524,50.000000,36.904762,false,-2.835208,"Existing six-company point-in-time reconstruction"
-38,TJX,9.804336,0.793406,50.000000,23.809524,36.904762,false,52.867604,"Reported FY2021/22 SEC filing inputs"
-39,DLTR,6.595218,-0.476940,35.714286,33.333333,34.523810,false,-5.631281,"Reported FY2021/22 filing/release inputs"
-40,AN,-2.774051,-2.847847,16.666667,47.619048,32.142857,false,45.030919,"Reported FY2021 SEC filing inputs"
-41,HD,0.503645,-0.191997,28.571429,28.571429,28.571429,false,14.117978,"Existing six-company point-in-time reconstruction"
-42,SGU,-14.405707,2.208785,2.380952,19.047619,10.714286,false,48.753450,"Reported FY2021/22 SEC filing inputs"
+1,FIGS,74.080276,-24.376185,100.000000,95.652174,97.826087,true,-14.179103,reported annual financial statements
+2,RENT,43.776536,-37.877095,93.478261,97.826087,95.652174,true,-34.405147,reported annual financial statements
+3,GROV,39.303897,-4.826467,86.956522,69.565217,78.260870,true,-91.720930,reported annual financial statements
+4,AOUT,42.046457,-4.370529,89.130435,65.217391,77.173913,false,-6.813413,reported annual financial statements
+5,CPNG,10.327877,-13.099210,52.173913,93.478261,72.826087,false,15.292554,reported annual financial statements
+6,GIFT,8.935038,-148.719275,45.652174,100.000000,72.826087,false,233.333342,reported annual financial statements
+7,KSS,11.538462,-8.854789,56.521739,84.782609,70.652174,false,-7.371348,reported annual financial statements
+8,CATO,17.598451,-3.620264,76.086957,52.173913,64.130435,false,-22.854170,reported annual financial statements
+9,DKS,26.477127,-1.072821,82.608696,39.130435,60.869565,false,75.536709,reported annual financial statements
+10,M,7.629335,-7.288232,39.130435,78.260870,58.695652,false,-4.961391,reported annual financial statements
+11,MUSA,2.284966,-8.411146,34.782609,82.608696,58.695652,false,31.757117,reported annual financial statements
+12,BURL,8.463162,-5.985178,41.304348,71.739130,56.521739,false,15.231887,reported annual financial statements
+13,TSCO,15.263637,-1.822808,65.217391,45.652174,55.434783,false,14.642153,reported annual financial statements
+14,PTON,35.114589,1.130284,84.782609,23.913043,54.347826,false,-10.295734,reported annual financial statements
+15,ROST,23.886993,-0.119206,80.434783,28.260870,54.347826,false,57.659746,reported annual financial statements
+16,RVLV,58.204087,7.811404,95.652174,13.043478,54.347826,false,-36.532628,reported annual financial statements
+17,GAP,8.525978,-4.333516,43.478261,63.043478,53.260870,false,13.489161,reported annual financial statements
+18,AAP,8.981058,-4.068767,47.826087,56.521739,52.173913,false,-57.818926,reported annual financial statements
+19,ANF,16.755248,-0.262494,69.565217,32.608696,51.086957,false,117.054716,reported annual financial statements
+20,AZO,-6.575075,-9.287755,10.869565,91.304348,51.086957,false,14.986036,reported annual financial statements
+21,BARK,59.791366,23.968751,97.826087,2.173913,50.000000,false,2.222224,reported annual financial statements
+22,HVT,14.378761,-0.938233,60.869565,36.956522,48.913043,false,36.212817,reported annual financial statements
+23,COST,0.107984,-6.544847,23.913043,73.913043,48.913043,false,12.201860,reported annual financial statements
+24,KR,-8.452512,-9.216477,8.695652,89.130435,48.913043,false,0.755258,reported annual financial statements
+25,FIVE,11.034279,-1.704658,54.347826,41.304348,47.826087,false,72.997615,reported annual financial statements
+26,FLXS,43.395591,18.781652,91.304348,4.347826,47.826087,false,11.083613,reported annual financial statements
+27,OLLI,23.505049,5.700416,78.260870,17.391304,47.826087,false,-1.565307,reported annual financial statements
+28,CASY,-3.262837,-8.154250,13.043478,80.434783,46.739130,false,31.250479,reported annual financial statements
+29,SFM,1.855657,-4.127173,32.608696,58.695652,45.652174,false,42.651631,reported annual financial statements
+30,ORLY,-11.693722,-8.897099,4.347826,86.956522,45.652174,false,48.893220,reported annual financial statements
+31,BBY,-0.771252,-4.558958,19.565217,67.391304,43.478261,false,28.969481,reported annual financial statements
+32,BOOT,17.115651,8.633210,73.913043,10.869565,42.391304,false,24.441851,reported annual financial statements
+33,AEO,14.631773,3.062290,63.043478,19.565217,41.304348,false,9.215313,reported annual financial statements
+34,BJ,-8.562958,-7.144304,6.521739,76.086957,41.304348,false,-1.241554,reported annual financial statements
+35,LOW,0.878136,-3.743280,28.260870,54.347826,41.304348,false,29.344241,reported annual financial statements
+36,WMT,-2.576574,-4.182390,17.391304,60.869565,39.130435,false,31.085371,reported annual financial statements
+37,KMX,17.092368,14.050839,71.739130,6.521739,39.130435,false,-11.341313,reported annual financial statements
+38,CWH,15.677227,11.161192,67.391304,8.695652,38.043478,false,49.263234,reported annual financial statements
+39,TJX,9.804336,0.793406,50.000000,26.086957,38.043478,false,52.867604,reported annual financial statements
+40,BBW,12.246737,7.204758,58.695652,15.217391,36.956522,false,45.772298,reported annual financial statements
+41,DG,1.232504,-1.772220,30.434783,43.478261,36.956522,false,-30.254043,reported annual financial statements
+42,TGT,-0.323354,-3.120180,21.739130,50.000000,35.869565,false,-2.835208,reported annual financial statements
+43,DLTR,6.595218,-0.476940,36.956522,34.782609,35.869565,false,-5.631281,reported annual financial statements
+44,AN,-2.774051,-2.847847,15.217391,47.826087,31.521739,false,45.030919,reported annual financial statements
+45,HD,0.503645,-0.191997,26.086957,30.434783,28.260870,false,14.117978,reported annual financial statements
+46,SGU,-14.405707,2.208785,2.173913,21.739130,11.956522,false,48.753450,reported annual financial statements
