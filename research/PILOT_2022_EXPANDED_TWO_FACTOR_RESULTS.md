@@ -7,7 +7,7 @@
 - Universe: 58 current-app US companies — the original six-company pilot plus 52 additional retailers.
 - Snapshot: July 1, 2022. Newly added companies use reported financial-statement figures from company filings or results releases available by the snapshot. The original six use the existing point-in-time research reconstruction.
 - Factors: NWC / Total Assets (higher is better) and STA (lower is better).
-- Each factor is converted to a cross-sectional percentile across these 58 companies, with higher NWC/TA and lower STA receiving higher percentiles. The two percentiles are equally weighted.
+- Each factor is converted to a cross-sectional percentile across these 58 companies, with higher NWC/TA and lower STA receiving higher percentiles. The two percentiles are equally weighted. Score ties are ordered alphabetically by ticker for a deterministic ranking.
 - Portfolio: equal-weight the top three ranked companies, held from the July 1, 2022 price endpoint to the first available trading session on/after July 1, 2023.
 - Returns: Yahoo adjusted-close endpoint ratios from the existing broad return panel; benchmark is SPY over the same period.
 
