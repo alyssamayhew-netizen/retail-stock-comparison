@@ -46,6 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f research/us_152_coverage_audit/US_152_COVERAGE_AUDIT.md
+          git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RESULTS.md
           git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RETURNS.csv
           git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_SUMMARY.csv
           git add -f research/us_152_coverage_audit/US_152_UNIVERSE_BACKTEST_SUMMARY.csv
