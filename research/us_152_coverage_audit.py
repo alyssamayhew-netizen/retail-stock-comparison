@@ -157,7 +157,7 @@ def yahoo_prices(ticker,ua):
     p1=int(datetime(2022,6,25,tzinfo=timezone.utc).timestamp())
     p2=int(datetime(2026,7,12,tzinfo=timezone.utc).timestamp())
     symbol_ranges=PRICE_TICKER_HISTORY.get(ticker,[(ticker,date.min,date.max)])
-    all_dates=set(); date_symbols={}; errors=[]
+    all_dates=set(); date_symbols={}; prices_by_date={}; errors=[]
     for symbol,valid_from,valid_through in symbol_ranges:
         url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol,safe='')}?period1={p1}&period2={p2}&interval=1d&events=div%2Csplits"
         try:
@@ -167,15 +167,32 @@ def yahoo_prices(ticker,ua):
                 errors.append(f"{symbol}: {str(err)[:120]}"); continue
             item=results[0]; ts=item.get("timestamp") or []
             adj=(item.get("indicators",{}).get("adjclose") or [{}])[0].get("adjclose") or []
-            for stamp,value in zip(ts,adj):
-                if value is None: continue
+            close=(item.get("indicators",{}).get("quote") or [{}])[0].get("close") or []
+            for stamp,adj_value,close_value in zip(ts,adj,close):
+                if adj_value is None: continue
                 d=datetime.fromtimestamp(stamp,timezone.utc).date()
                 if not valid_from<=d<=valid_through: continue
-                all_dates.add(d); date_symbols.setdefault(d,symbol)
+                all_dates.add(d)
+                if d not in prices_by_date:
+                    date_symbols[d]=symbol
+                    prices_by_date[d]={"adjusted_close":float(adj_value),
+                                       "close":float(close_value) if close_value is not None else None,
+                                       "ticker":symbol}
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
             errors.append(f"{symbol}: {str(exc)[:120]}")
     return {"status":"OK" if all_dates else ("YAHOO_REQUEST_ERROR" if errors else "NO_YAHOO_CHART"),
-            "detail":"; ".join(errors)[:180],"dates":sorted(all_dates),"date_symbols":date_symbols}
+            "detail":"; ".join(errors)[:180],"dates":sorted(all_dates),
+            "date_symbols":date_symbols,"prices":prices_by_date}
+
+
+def adjusted_total_return_pct(start_adjusted_close,end_adjusted_close):
+    """Return split/dividend-adjusted holding-period return in percent."""
+    if start_adjusted_close is None or end_adjusted_close is None:
+        return None
+    start=float(start_adjusted_close); end=float(end_adjusted_close)
+    if start<=0 or end<=0:
+        return None
+    return (end/start-1.0)*100.0
 
 def next_session(dates,target):
     return next((d for d in dates if target<=d<=target+timedelta(days=7)),None)
@@ -198,12 +215,15 @@ def main():
     companies=universe(); print(f"Auditing {len(companies)} tickers across {len(SNAPSHOTS)} snapshots.")
     index=ticker_map(get_json("https://www.sec.gov/files/company_tickers_exchange.json",a.user_agent))
     a.output_dir.mkdir(parents=True,exist_ok=True); cache={}; detail=[]
+    benchmark_prices=yahoo_prices("SPY",a.user_agent)
+    if not benchmark_prices["dates"]:
+        raise RuntimeError("Yahoo Finance returned no SPY benchmark prices.")
     for n,c in enumerate(companies,1):
         t=c["ticker"]; matches=index.get(t,[])
         if len(matches)==0: status,cik,name,exchange="NO_CURRENT_SEC_TICKER_MATCH","","",""
         elif len(matches)>1: status,cik,name,exchange="AMBIGUOUS_SEC_TICKER_MATCH","","; ".join(x["sec_name"] for x in matches),""
         else: status,cik,name,exchange="MATCHED_CURRENT_SEC_TICKER_REVIEW_NAME",matches[0]["cik"],matches[0]["sec_name"],matches[0]["exchange"]
-        filings=[]; facts={}; prices={"status":"NOT_CHECKED","detail":"","dates":[]}; error=""
+        filings=[]; facts={}; prices={"status":"NOT_CHECKED","detail":"","dates":[],"date_symbols":{},"prices":{}}; error=""
         if cik:
             try:
                 if cik not in cache:
@@ -222,6 +242,12 @@ def main():
             start=next_session(prices["dates"],snap) if prices["dates"] else None
             anniversary=date(snap.year+1,snap.month,snap.day)
             end=next_session(prices["dates"],anniversary) if prices["dates"] else None
+            start_observation=prices.get("prices",{}).get(start.isoformat(),{}) if start else {}
+            end_observation=prices.get("prices",{}).get(end.isoformat(),{}) if end else {}
+            listed=not listing_metadata(t)[0] or snap>=listing_metadata(t)[0]
+            start_adjusted=start_observation.get("adjusted_close")
+            end_adjusted=end_observation.get("adjusted_close")
+            company_return=adjusted_total_return_pct(start_adjusted,end_adjusted) if listed else None
             detail.append({
              "ticker":t,"company":c["company"],"category":c["category"],"sec_mapping_status":status,
              "cik":cik,"sec_name":name,"exchange":exchange,"snapshot_date":snap.isoformat(),
@@ -243,6 +269,9 @@ def main():
              "adjusted_close_anniversary_date":end.isoformat() if end else "",
              "adjusted_close_anniversary_ticker":price_ticker_for_date(t,end,prices),
              "adjusted_close_start_available":bool(start),"adjusted_close_anniversary_available":bool(end),
+             "start_adjusted_close":start_adjusted if start_adjusted is not None else "",
+             "anniversary_adjusted_close":end_adjusted if end_adjusted is not None else "",
+             "company_total_return_pct":company_return if company_return is not None else "",
              "adjusted_close_start_status":"PRE_LISTING" if listing_metadata(t)[0] and snap<listing_metadata(t)[0] else ("OK" if start else "MISSING"),
              "adjusted_close_anniversary_status":"PRE_LISTING" if listing_metadata(t)[0] and anniversary<listing_metadata(t)[0] else ("OK" if end else "MISSING")})
         print(f"[{n}/{len(companies)}] {t}: {status}; price={prices['status']}")
@@ -262,6 +291,93 @@ def main():
     summary_path=a.output_dir/"US_152_COVERAGE_COMPANY_SUMMARY.csv"
     with summary_path.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(summary[0])); w.writeheader(); w.writerows(summary)
+
+    # Build a company-level one-year return panel and an equal-weight current-
+    # universe reference portfolio. This is not a factor-ranked strategy.
+    benchmark_by_snapshot={}
+    for snap in SNAPSHOTS:
+        anniversary=date(snap.year+1,snap.month,snap.day)
+        b_start=next_session(benchmark_prices["dates"],snap)
+        b_end=next_session(benchmark_prices["dates"],anniversary)
+        b_start_obs=benchmark_prices.get("prices",{}).get(b_start.isoformat(),{}) if b_start else {}
+        b_end_obs=benchmark_prices.get("prices",{}).get(b_end.isoformat(),{}) if b_end else {}
+        benchmark_by_snapshot[snap.isoformat()]={
+            "start_date":b_start.isoformat() if b_start else "",
+            "end_date":b_end.isoformat() if b_end else "",
+            "return_pct":adjusted_total_return_pct(b_start_obs.get("adjusted_close"),b_end_obs.get("adjusted_close")),
+        }
+
+    backtest_rows=[]
+    for row in detail:
+        benchmark=benchmark_by_snapshot.get(row["snapshot_date"],{})
+        company_return=row["company_total_return_pct"]
+        spy_return=benchmark.get("return_pct")
+        backtest_rows.append({
+            "ticker":row["ticker"],"company":row["company"],"category":row["category"],
+            "snapshot_date":row["snapshot_date"],
+            "entry_date":row["adjusted_close_start_date"],
+            "exit_date":row["adjusted_close_anniversary_date"],
+            "entry_adjusted_close":row["start_adjusted_close"],
+            "exit_adjusted_close":row["anniversary_adjusted_close"],
+            "company_total_return_pct":company_return,
+            "spy_entry_date":benchmark.get("start_date",""),
+            "spy_exit_date":benchmark.get("end_date",""),
+            "spy_total_return_pct":spy_return if spy_return is not None else "",
+            "excess_return_vs_spy_pp":float(company_return)-float(spy_return) if company_return!="" and spy_return is not None else "",
+            "price_source":"Yahoo Finance chart API adjusted close; unofficial and revisable",
+            "return_convention":"Adjusted close includes split/dividend adjustments; dividends are not added separately",
+            "status":"OK" if company_return!="" else ("PRE_LISTING" if not row["publicly_listed_at_snapshot"] else "MISSING_ENDPOINT"),
+        })
+    backtest_path=a.output_dir/"US_152_COMPANY_BACKTEST_RETURNS.csv"
+    with backtest_path.open("w",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=list(backtest_rows[0])); w.writeheader(); w.writerows(backtest_rows)
+
+    company_backtest_summary=[]
+    for c in companies:
+        rows=[r for r in backtest_rows if r["ticker"]==c["ticker"]]
+        valid=[float(r["company_total_return_pct"]) for r in rows if r["company_total_return_pct"]!=""]
+        compounded=None
+        if len(valid)==len(SNAPSHOTS):
+            compounded=1.0
+            for value in valid: compounded*=1.0+value/100.0
+            compounded=(compounded-1.0)*100.0
+        ordered=sorted(valid)
+        median=(ordered[len(ordered)//2] if len(ordered)%2 else
+                (ordered[len(ordered)//2-1]+ordered[len(ordered)//2])/2 if ordered else "")
+        company_backtest_summary.append({
+            "ticker":c["ticker"],"company":c["company"],"category":c["category"],
+            "periods_with_return":len(valid),"periods_tested":len(SNAPSHOTS),
+            "average_annual_return_pct":sum(valid)/len(valid) if valid else "",
+            "median_annual_return_pct":median,
+            "compounded_return_all_four_periods_pct":compounded if compounded is not None else "",
+            "best_annual_return_pct":max(valid) if valid else "",
+            "worst_annual_return_pct":min(valid) if valid else "",
+            "periods_beating_spy":sum(float(r["excess_return_vs_spy_pp"])>0 for r in rows if r["excess_return_vs_spy_pp"]!=""),
+        })
+    company_summary_path=a.output_dir/"US_152_COMPANY_BACKTEST_SUMMARY.csv"
+    with company_summary_path.open("w",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=list(company_backtest_summary[0])); w.writeheader(); w.writerows(company_backtest_summary)
+
+    universe_period_summary=[]
+    for snap in SNAPSHOTS:
+        rows=[r for r in backtest_rows if r["snapshot_date"]==snap.isoformat() and r["company_total_return_pct"]!=""]
+        values=[float(r["company_total_return_pct"]) for r in rows]
+        spy=benchmark_by_snapshot[snap.isoformat()]["return_pct"]
+        ordered=sorted(values)
+        median=(ordered[len(ordered)//2] if len(ordered)%2 else
+                (ordered[len(ordered)//2-1]+ordered[len(ordered)//2])/2 if ordered else "")
+        universe_period_summary.append({
+            "snapshot_date":snap.isoformat(),"companies_with_returns":len(values),"companies_in_universe":len(companies),
+            "equal_weight_universe_return_pct":sum(values)/len(values) if values else "",
+            "median_company_return_pct":median,
+            "companies_beating_spy":sum(float(r["excess_return_vs_spy_pp"])>0 for r in rows if r["excess_return_vs_spy_pp"]!=""),
+            "spy_total_return_pct":spy if spy is not None else "",
+            "equal_weight_excess_vs_spy_pp":sum(values)/len(values)-spy if values and spy is not None else "",
+        })
+    universe_summary_path=a.output_dir/"US_152_UNIVERSE_BACKTEST_SUMMARY.csv"
+    with universe_summary_path.open("w",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=list(universe_period_summary[0])); w.writeheader(); w.writerows(universe_period_summary)
+
     counts=defaultdict(int)
     for r in summary: counts[r["sec_mapping_status"]]+=1
     report=["# US 152-company historical coverage audit","",
@@ -279,10 +395,13 @@ def main():
       "- IFRS tags are diagnostic candidates only; currency units and accounting bases must not be combined without normalization.",
       "- IPO dates are manually sourced for flagged issuers and recorded with source URLs in the detailed CSV.",
       "- Tag presence does not validate debt/lease treatment, preferred stock, share counts, historical market capitalization, or formula semantics.",
-      "- Yahoo endpoint coverage is indicative, not a verified total-return series; adjusted prices may be revised.",
+      "- Company one-year returns use Yahoo adjusted close; the series is unofficial, may be revised, and may not fully capture delisting proceeds.",
+      "- The equal-weight universe return uses companies with available endpoints in each period; the included company count is shown for every period.",
+      "- This is a company-level performance backtest of the fixed current universe, not a historical factor-ranking or stock-selection strategy. The six-company factor-strategy pilot remains separate.",
       "- Current-universe survivorship bias remains. This audit does not reconstruct a point-in-time universe.",
-      "- No factor scores, rankings, strategy returns, or investment conclusions are produced.","",
-      "## Outputs","","- US_152_COVERAGE_COMPANY_SUMMARY.csv","- US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv"]
+      "- No factor scores or rankings are produced for the 152-company audit universe.","",
+      "## Outputs","","- US_152_COVERAGE_COMPANY_SUMMARY.csv","- US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv",
+      "- US_152_COMPANY_BACKTEST_RETURNS.csv","- US_152_COMPANY_BACKTEST_SUMMARY.csv","- US_152_UNIVERSE_BACKTEST_SUMMARY.csv"]
     (a.output_dir/"US_152_COVERAGE_AUDIT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     print(f"Saved outputs to {a.output_dir}")
     return 0
