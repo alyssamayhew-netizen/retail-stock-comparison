@@ -17,6 +17,11 @@ st.markdown("""
 .stApp {
     background-color: #FAF8F2;
     color: #343B35;
+    background-image:
+        radial-gradient(ellipse 210px 115px at 0% 0%, rgba(67,91,73,0.18) 0%, rgba(67,91,73,0.10) 42%, transparent 76%),
+        radial-gradient(ellipse 210px 115px at 100% 0%, rgba(67,91,73,0.18) 0%, rgba(67,91,73,0.10) 42%, transparent 76%),
+        repeating-linear-gradient(90deg, transparent 0px, transparent 17px, rgba(52,77,59,0.025) 19px, transparent 23px);
+    background-repeat: no-repeat, no-repeat, repeat;
 }
 h1, h2, h3, h4 {
     color: #344D3B !important;
@@ -105,7 +110,8 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 
-/* Curtain overlay removed: it was obscuring the Fitting Room content in Safari. */
+/* Static velvet drapes in the top corners; decorative only, never cover content. */
+.fitting-room-note { color: #526052; }
 
 </style>
 """, unsafe_allow_html=True)
