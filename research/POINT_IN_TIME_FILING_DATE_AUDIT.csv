@@ -1,0 +1,11 @@
+ticker,cohort,fiscal_period_end,form_type,filing_date,cutoff_date,eligible,source_url,notes
+FIGS,original_130,2021-12-31,10-K,2022-03-10,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1846576/000095017022003380/0000950170-22-003380-index.html,FY2021 annual report filed before cutoff.
+RENT,original_130,2022-01-31,10-K,2022-04-14,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1468327/000146832722000047/0001468327-22-000047-index-headers.html,"FY2022 annual report filed before cutoff; this is the latest annual report available by June 30, 2022."
+DIBS,original_130,2021-12-31,10-K,2022-03-03,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1600641/000160064122000023/0001600641-22-000023-index.htm,FY2021 annual report filed before cutoff.
+SONO,original_130,2021-10-02,10-K,2021-11-22,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1314727/000131472721000039/0001314727-21-000039-index.htm,FY2021 annual report filed before cutoff.
+RMCF,original_130,2022-02-28,10-K,2022-05-27,2022-06-30,TRUE,https://ir.rmcf.com/sec-filings/annual-reports,"FY2022 annual report filed May 27, 2022; subsequent 10-K/A filed June 28, still before cutoff."
+TDUP,original_130,2021-12-31,10-K,2022-03-22,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1484778/000148477822000044/0001484778-22-000044-index.htm,FY2021 annual report filed before cutoff; operating cash flow value in underlying facts is an explicitly disclosed rounded estimate.
+MOV,original_130,2022-01-31,10-K,2022-03-24,2022-06-30,TRUE,https://movadogroupinc.gcs-web.com/sec-filings/sec-filing/10-k/0000950170-22-004491,FY2022 annual report filed before cutoff.
+DLTH,original_130,2022-01-30,10-K,2022-03-25,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1649744/000164974422000008/0001649744-22-000008-index.htm,FY2022 annual report filed before cutoff.
+UAA,original_130,2021-12-31,10-K,2022-02-23,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1336917/000133691722000010/0001336917-22-000010-index.htm,FY2021 annual report filed before cutoff.
+BRLT,new_10,2021-12-31,10-K,2022-03-22,2022-06-30,TRUE,https://www.sec.gov/Archives/edgar/data/1866757/000186675722000064/,FY2021 annual report filed before cutoff; already screened in the latest-additions batch.
