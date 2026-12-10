@@ -20,7 +20,8 @@ FLOW = {
 BALANCE = {
     "current_assets", "current_liabilities", "total_assets", "cash",
     "retained_earnings", "equity", "total_liabilities", "current_debt",
-    "long_term_debt",
+    "long_term_debt", "short_term_investments", "minority_interest",
+    "preferred_stock", "net_ppe",
 }
 
 def main():
