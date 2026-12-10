@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 from research.sec_fact_selection import select_asof_facts
 
 SNAPSHOTS = [f"{year}-07-01" for year in range(2022, 2026)]
+PILOT_TICKERS = {"WMT", "TGT", "HD", "LOW", "COST", "AZO"}
 CANDIDATES = {
     "current_assets": ("instant", ["AssetsCurrent"]),
     "current_liabilities": ("instant", ["LiabilitiesCurrent"]),
@@ -64,7 +65,8 @@ def main() -> int:
         cik = row.get("cik", "").strip().zfill(10)
         if ticker in cohort_tickers and cik.strip("0"):
             issuers[ticker] = {"cik": cik, "sec_name": row.get("sec_name", "")}
-    missing = sorted(cohort_tickers - set(issuers))
+    missing = sorted(cohort_tickers - set(issuers) - PILOT_TICKERS)
+    pilot_separate = sorted(cohort_tickers & PILOT_TICKERS)
     if missing:
         print("No usable CIK in existing coverage panel for: " + ", ".join(missing))
 
@@ -118,8 +120,9 @@ def main() -> int:
     present = sum(r["status"] == "CANDIDATE_EXTRACTED_REVIEW_REQUIRED" for r in output)
     missing_rows = len(output) - present
     print(json.dumps({
-        "issuers_extracted": len(issuers), "cohort_issuers": len(cohort_tickers),
-        "missing_cik_tickers": missing, "snapshots": SNAPSHOTS,
+        "non_pilot_issuers_extracted": len(issuers), "non_pilot_expected": len(cohort_tickers - PILOT_TICKERS),
+        "pilot_tickers_handled_in_separate_harmonized_dataset": pilot_separate,
+        "missing_non_pilot_cik_tickers": missing, "snapshots": SNAPSHOTS,
         "candidate_fact_rows": present, "missing_input_rows": missing_rows,
         "output": str(out),
         "warning": "Candidate facts are not formula-approved; inspect values, tags, filing context, units and fiscal periods before scoring."
