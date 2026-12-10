@@ -6,6 +6,7 @@ on:
       - research/sec-pit-diagnostics
     paths:
       - "research/extract_original_130_sec_facts.py"
+      - "research/review_original_130_sec_facts.py"
       - "research/sec_fact_selection.py"
       - "research/POINT_IN_TIME_FILING_DATE_AUDIT.csv"
       - "research/us_152_coverage_audit/US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv"
@@ -40,10 +41,15 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python research/extract_original_130_sec_facts.py
-      - name: Upload extracted facts
+      - name: Select annual candidates and flag quality issues
+        run: python research/review_original_130_sec_facts.py
+      - name: Upload extracted and reviewed facts
         uses: actions/upload-artifact@v4
         with:
           name: original-130-sec-point-in-time-facts
-          path: research/ORIGINAL_130_SEC_POINT_IN_TIME_FACTS.csv
+          path: |
+            research/ORIGINAL_130_SEC_POINT_IN_TIME_FACTS.csv
+            research/ORIGINAL_130_SEC_SELECTED_ANNUAL_INPUT_CANDIDATES.csv
+            research/ORIGINAL_130_SEC_SELECTED_INPUT_COVERAGE.csv
           if-no-files-found: error
           retention-days: 30
