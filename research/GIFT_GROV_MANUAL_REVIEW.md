@@ -6,7 +6,7 @@
 
 ## Executive result
 
-The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, HVT, BURL, CATO, DG, BBW, FLXS, SGU, ROST, FIGS, RVLV and RENT that the automated tag scan did not identify.
+The automated SEC Company Facts scan understated historical coverage for Giftify and Grove because it did not capture Giftify's Regulation A Form 1-K or connect Grove's pre-merger audited financial statements in its April 18, 2022 S-4/A to the post-merger public ticker. Manual review also recovered filing-level values and carefully labelled calculations for AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV and SGU that the automated tag scan did not identify.
 
 | Ticker | Automated candidate groups | Manually reviewed groups | Explanation |
 |---|---:|---:|---|
