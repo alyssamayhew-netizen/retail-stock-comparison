@@ -2,7 +2,7 @@
 
 Reads the already-reviewed July 2022 cohort audit and annual coverage panel for
 issuer CIKs, then exports eligible annual USD facts as known at each July 1
-snapshot. This is an input-extraction stage, not a factor-score engine.
+snapshot. This is an input-extraction stage, not a factor-score engine. The point-in-time share-count candidate supports historical market-cap reconstruction.
 """
 from __future__ import annotations
 
