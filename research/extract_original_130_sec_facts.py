@@ -14,7 +14,10 @@ import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from research.sec_fact_selection import select_asof_facts
+try:
+    from research.sec_fact_selection import select_asof_facts
+except ModuleNotFoundError:  # Direct execution from the research/ script directory.
+    from sec_fact_selection import select_asof_facts
 
 SNAPSHOTS = [f"{year}-07-01" for year in range(2022, 2026)]
 PILOT_TICKERS = {"WMT", "TGT", "HD", "LOW", "COST", "AZO"}
