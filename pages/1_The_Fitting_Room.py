@@ -160,25 +160,17 @@ div[data-testid="stMetric"] {
     box-shadow: 0 2px 0 rgba(90,66,48,.12);
 }
 .clothing-rail .hanger {
-    position: relative;
-    width: 22px;
-    height: 15px;
-    border-top: 2px solid #526B55;
-    border-left: 2px solid #526B55;
-    border-right: 2px solid #526B55;
-    border-radius: 9px 9px 2px 2px;
-    transform: translateY(5px);
+    display: block;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 34px;
+    transform: none;
 }
-.clothing-rail .hanger:before {
-    content: "";
-    position: absolute;
-    width: 6px;
-    height: 7px;
-    border: 2px solid #526B55;
-    border-bottom: 0;
-    border-radius: 7px 7px 0 0;
-    left: 6px;
-    top: -10px;
+.clothing-rail .hanger svg {
+    display: block;
+    width: 38px;
+    height: 34px;
+    overflow: visible;
 }
 .clothing-rail .rail-label {
     color: #806B58;
@@ -211,7 +203,10 @@ st.markdown("""
 st.markdown("""
 <div class="clothing-rail" aria-hidden="true">
     <span class="rail-label">THE LOOK</span>
-    <span class="rail-rod"></span><span class="hanger"></span><span class="hanger"></span><span class="hanger"></span>
+    <span class="rail-rod"></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span class="rail-rod"></span>
 </div>
 """, unsafe_allow_html=True)
