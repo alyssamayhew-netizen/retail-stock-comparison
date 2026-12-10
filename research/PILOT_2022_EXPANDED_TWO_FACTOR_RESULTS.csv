@@ -69,7 +69,7 @@ rank,ticker,nwc_to_assets_pct,sta_pct,nwc_percentile,sta_percentile,two_factor_s
 68,DBGI,-82.967647,-49.717656,0.714286,98.571429,49.642857,FALSE,-96.737623762,reported annual financial statements; filing-date screened
 69,ESCA,48.793874,9.319375,92.857143,6.428571,49.642857,FALSE,13.020284683,reported annual financial statements; filing-date screened
 70,BARK,59.791366,23.968751,97.142857,2.142857,49.642857,FALSE,2.222224000,reported annual financial statements
-71,SHOE,35.496341,0.860311,78.571429,20.714286,49.642857,FALSE,15.694387239,reported annual financial statements
+71,SHOE,35.496341,0.860311,78.571429,20.714286,49.642857,FALSE,,reported annual financial statements; historical security traded as SCVL on Nasdaq at snapshot; return-panel mapping under current SHOE symbol requires identity verification
 72,CRI,36.932104,2.232809,82.142857,16.428571,49.285714,FALSE,10.222679000,reported annual financial statements
 73,PTON,35.114589,1.130284,77.857143,19.285714,48.571429,FALSE,-10.295734000,reported annual financial statements
 74,ROST,23.886993,-0.119206,70.000000,27.142857,48.571429,FALSE,57.659746000,reported annual financial statements
