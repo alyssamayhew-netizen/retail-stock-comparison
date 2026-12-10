@@ -10,6 +10,7 @@
 - Important ticker correction: the issuer currently identified as GIFT traded as RSTN on OTCQB on July 1, 2022. GIFT became its Nasdaq ticker in October 2024. Its historical price-panel return is excluded from the results pending verification of the RSTN-to-GIFT security mapping.
 - The issuer currently identified as SHOE traded as SCVL on Nasdaq at the snapshot date; the ticker changed to SHOE on June 12, 2026. Its historical price-panel return is also excluded pending verification of the SCVL-to-SHOE security mapping.
 - The Gap, Inc. traded as GPS on NYSE at the snapshot date; it changed its ticker to GAP on August 22, 2024. Its historical return is excluded pending verification of the GPS-to-GAP security mapping.
+- Tandy Leather Factory traded OTC as TLFA on July 1, 2022 after being delisted from Nasdaq in 2021. Its current/relisted TLF symbol does not match the snapshot symbol; historical returns are excluded pending identity verification.
 - Factors: NWC / Total Assets = (Current Assets − Current Liabilities) / Total Assets (higher is better); STA = (Net Income − Operating Cash Flow) / Total Assets (lower is better).
 - Each factor is converted to a cross-sectional percentile across the 140-company sample. Ties receive average ranks; factor percentiles are averaged equally. Score ties are ordered alphabetically by ticker.
 - Portfolio: equal-weight the top three ranked companies, held from the July 1, 2022 price endpoint to the first available trading session on/after July 1, 2023.
@@ -63,7 +64,7 @@ All figures below are USD millions (rounded to three decimals); source records p
 | 14 | AOUT | 42.05% | -4.37% | 73.57 | -6.81% |
 | 15 | GOLF | 24.24% | -6.48% | 72.14 | 33.75% |
 | 16 | HOUR | 13.62% | -15.84% | 72.14 | -34.65% |
-| 17 | TLF | 52.33% | -3.23% | 72.14 | -9.85% |
+| 17 | TLF | 52.33% | -3.23% | 72.14 | Not validated (historical ticker mapping) |
 | 18 | GCO | 17.80% | -8.00% | 71.79 | -46.30% |
 | 19 | BKE | 18.27% | -7.29% | 71.43 | 41.50% |
 | 20 | VRA | 38.88% | -3.80% | 69.64 | 48.86% |
