@@ -567,6 +567,106 @@ with st.expander("Important limitations"):
     )
 
 # ==========================================
+# ==========================================
+# EXPANDED 2022 TWO-FACTOR STUDY
+# ==========================================
+
+st.divider()
+st.subheader("🧮 Expanded 2022 two-factor study")
+st.caption(
+    "This is the completed 2022 cross-sectional study covering 140 companies "
+    "(the original 130-company cohort plus 10 additions). It uses NWC / Total Assets "
+    "and STA only. It is separate from the six-company, ten-factor pilot above."
+)
+
+@st.cache_data
+def load_expanded_2022_results():
+    results = pd.read_csv("research/PILOT_2022_EXPANDED_TWO_FACTOR_RESULTS.csv")
+    returns = pd.read_csv("research/ORIGINAL_130_COMPANY_ANNUAL_BACKTEST_RETURNS.csv")
+    for column in [
+        "rank", "nwc_to_assets_pct", "sta_pct", "nwc_percentile",
+        "sta_percentile", "two_factor_score", "forward_return_pct",
+    ]:
+        results[column] = pd.to_numeric(results[column], errors="coerce")
+    returns["snapshot_date"] = returns["snapshot_date"].astype(str)
+    returns["spy_total_return_pct"] = pd.to_numeric(
+        returns["spy_total_return_pct"], errors="coerce"
+    )
+    spy_rows = returns.loc[
+        returns["snapshot_date"] == "2022-07-01", "spy_total_return_pct"
+    ].dropna()
+    if spy_rows.empty:
+        raise ValueError("The July 2022 SPY benchmark return is missing.")
+    return results.sort_values(["rank", "ticker"]), float(spy_rows.iloc[0])
+
+
+try:
+    expanded_2022, expanded_2022_spy = load_expanded_2022_results()
+except Exception as error:
+    st.error("The expanded 2022 two-factor results could not be loaded.")
+    st.caption(str(error))
+    st.exception(error)
+    st.stop()
+
+expanded_top_three = expanded_2022.loc[
+    expanded_2022["selected_top_three"].astype(str).str.upper().eq("TRUE")
+].sort_values("rank")
+if len(expanded_top_three) != 3:
+    st.error("The expanded 2022 study does not contain exactly three selected companies.")
+    st.stop()
+
+expanded_portfolio_return = float(expanded_top_three["forward_return_pct"].mean())
+expanded_difference = expanded_portfolio_return - expanded_2022_spy
+study_metrics = st.columns(4)
+with study_metrics[0]:
+    st.metric("Companies ranked", f"{expanded_2022['ticker'].nunique()}")
+with study_metrics[1]:
+    st.metric("Top-three portfolio", f"{expanded_portfolio_return:+.2f}%")
+with study_metrics[2]:
+    st.metric("SPY benchmark", f"{expanded_2022_spy:+.2f}%")
+with study_metrics[3]:
+    st.metric("Difference vs. SPY", f"{expanded_difference:+.2f} pp")
+
+st.markdown("#### Top-three selections")
+top_three_display = expanded_top_three[
+    ["rank", "ticker", "two_factor_score", "forward_return_pct"]
+].rename(columns={
+    "rank": "Rank",
+    "ticker": "Ticker",
+    "two_factor_score": "Two-factor score",
+    "forward_return_pct": "One-year return (%)",
+})
+st.dataframe(top_three_display, hide_index=True, use_container_width=True)
+
+with st.expander("View the complete 140-company ranking"):
+    ranked_display = expanded_2022[
+        [
+            "rank", "ticker", "nwc_to_assets_pct", "sta_pct",
+            "nwc_percentile", "sta_percentile", "two_factor_score",
+            "forward_return_pct", "input_basis",
+        ]
+    ].rename(columns={
+        "rank": "Rank",
+        "ticker": "Ticker",
+        "nwc_to_assets_pct": "NWC / Assets (%)",
+        "sta_pct": "STA (%)",
+        "nwc_percentile": "NWC percentile",
+        "sta_percentile": "STA percentile",
+        "two_factor_score": "Two-factor score",
+        "forward_return_pct": "One-year return (%)",
+        "input_basis": "Input notes",
+    })
+    st.dataframe(ranked_display, hide_index=True, use_container_width=True)
+
+st.caption(
+    "The 2022 study uses the annual financial statements available by the June 30, 2022 "
+    "cutoff and measures the following one-year adjusted-close return. It is a reduced "
+    "two-factor model, not the full ten-factor app model. The top-three return is an "
+    "equal-weight average; the benchmark is SPY over the same period. Historical price "
+    "data is unofficial and revisable."
+)
+
+
 # ORIGINAL 130-COMPANY BACKTEST PROGRESS
 # ==========================================
 
@@ -628,7 +728,7 @@ progress_table = pd.DataFrame([
     {"Workstream": "July 2022 filing/tradability audit", "Coverage": "130 / 130", "Status": "Completed"},
     {"Workstream": "Annual company return panel (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
     {"Workstream": "Usable annual company returns", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
-    {"Workstream": "Full ten-factor scoring across all years", "Coverage": "6 / 130 companies", "Status": "Expansion in progress"},
+    {"Workstream": "Full ten-factor scoring across all years", "Coverage": "6 / 130 companies", "Status": "Six-company pilot only; not completed for full cohort"},
     {"Workstream": "2022 expanded two-factor analysis", "Coverage": "140-company result set", "Status": "Completed separately"},
 ])
 st.dataframe(progress_table, hide_index=True, use_container_width=True)
