@@ -110,6 +110,21 @@ hr {
     margin-bottom: 18px;
     text-align: center;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    position: relative;
+    border-left: 1px solid #D8D1C1;
+    border-right: 1px solid #D8D1C1;
+    box-shadow: 0 5px 0 #E9E4D9, 0 8px 15px rgba(58,55,45,.06);
+}
+.receipt-header:before {
+    content: "";
+    display: block;
+    width: 92px;
+    height: 12px;
+    margin: -22px auto 12px;
+    border: 2px solid #A9A18F;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: #E8E3D8;
 }
 .receipt-kicker {
     display: inline-block;
@@ -131,6 +146,43 @@ hr {
 .receipt-header p { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .main .block-container hr { border-top: 1px dashed #C9C2B3; }
 
+/* FILE-FOLDER TABS: visual labels for the research desk sections. */
+.research-folder-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: end;
+    margin: 18px 0 22px;
+    border-bottom: 2px solid #D8D1C1;
+}
+.research-folder-tabs span {
+    display: inline-block;
+    padding: 8px 13px 7px;
+    color: #526052;
+    background: #E7EDE2;
+    border: 1px solid #CFD8C9;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+.research-folder-tabs span:nth-child(2) { background: #F7EDE5; border-color: #E9D8CA; }
+.research-folder-tabs span:nth-child(3) { background: #F5E8E9; border-color: #E8D4D6; }
+.research-section-stamp {
+    display: inline-block;
+    margin: 5px 0 7px;
+    padding: 3px 8px;
+    border: 1px solid #B8C6B1;
+    border-radius: 4px;
+    color: #526B55;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    transform: rotate(-1deg);
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -148,6 +200,14 @@ st.markdown("""
     <p style="color:#526052;font-size:16px;margin:0;">
         See what our strategies selected — and what happened next.
     </p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="research-folder-tabs" aria-hidden="true">
+    <span>📁 Factor Pilot</span>
+    <span>📁 Strategy Results</span>
+    <span>📁 Company Records</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -268,6 +328,7 @@ except Exception as error:
 # SNAPSHOT AND COMPANY CONTROLS
 # ==========================================
 
+st.markdown('<span class="research-section-stamp">RESEARCH FILE · 01</span>', unsafe_allow_html=True)
 st.subheader("🧪 Six-company factor-strategy pilot")
 st.caption(
     "The first research panel follows six selected US retailers across four annual "
@@ -655,6 +716,7 @@ with st.expander("Important limitations"):
 # ==========================================
 
 st.divider()
+st.markdown('<span class="research-section-stamp">RECORDS · 02</span>', unsafe_allow_html=True)
 st.subheader("🧮 Expanded 2022 two-factor study")
 st.caption(
     "This is the completed 2022 cross-sectional study covering 140 companies "
@@ -754,6 +816,7 @@ st.caption(
 # ==========================================
 
 st.divider()
+st.markdown('<span class="research-section-stamp">ARCHIVE FILE · 03</span>', unsafe_allow_html=True)
 st.subheader("📚 Original 130-company backtest progress")
 st.caption(
     "This expanded panel follows the original 130-company cohort through four "
