@@ -914,21 +914,6 @@ with history_tab:
     with progress_metrics[3]:
         st.metric("Full-model sample", f"{full_factor_companies} / {expected_companies}")
 
-    st.markdown("#### What information is included?")
-    progress_table = pd.DataFrame([
-        {"Workstream": "Historical company and ticker review", "Coverage": "130 / 130", "Status": "Completed"},
-        {"Workstream": "Annual stock return records (4 periods)", "Coverage": f"{len(original_returns)} / {expected_rows} rows", "Status": "Consolidated"},
-        {"Workstream": "Usable stock return records", "Coverage": f"{usable_rows} / {expected_rows}", "Status": "14 identity-review rows remain blank"},
-        {"Workstream": "Full ten-factor historical scoring", "Coverage": "6 companies", "Status": "Completed for this sample; wider historical scoring is not yet available"},
-        {"Workstream": "Separate two-factor strategy", "Coverage": "140-company result set", "Status": "Completed separately"},
-    ])
-    st.dataframe(progress_table, hide_index=True, use_container_width=True)
-    st.caption(
-        f"{identity_review_rows} return rows are intentionally withheld pending historical "
-        "security/ticker identity review. No current ticker price series is substituted "
-        "for an unresolved historical security."
-    )
-
     st.markdown("#### Company-by-company annual stock returns")
     snapshot_options = sorted(original_returns["snapshot_date"].unique())
     selected_original_snapshot = st.selectbox(
