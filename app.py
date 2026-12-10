@@ -20,5 +20,15 @@ fitting_room_page = st.Page(
     icon="🪞"
 )
 
-navigation = st.navigation([store_page, fitting_room_page])
+back_office_page = st.Page(
+    "pages/2_The_Back_Office.py",
+    title="The Back Office",
+    icon="🗂️"
+)
+
+navigation = st.navigation([
+    store_page,
+    fitting_room_page,
+    back_office_page
+])
 navigation.run()
