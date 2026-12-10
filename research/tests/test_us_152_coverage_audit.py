@@ -1,9 +1,10 @@
 import gzip
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
+from unittest.mock import patch
 
-from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START, PRICE_TICKER_HISTORY, adjusted_total_return_pct)
+from research.us_152_coverage_audit import (decode_json_response, eligible_filing, fact_coverage, filings_from_blocks, next_session, ticker_map, universe, price_ticker_for_date, LISTING_START, PRICE_TICKER_HISTORY, adjusted_total_return_pct, yahoo_prices)
 
 
 class US152CoverageAuditTests(unittest.TestCase):
@@ -113,6 +114,20 @@ class US152CoverageAuditTests(unittest.TestCase):
         self.assertTrue(coverage['total_assets']['present'])
         self.assertEqual(coverage['total_assets']['periods'], 1)
         self.assertTrue(coverage['operating_income']['present'])
+
+    def test_yahoo_prices_preserves_adjusted_close_by_iso_date(self):
+        stamp = int(datetime(2022, 7, 1, tzinfo=timezone.utc).timestamp())
+        payload = {"chart": {"result": [{
+            "timestamp": [stamp],
+            "indicators": {
+                "adjclose": [{"adjclose": [10.5]}],
+                "quote": [{"close": [10.0]}],
+            },
+        }]}}
+        with patch("research.us_152_coverage_audit.get_json", return_value=payload):
+            result = yahoo_prices("TEST", "Test User test@example.com")
+        self.assertEqual(result["prices"]["2022-07-01"]["adjusted_close"], 10.5)
+        self.assertEqual(result["date_symbols"][date(2022, 7, 1)], "TEST")
 
     def test_adjusted_total_return_uses_endpoint_ratio(self):
         self.assertAlmostEqual(adjusted_total_return_pct(100.0, 125.0), 25.0)
