@@ -1,4 +1,4 @@
-# Manual historical coverage review: AOUT, BBW, BURL, CATO, DG, FIGS, FLXS, GIFT, GROV, HVT, RENT, ROST, RVLV, and SGU
+# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, and SGU
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-09  
@@ -24,6 +24,9 @@ The automated SEC Company Facts scan understated historical coverage for Giftify
 | RVLV | 14 / 19 (2022 snapshot) | 16 / 19 | The 2021 10-K explicitly reports no outstanding line-of-credit borrowings. Short-term investments, minority interest and preferred stock are not separately quantified. |
 | SGU | 13 / 19 | 14 / 19 | The 2021 10-K supports derived total liabilities from total assets less total partners’ capital. Partnership capital is not treated as shareholder equity or retained earnings. |
 | ROST | 14 / 19 | Filing-level review | The 2021 10-K supports gross profit, operating income, zero current funded debt, long-term debt, zero preferred stock, and derived total liabilities. Short-term investments and minority interest are not separately available. |
+| BARK | 14 / 19 | Filing-level review | The fiscal-2022 10-K supports the reviewed operating, cash-flow, balance-sheet, debt, PPE, and preferred-stock facts; cash capex is distinguished from non-cash PPE additions. |
+| CPNG | 14 / 19 | Filing-level review | The 2021 10-K supports current and long-term funded debt, preferred units, and the operating/cash-flow/balance-sheet facts; gross profit is derived from revenue less cost of sales. |
+| PTON | 14 / 19 | Filing-level review | The fiscal-2021 10-K supports marketable securities, convertible notes, preferred-stock conversion, and the cash-versus-accrued PPE capex distinction. |
 
 RENT's $3.5 million current debt is the separately disclosed short-term financing included in accrued expenses; its preferred-stock zero reflects that the IPO converted all outstanding redeemable preferred shares into common stock and none remained outstanding at January 31, 2022. AOUT's current and long-term funded-debt zeroes are supported by the explicit no-borrowings disclosure and the absence of other funded-debt lines on its balance sheet; preferred stock is explicitly none issued or outstanding. Current and noncurrent operating lease liabilities are excluded from funded debt. Short-term investments and minority interest remain blank because they are not separately reported.
 
