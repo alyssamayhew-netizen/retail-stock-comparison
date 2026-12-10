@@ -246,3 +246,17 @@ BARK's fiscal-2022 Form 10-K covers the year ended March 31, 2022 and was filed 
 - **Short-term investments and minority interest:** not separately reported; left blank rather than inferred to be zero.
 
 Source: [BARK fiscal-2022 Form 10-K](https://www.sec.gov/Archives/edgar/data/1819574/000181957422000049/bark-20220331.htm), filed May 31, 2022; audited balance sheet F-6, operations F-7, cash flows F-9, debt note F-24–F-25, and preferred-stock note F-27.
+
+## CPNG — Coupang, Inc.
+
+Coupang's 2021 Form 10-K was filed before the July 1, 2022 snapshot and contains audited consolidated financial statements for the year ended December 31, 2021. Statements are presented in thousands of U.S. dollars; the facts file converts them to USD.
+
+- **Operating performance:** revenue $18.406 billion, gross profit derived at $2.951 billion (revenue less cost of sales; no separate gross-profit subtotal), operating loss $1.494 billion, and net loss $1.543 billion.
+- **Cash flow and investment:** operating cash flow was negative $410.578 million; purchases of property and equipment were negative $673.663 million. Capex records the cash purchase line, not net investing cash flow.
+- **Balance sheet:** current assets $5.637 billion, current liabilities $4.744 billion, total assets $8.642 billion, cash and cash equivalents $3.488 billion, net PPE $1.348 billion, total liabilities $6.466 billion, and stockholders'/members' equity $2.176 billion. Reported current and total liabilities include lease obligations.
+- **Debt:** current debt is $349.528 million, comprising $7.811 million of short-term borrowings plus $341.717 million current portion of long-term debt. Long-term debt is $283.190 million. Operating lease obligations and defined severance benefits are excluded from funded debt.
+- **Preferred stock:** $0; no redeemable convertible preferred units were authorized, issued, or outstanding at December 31, 2021.
+- **Retained earnings:** accumulated deficit of $5.651 billion is used as a clearly labelled retained-earnings proxy.
+- **Short-term investments and minority interest:** not separately reported; left blank. Cash equivalents are not reclassified as short-term investments.
+
+Source: [Coupang 2021 Form 10-K](https://www.sec.gov/Archives/edgar/data/1834584/000183458422000015/cpng-20211231.htm), audited balance sheet p. 70, operations p. 71, and cash flows p. 74.
