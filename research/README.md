@@ -1,6 +1,6 @@
 # Historical retail-stock research diagnostics
 
-This folder is intentionally separate from the live Streamlit app. The current research branch is validating whether a small, fixed-universe retrospective test can be built from defensible point-in-time data. No research code here is connected to the live Store or Fitting Room.
+This folder contains research-only historical analysis and point-in-time data diagnostics. The Back Office page displays separate exploratory research outputs; no historical values are fed into the live Store or Fitting Room.
 
 ## Latest backtesting deliverables (December 10, 2026)
 
