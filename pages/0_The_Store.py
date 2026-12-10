@@ -33,26 +33,6 @@ h1, h2, h3, h4 {
     color: #344D3B !important;
 }
 
-/* VISIBLE STORE-FLOOR DETAIL: a small in-flow shop sign with shelf-like trim. */
-.store-floor-accent {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 38px;
-    margin: 0 0 12px 0;
-    padding: 6px 16px;
-    border-top: 2px solid #A9B99F;
-    border-bottom: 2px solid #D8C9AD;
-    background: repeating-linear-gradient(90deg, #E5EDE1 0px, #E5EDE1 54px, #EDF1E8 54px, #EDF1E8 108px);
-    color: #435B49;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    position: relative;
-}
-.store-floor-bag { font-size: 18px; margin-left: 5px; }
-
 /* STORE HEADER */
 .store-header {
     background: linear-gradient(120deg, #E5EDE1 0%, #F5EBDD 58%, #F4E2E3 100%);
@@ -258,6 +238,15 @@ div[data-testid="stExpander"] {
     padding: 14px 16px;
     min-height: 92px;
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
+    position: relative;
+    overflow: hidden;
+}
+.aisle-card::before {
+    content: "";
+    display: block;
+    height: 4px;
+    margin: -14px -16px 12px -16px;
+    background: linear-gradient(90deg, #A8B99F, #E7D8C5, #E8CFCF);
 }
 .aisle-card .aisle-icon {
     font-size: 20px;
@@ -324,13 +313,6 @@ div[data-testid="stMetric"], div[data-testid="stExpander"] {
 # ==========================================
 # STORE HEADER
 # ==========================================
-
-st.markdown("""
-<div class="store-floor-accent">
-    <span>✦</span><span> THE STOCK SHOP </span><span>✦</span>
-    <span class="store-floor-bag">🛍️</span>
-</div>
-""", unsafe_allow_html=True)
 
 st.markdown("""
 <div class="store-header">
