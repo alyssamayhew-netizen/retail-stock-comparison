@@ -168,7 +168,8 @@ def yahoo_prices(ticker,ua):
             item=results[0]; ts=item.get("timestamp") or []
             adj=(item.get("indicators",{}).get("adjclose") or [{}])[0].get("adjclose") or []
             close=(item.get("indicators",{}).get("quote") or [{}])[0].get("close") or []
-            for stamp,adj_value,close_value in zip(ts,adj,close):
+            for i,(stamp,adj_value) in enumerate(zip(ts,adj)):
+                close_value=close[i] if i<len(close) else None
                 if adj_value is None: continue
                 d=datetime.fromtimestamp(stamp,timezone.utc).date()
                 if not valid_from<=d<=valid_through: continue
