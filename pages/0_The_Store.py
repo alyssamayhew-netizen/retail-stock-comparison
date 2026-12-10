@@ -363,7 +363,10 @@ div[data-testid="stMetric"], div[data-testid="stExpander"] {
 
 st.markdown("""
 <div class="store-header">
-    <div class="store-awning" aria-hidden="true">''' + '<span></span>' * 8 + '''</div>
+    <div class="store-awning" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
     <div class="section-label">THE RETAIL STOCK SHOP</div>
     <h1>🛍️ Welcome to the Stock Shop</h1>
     <p>Browse, compare and discover retail companies
