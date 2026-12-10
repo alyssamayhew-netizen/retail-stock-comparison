@@ -282,6 +282,20 @@ div[data-testid="stMetric"], div[data-testid="stExpander"] {
     z-index: 1;
 }
 
+
+/* A faint shopping-bag watermark adds a little storefront personality. */
+.main .block-container::after {
+    content: "🛍️";
+    position: fixed;
+    right: 3vw;
+    bottom: 3vh;
+    font-size: 150px;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(-12deg);
+}
+
 </style>
 """, unsafe_allow_html=True)
 
