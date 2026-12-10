@@ -1004,10 +1004,26 @@ leaderboard = leaderboard.rename(columns={
     "Category_Universe": "Retail Category"
 })
 
+# Carry the live model recommendation into the storefront so each company
+# can be identified at a glance. The row tint mirrors the store-header palette.
+signal_by_ticker = recommendation_df.set_index("Ticker")["Recommendation"]
+leaderboard["Model Signal"] = leaderboard["Ticker"].map(signal_by_ticker)
 
+def style_signal_rows(row):
+    signal = row.get("Model Signal")
+    backgrounds = {
+        "BUY": "#E5EDE1",              # soft sage
+        "HOLD": "#F5EBDD",             # warm cream
+        "SELL": "#F4E2E3",             # soft blush
+        "Insufficient data": "#F1F0EB"
+    }
+    background = backgrounds.get(signal, "#FFFFFF")
+    return [f"background-color: {background}; color: #343B35"] * len(row)
+
+styled_leaderboard = leaderboard.style.apply(style_signal_rows, axis=1)
 
 selection_event = st.dataframe(
-    leaderboard,
+    styled_leaderboard,
     use_container_width=True,
     hide_index=True,
     on_select="rerun",
@@ -1018,7 +1034,8 @@ selection_event = st.dataframe(
         "Risk Score": st.column_config.NumberColumn("Risk", format="%.1f"),
         "Valuation Score": st.column_config.NumberColumn("Valuation", format="%.1f"),
         "Quality Score": st.column_config.NumberColumn("Quality", format="%.1f"),
-        "Overall Score": st.column_config.NumberColumn("Overall Score", format="%.2f")
+        "Overall Score": st.column_config.NumberColumn("Overall Score", format="%.2f"),
+        "Model Signal": st.column_config.TextColumn("Model Signal")
     }
 )
 
