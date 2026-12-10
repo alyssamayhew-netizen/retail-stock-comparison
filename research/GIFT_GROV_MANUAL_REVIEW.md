@@ -1,4 +1,4 @@
-# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, SGU, and TGT, and WMT
+# Manual historical coverage review: AOUT, BARK, BBW, BURL, CATO, CPNG, DG, FIGS, FLXS, GIFT, GROV, HVT, PTON, RENT, ROST, RVLV, SGU, TGT, and WMT
 
 **Branch:** `research/sec-pit-diagnostics`  
 **Review date:** 2026-12-10  
