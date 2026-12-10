@@ -24,4 +24,4 @@ The live dataset already contains GIFT and GROV rows. GIFT has populated current
 
 ## Conclusion
 
-The manual recovery for all seventeen reviewed companies improves the research audit and documents what was knowable at the July 2022 snapshot. It does not justify changing the current scoring dataset. No changes to the main branch or live app are authorized by this research result.
+The manual recovery for all nineteen reviewed companies improves the research audit and documents what was knowable at the July 2022 snapshot. It does not justify changing the current scoring dataset. No changes to the main branch or live app are authorized by this research result.
