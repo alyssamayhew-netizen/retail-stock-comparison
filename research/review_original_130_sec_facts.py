@@ -5,6 +5,7 @@ This is a mechanical first-pass selection, not final accounting validation.
 It preserves missing cells and flags stale balance-sheet facts for review.
 """
 from pathlib import Path
+# Keep the review pipeline independent from the SEC extraction step.
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
