@@ -111,6 +111,17 @@ hr {
     text-align: center;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
+.receipt-kicker {
+    display: inline-block;
+    color: #526052;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    border: 1px solid #C9C2B3;
+    padding: 5px 12px;
+    margin-bottom: 5px;
+    transform: rotate(-1deg);
+}
 .receipt-header h1 {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
     letter-spacing: 1px;
@@ -130,9 +141,7 @@ hr {
 
 st.markdown("""
 <div class="receipt-header">
-    <div style="color:#526052;font-size:13px;font-weight:700;letter-spacing:1px;">
-        THE RETAIL STOCK SHOP · HISTORICAL RESEARCH
-    </div>
+    <div class="receipt-kicker">✦ RESEARCH DESK · RECORDS & RESULTS ✦</div>
     <h1 style="color:#344D3B;font-size:36px;margin:6px 0;">
         🗂️ The Back Office
     </h1>
