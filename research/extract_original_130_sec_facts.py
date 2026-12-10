@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import os
 import time
@@ -46,7 +47,10 @@ def read_csv(path: Path) -> list[dict]:
 def get_json(url: str, user_agent: str) -> dict:
     req = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"})
     with urlopen(req, timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))
+        raw = response.read()
+        if raw[:2] == b"\\x1f\\x8b":
+            raw = gzip.decompress(raw)
+        return json.loads(raw.decode("utf-8"))
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
