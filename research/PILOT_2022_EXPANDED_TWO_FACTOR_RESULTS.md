@@ -6,7 +6,7 @@
 
 - Universe: 140 current-app US companies — the original six-company pilot plus 134 additional retailers.
 - Snapshot: July 1, 2022. **Point-in-time eligibility rule:** use the latest annual financial statements actually filed or publicly released no later than June 30, 2022. Fiscal year-end alone is not sufficient. When a newer fiscal-year report was not yet public by the cutoff, use the latest older report that was public. Never use a later filing to backfill a historical snapshot.
-- Filing-date and tradability audit is underway for the original 130 issuers. The current audit log records 49 of 130 original issuers and two additional new-batch issuers (BRLT and HOUR); all audited securities were tradable by the snapshot date.
+- Filing-date and tradability audit is underway for the original 130 issuers. The current audit log records 59 of 130 original issuers and two additional new-batch issuers (BRLT and HOUR); all audited securities were tradable by the snapshot date.
 - Important ticker correction: the issuer currently identified as GIFT traded as RSTN on OTCQB on July 1, 2022. GIFT became its Nasdaq ticker in October 2024. Its historical price-panel return is excluded from the results pending verification of the RSTN-to-GIFT security mapping.
 - Factors: NWC / Total Assets = (Current Assets − Current Liabilities) / Total Assets (higher is better); STA = (Net Income − Operating Cash Flow) / Total Assets (lower is better).
 - Each factor is converted to a cross-sectional percentile across the 140-company sample. Ties receive average ranks; factor percentiles are averaged equally. Score ties are ordered alphabetically by ticker.
