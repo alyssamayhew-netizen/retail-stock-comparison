@@ -204,9 +204,9 @@ st.markdown("""
 <div class="clothing-rail" aria-hidden="true">
     <span class="rail-label">THE LOOK</span>
     <span class="rail-rod"></span>
-    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 7 C19 3 22 2 24 4 C26 6 24 9 21 10 L5 27 L33 27 Z" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 8 C19 5 21 3 23 3 C26 3 28 6 26 9 C25 11 22 12 20 13 L4 27 Q3 29 6 29 H32 Q35 29 34 27 L20 13" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 8 C19 5 21 3 23 3 C26 3 28 6 26 9 C25 11 22 12 20 13 L4 27 Q3 29 6 29 H32 Q35 29 34 27 L20 13" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="hanger"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M19 8 C19 5 21 3 23 3 C26 3 28 6 26 9 C25 11 22 12 20 13 L4 27 Q3 29 6 29 H32 Q35 29 34 27 L20 13" fill="none" stroke="#526B55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span class="rail-rod"></span>
 </div>
 """, unsafe_allow_html=True)
