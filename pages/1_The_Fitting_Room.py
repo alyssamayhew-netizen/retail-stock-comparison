@@ -110,7 +110,25 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 12px rgba(52, 77, 59, 0.035);
 }
 
-/* Static velvet drapes in the top corners; decorative only, never cover content. */
+/* STATIC VELVET DRAPES: decorative swags in the top corners only.
+   They are painted into the content background, never layered over controls. */
+.main .block-container {
+    position: relative;
+    background-image:
+        radial-gradient(ellipse 190px 112px at 0% 0%,
+            rgba(52,77,59,0.96) 0%, rgba(82,107,85,0.94) 42%,
+            rgba(107,128,105,0.82) 64%, transparent 100%),
+        radial-gradient(ellipse 190px 112px at 100% 0%,
+            rgba(52,77,59,0.96) 0%, rgba(82,107,85,0.94) 42%,
+            rgba(107,128,105,0.82) 64%, transparent 100%),
+        repeating-linear-gradient(90deg,
+            rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.02) 10px,
+            rgba(34,55,40,0.10) 18px, rgba(255,255,255,0.04) 26px);
+    background-size: 190px 112px, 190px 112px, 100% 0px;
+    background-position: top left, top right, top left;
+    background-repeat: no-repeat;
+    padding-top: 1.2rem;
+}
 .fitting-room-note { color: #526052; }
 
 </style>
