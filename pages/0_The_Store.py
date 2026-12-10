@@ -434,7 +434,7 @@ def reset_customization():
                 st.session_state[f"filter_max_{value_column}"] = float(values.max())
 
 selected_formulas = {}
-with st.sidebar.expander("🧮 Choose formulas for scoring", expanded=True):
+with st.sidebar.expander("🧮 Choose formulas for scoring", expanded=False):
     st.caption("Unselected formulas won't contribute to the category or overall scores.")
     for group, formulas in formula_options.items():
         st.markdown(f"**{group}**")
