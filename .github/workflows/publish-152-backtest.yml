@@ -1,0 +1,48 @@
+name: Publish 152-company backtest outputs
+
+on:
+  push:
+    branches:
+      - research/sec-pit-diagnostics
+    paths:
+      - ".github/workflows/publish-152-backtest.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Download completed 152-company audit artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: us-152-coverage-audit
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 48496319009
+          path: research/us_152_coverage_audit
+
+      - name: Commit generated backtest data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/us_152_coverage_audit/US_152_COVERAGE_AUDIT.md
+          git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RESULTS.md
+          git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_RETURNS.csv
+          git add -f research/us_152_coverage_audit/US_152_COMPANY_BACKTEST_SUMMARY.csv
+          git add -f research/us_152_coverage_audit/US_152_UNIVERSE_BACKTEST_SUMMARY.csv
+          git add -f research/us_152_coverage_audit/US_152_COVERAGE_BY_TICKER_AND_SNAPSHOT.csv
+          git add -f research/us_152_coverage_audit/US_152_COVERAGE_COMPANY_SUMMARY.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish 152-company historical backtest data"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
