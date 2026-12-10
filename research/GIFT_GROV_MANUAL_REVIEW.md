@@ -232,3 +232,17 @@ Rent the Runway's fiscal-2021 Form 10-K (year ended January 31, 2022) was filed 
 - **Preferred stock:** $0. No preferred shares were issued or outstanding at January 31, 2022. The IPO converted the previously outstanding redeemable preferred shares into Class A common shares.
 
 The filing also states that none of the $260.8 million of debt was payable within the next 12 months; the balance sheet and debt note present the $260.8 million as noncurrent debt. Short-term investments and minority interest remain blank where no separate value is reported.
+
+## BARK — BARK, Inc.
+
+BARK's fiscal-2022 Form 10-K covers the year ended March 31, 2022 and was filed May 31, 2022, before the July 1, 2022 snapshot. The audited statements are presented in thousands; the manual facts file converts them to USD. The company completed its business combination in June 2021, and the filing explains that Legacy BARK was the accounting acquirer, so the audited historical statements reflect Legacy BARK's operations.
+
+- **Operating performance:** revenue $507.406 million, gross profit $282.106 million, operating loss $94.181 million, and net loss $68.299 million.
+- **Cash flow and investment:** operating cash flow was negative $172.338 million; cash capital expenditures were negative $21.172 million. The cash-flow statement separately discloses $0.339 million of PPE purchases included in accounts payable/accruals, so capex is recorded as cash outflow only and does not claim to capture non-cash additions.
+- **Balance sheet:** current assets $368.142 million, current liabilities $108.611 million, total assets $434.061 million, cash and cash equivalents $199.397 million, net PPE $28.128 million, total liabilities $217.000 million, and stockholders' equity $217.061 million. Total liabilities and current liabilities include lease liabilities as reported.
+- **Debt:** long-term debt is $76.190 million net of deferred financing fees and debt discount. The filing reports no current funded-debt line; the Western Alliance facility had no borrowings at year-end. Operating lease liabilities are excluded from funded debt.
+- **Preferred stock:** $0; no redeemable convertible preferred shares were authorized or outstanding at March 31, 2022 after conversion to common stock.
+- **Retained earnings:** accumulated deficit of $248.253 million is retained as a clearly labelled proxy, not relabelled as a positive retained-earnings balance.
+- **Short-term investments and minority interest:** not separately reported; left blank rather than inferred to be zero.
+
+Source: [BARK fiscal-2022 Form 10-K](https://www.sec.gov/Archives/edgar/data/1819574/000181957422000049/bark-20220331.htm), filed May 31, 2022; audited balance sheet F-6, operations F-7, cash flows F-9, debt note F-24–F-25, and preferred-stock note F-27.
