@@ -174,9 +174,10 @@ def yahoo_prices(ticker,ua):
                 d=datetime.fromtimestamp(stamp,timezone.utc).date()
                 if not valid_from<=d<=valid_through: continue
                 all_dates.add(d)
-                if d not in prices_by_date:
+                date_key=d.isoformat()
+                if date_key not in prices_by_date:
                     date_symbols[d]=symbol
-                    prices_by_date[d]={"adjusted_close":float(adj_value),
+                    prices_by_date[date_key]={"adjusted_close":float(adj_value),
                                        "close":float(close_value) if close_value is not None else None,
                                        "ticker":symbol}
         except (HTTPError,URLError,TimeoutError,json.JSONDecodeError) as exc:
